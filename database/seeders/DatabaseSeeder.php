@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -15,10 +16,13 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User sample
-        User::factory()->create();
+        // create initial user
+        User::create([
+            'name' => 'Admin',
+            'username' => env('INITIAL_USERNAME', 'admin'),
+            'password' => Hash::make(env('INITIAL_PASSWORD', 'password')),
+        ]);
 
-        // Panggil seeders dalam urutan yang benar
         $this->call([
             ShopProfileSeeder::class,
             CategorySeeder::class,
