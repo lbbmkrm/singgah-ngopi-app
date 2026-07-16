@@ -20,4 +20,6 @@ Route::middleware('auth')->group(function () {
         return redirect(route('login'));
     })->name('logout');
     Route::livewire('/settings/password', 'pages::auth.change-password')->name('password.edit');
+
+    Route::livewire('/products', 'pages::product')->name('product');
 });

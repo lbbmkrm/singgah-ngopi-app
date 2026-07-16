@@ -1,9 +1,11 @@
 <?php
 
 use Livewire\Component;
+use Livewire\Attributes\Layout;
 use Illuminate\Support\Facades\Auth;
 
-new class extends Component
+new #[Layout('layouts::auth')] 
+class extends Component
 {
     public string $username = '';
     public string $password = '';
