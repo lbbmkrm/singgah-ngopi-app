@@ -22,4 +22,6 @@ Route::middleware('auth')->group(function () {
     Route::livewire('/settings/password', 'pages::auth.change-password')->name('password.edit');
 
     Route::livewire('/products', 'pages::product')->name('product');
+    Route::livewire('/ingredients', 'pages::ingredient')->name('ingredient');
+    Route::livewire('/recipes', 'pages::recipe')->name('recipe');
 });

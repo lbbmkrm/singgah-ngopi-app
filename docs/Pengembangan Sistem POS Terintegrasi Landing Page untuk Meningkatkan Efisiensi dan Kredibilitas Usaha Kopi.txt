@@ -1,0 +1,557 @@
+
+
+PROPOSAL
+
+PENGEMBANGAN SISTEM POS TERINTEGRASI DENGAN LANDING PAGE PADA USAHA KOPI BERBASIS RUMAH
+
+
+Disusun dan Diajukan untuk Memenuhi Persyaratan Ujian Akhir Memperoleh Gelar Sarjana Komputer pada Fakultas Sains dan Teknologi Universitas Pembangunan Panca Budi
+Medan
+
+
+
+JURNAL
+
+
+
+OLEH:
+
+
+
+NAMA                             :   LABIB MAKARIM NPM                                 :   2214370189
+PROGRAM STUDI       :   SISTEM KOMPUTER
+
+
+
+
+
+FAKULTAS SAINS KOMPUTASI & KECERDASAN DIGITAL U N I V E R S I T A S P E M B A N G U N A N P A N C A B U D I
+M E D A N
+
+2026 
+
+BAB I
+
+
+PENDAHULUAN
+
+
+1.1 Latar Belakang
+
+
+
+Usaha  Mikro,  Kecil,  dan  Menengah  (UMKM)  memiliki  peran strategis  dalam  perekonomian  Indonesia.  Sektor  ini  berkontribusi  sekitar
+61% terhadap Produk Domestik Bruto (PDB) nasional dan menyerap sekitar
+
+97% tenaga kerja di  Indonesia,  sehingga menjadi  salah satu  pilar utama dalam pembangunan ekonomi nasional  (Kementerian Koordinator Bidang Perekonomian Republik Indonesia, 2022a). Besarnya kontribusi tersebut mendorong pemerintah untuk terus meningkatkan kapasitas dan daya saing UMKM melalui berbagai kebijakan, termasuk program transformasi digital yang bertujuan memperluas akses pasar, meningkatkan efisiensi operasional, serta   memperkuat   daya   saing   usaha   kecil   di   era   ekonomi   digital (Kementerian   Koordinator   Bidang   Perekonomian   Republik   Indonesia,
+2022b).
+
+
+
+Transformasi digital menjadi salah satu faktor penting dalam meningkatkan kinerja UMKM, di mana salah satu bentuk transformasi digital pada UMKM adalah penerapan sistem informasi untuk mendukung pengelolaan transaksi dan data usaha (Pratamansyah, 2024). Selain itu, pemanfaatan website sebagai media digital dapat membantu UMKM menyampaikan informasi produk dan layanan kepada calon pelanggan secara lebih luas (Pradana et al., 2026). Namun demikian, adopsi teknologi pada UMKM masih menghadapi berbagai tantangan, seperti keterbatasan sumber
+
+daya manusia, rendahnya literasi digital, serta kurangnya integrasi antara teknologi yang digunakan dengan proses operasional bisnis (Lutfiani et al.,
+2025).  Kondisi  tersebut  menyebabkan  sebagian  UMKM  masih mengandalkan pencatatan manual yang berisiko menimbulkan kesalahan pencatatan dan kurang efisien dalam pengelolaan data usaha (Levni et al.,
+2026).
+
+
+
+Salah satu contoh nyata dari kondisi tersebut dapat ditemukan pada usaha Singgah Ngopi, sebuah usaha kopi berbasis rumah yang berlokasi di Desa Sei Mencirim, Kecamatan Sunggal, Kabupaten Deli Serdang, Sumatera Utara, dan telah beroperasi sejak tahun 2023. Usaha ini dipilih sebagai objek penelitian  karena  merepresentasikan  permasalahan  yang  diangkat,  yakni usaha kopi skala mikro yang belum memiliki sistem informasi terintegrasi, serta adanya kemudahan akses dan kesediaan pemilik untuk berpartisipasi dalam penelitian.
+
+Berdasarkan observasi lapangan serta wawancara dengan pemilik usaha pada tahun 2026, ditemukan sejumlah permasalahan operasional yang menghambat efisiensi bisnis secara sistemik. Pertama, terdapat ambiguitas status operasional usaha, di mana informasi jam operasional dan menu pada media sosial tidak selalu diperbarui secara real-time, sehingga pelanggan kerap  mendatangi  lokasi  tanpa  informasi  yang  akurat.  Kedua,  proses transaksi masih terfragmentasi antara pencatatan manual untuk pembelian langsung (dine-in) dan pesanan digital melalui WhatsApp atau Instagram, sehingga  data  penjualan  tidak  terpusat  dan  sulit  direkonsiliasi.  Ketiga,
+
+pemilik harus memperbarui informasi secara manual pada beberapa kanal komunikasi sekaligus, yang meningkatkan beban administrasi dan berpotensi menimbulkan inkonsistensi data operasional. Selain itu, selama periode observasi  juga  ditemukan  dua  kejadian  kesalahan  pencatatan  transaksi, seperti perbedaan antara catatan penjualan dan transaksi yang sebenarnya terjadi.
+
+Secara teknis, kondisi tersebut menunjukkan bahwa usaha mikro masih mengandalkan pencatatan manual serta aplikasi komunikasi umum tanpa dukungan sistem informasi bisnis terintegrasi, seperti sistem Point of Sale   (POS).   Media   sosial   memang   mempermudah   interaksi   dengan pelanggan, namun platform tersebut tidak dirancang sebagai basis data terstruktur untuk pengelolaan informasi bisnis. Akibatnya, informasi penting seperti menu, harga, dan jam operasional sering kali tidak konsisten, yang pada akhirnya dapat memengaruhi kredibilitas usaha di mata konsumen.
+
+Sejumlah   penelitian   sebelumnya   telah   mengkaji   pengembangan sistem POS berbasis web untuk UMKM, antara lain untuk keperluan pencatatan transaksi, manajemen stok, dan pelaporan penjualan (Maulana & Widiono, 2024). Penelitian lain secara terpisah juga membahas perancangan landing page sebagai sarana informasi digital bagi usaha (Krestianti et al.,
+2024).  Namun  demikian,  penelitian-penelitian  tersebut  umumnya membangun sistem POS dan landing page sebagai komponen yang berdiri sendiri, tanpa mengintegrasikan keduanya dalam satu arsitektur sistem yang terhubung   secara   real-time.   Kondisi   ini   menyisakan   celah   penelitian,
+
+khususnya pada konteks usaha kopi skala mikro berbasis rumah, di mana fragmentasi antara pengelolaan operasional internal dan penyajian informasi publik masih menjadi permasalahan yang belum tertangani secara sistemik.
+
+Berdasarkan celah tersebut, salah satu solusi yang dapat diterapkan adalah pengembangan sistem Point of Sale berbasis web menggunakan Laravel, yang terintegrasi dengan halaman informasi publik (landing page), di mana POS berfungsi sebagai pusat pengelolaan data operasional usaha seperti data produk, stok, dan transaksi penjualan, sementara landing page menampilkan informasi usaha secara otomatis berdasarkan data yang tersimpan  dalam  sistem  sehingga  memungkinkan  pembaruan  informasi secara real-time.
+
+Penelitian ini merupakan penelitian pengembangan (Research and Development) yang bertujuan menghasilkan produk berupa sistem perangkat lunak. Untuk mewujudkan sistem tersebut, digunakan metode pengembangan perangkat lunak Waterfall sebagai kerangka kerja teknis. Metode ini dipilih karena kesesuaiannya dengan proyek berskala kecil yang memiliki ruang lingkup dan kebutuhan yang telah terdefinisi dengan jelas sejak awal, mencakup tahapan analisis kebutuhan, perancangan sistem, implementasi, pengujian, serta evaluasi (Ningsih & Nurfauziah, 2023).
+
+Oleh karena itu, penelitian ini berfokus pada pengembangan sistem POS berbasis web yang terintegrasi dengan landing page pada usaha Singgah Ngopi, dengan tujuan meningkatkan efisiensi operasional, konsistensi informasi digital, serta kredibilitas usaha di lingkungan pelanggan lokal.
+
+1.2 Rumusan Masalah
+
+Berdasarkan uraian latar belakang, maka rumusan masalah dalam penelitian ini dapat dirumuskan sebagai berikut:
+
+1.   Bagaimana merancang sistem Point of Sale (POS) yang terintegrasi dengan  landing  page  sesuai  dengan  kebutuhan  operasional  pada usaha kopi berbasis rumah?
+2. Bagaimana mengimplementasikan sistem POS terintegrasi dengan landing page tersebut pada studi kasus usaha kopi berbasis rumah Singgah Ngopi?
+3.   Sejauh mana  kemampuan  sistem POS terintegrasi dengan  landing page dalam membantu pemilik mengelola transaksi dan data operasional  secara lebih  terpusat  pada usaha kopi  berbasis  rumah Singgah Ngopi?
+4.   Sejauh mana  kemampuan  sistem POS terintegrasi dengan  landing page dalam menyajikan informasi usaha yang lebih konsisten dan mudah diakses secara digital oleh pelanggan?
+
+
+
+
+1.3 Batasan Masalah
+
+Agar penelitian lebih terarah dan tidak meluas di luar kemampuan waktu serta sumber daya yang tersedia, maka batasan masalah dalam penelitian ini adalah sebagai berikut:
+
+1.   Objek penelitian dibatasi pada satu usaha kopi berbasis rumah, yaitu
+
+Singgah Ngopi, sebagai studi kasus tunggal.
+
+2.   Sistem yang dikembangkan berupa aplikasi web berbasis sistem POS yang terintegrasi dengan satu buah landing page dalam satu basis data dan satu codebase.
+3.   Fitur POS yang dikembangkan dibatasi pada:
+
+•   Manajemen data produk/menu.
+
+•   Pencatatan transaksi penjualan.
+
+•   Pengelolaan  stok  bahan  baku,  termasuk  pengurangan  stok secara otomatis berdasarkan resep pada setiap transaksi.
+•   Riwayat  transaksi  dasar  yang  dapat  ditinjau  kembali  oleh pemilik.
+4. Fitur landing page dibatasi pada penyajian informasi usaha, yang meliputi:
+•   Profil singkat usaha dan lokasi.
+
+•   Jam operasional.
+
+•   Daftar menu dan harga.
+
+•   Status operasional (buka/tutup) dan ketersediaan menu secara sederhana.
+5.   Integrasi antara POS dan landing page difokuskan pada:
+
+•   Pengambilan data produk/menu, harga, dan status operasional secara langsung dari sistem POS.
+•   Pembaruan  informasi  pada  landing  page  yang  mengikuti perubahan data di POS tanpa input manual terpisah.
+
+6.   Evaluasi kemudahan penggunaan dilakukan menggunakan kuesioner System Usability Scale (SUS) yang diberikan kepada pemilik usaha sebagai pengguna sistem.
+7.   Penelitian tidak membahas:
+
+•   Integrasi  dengan  sistem  pembayaran  online  atau  payment gateway.
+•   Fitur  pemesanan  dan  pembayaran  daring  langsung  melalui landing page.
+•   Analisis kinerja sistem dalam skala besar (misalnya stress test, load test) atau aspek keamanan tingkat lanjut.
+
+
+
+
+1.4 Tujuan Penelitan
+
+Berdasarkan rumusan masalah yang telah disusun, tujuan penelitian ini adalah:
+
+1.   Merancang  sistem  Point  of  Sale  (POS)  yang  terintegrasi  dengan landing page berdasarkan analisis kebutuhan operasional pada usaha kopi berbasis rumah Singgah Ngopi.
+2.   Mengimplementasikan sistem POS terintegrasi dengan landing page dalam satu arsitektur berbasis web pada studi kasus usaha kopi berbasis rumah Singgah Ngopi.
+3.   Mengevaluasi kemampuan sistem POS terintegrasi dengan landing page dalam mendukung pengelolaan transaksi dan data operasional secara terpusat oleh pemilik usaha.
+
+4.   Mengevaluasi kemampuan sistem POS terintegrasi dengan landing page dalam menyajikan informasi usaha yang konsisten dan mudah diakses secara digital oleh pelanggan.
+
+
+
+
+1.5 Manfaat Penelitian
+
+Adapun manfaat yang diharapkan dari penelitian ini adalah sebagai berikut:
+
+1.   Manfaat Praktis
+
+a.   Bagi pemilik usaha kopi berbasis rumah (khususnya Singgah Ngopi), sistem yang dikembangkan diharapkan membantu mengelola transaksi, data produk, dan informasi operasional secara lebih terpusat sehingga mengurangi beban administrasi ganda.
+b. Bagi pelanggan, tersedianya landing page yang terhubung langsung dengan sistem POS diharapkan memberikan akses informasi yang lebih jelas dan konsisten mengenai jam buka, menu,  dan  kondisi  usaha,  sehingga  meningkatkan kenyamanan dan kepercayaan dalam berkunjung.
+2.   Manfaat Teknis
+
+a.   Bagi   pengembang  perangkat   lunak,  penelitian   ini   dapat menjadi referensi penerapan arsitektur sistem POS berbasis web yang terintegrasi dengan landing page dalam satu basis data untuk skala usaha kecil berbasis rumah.
+
+b.   Bagi pengembang perangkat lunak, penelitian ini memberikan contoh desain dan implementasi sistem yang mengurangi fragmentasi data antara operasional internal dan kanal informasi publik pada usaha kecil.
+3.   Manfaat Akademis
+
+a.   Menambah khasanah penelitian di bidang sistem informasi, khususnya  terkait  pengembangan  sistem  POS  terintegrasi untuk UMKM di sektor makanan dan minuman.
+b.   Menjadi bahan rujukan bagi penelitian selanjutnya yang ingin mengembangkan   atau   mengevaluasi   lebih   lanjut   sistem serupa, misalnya dengan cakupan fitur yang lebih luas, integrasi dengan pemesanan daring, atau pengukuran dampak yang lebih mendalam.
+
+BAB II LANDASAN TEORI
+
+
+
+
+2.1 Sistem Point of Sale (POS)
+
+Sistem adalah sekelompok komponen dan elemen yang digabungkan menjadi satu untuk mencapai tujuan  tertentu  (Putra et al.,  2020).  Dalam konteks bisnis, sistem berperan sebagai sarana yang mengintegrasikan berbagai proses operasional sehingga kegiatan usaha dapat berjalan secara efektif, terorganisir, dan mampu mendukung pengambilan keputusan yang lebih baik. Sistem adalah sekelompok komponen dan elemen yang digabungkan menjadi satu untuk mencapai tujuan tertentu.
+
+2.1.1 Definisi Sistem Point of Sale (POS)
+
+Menurut Putra et al. (2020), Point of Sale (POS) merupakan sistem yang digunakan untuk mencatat dan mengolah data transaksi penjualan sehingga dapat membantu kegiatan operasional penjualan pada suatu usaha. Sementara itu, Bere et al. (2023) mendefinisikan Point of Sale (POS) sebagai sistem yang digunakan untuk melakukan proses transaksi penjualan barang yang didukung oleh berbagai komponen perangkat keras dan perangkat lunak yang saling terintegrasi. Dari kedua definisi tersebut, dapat disimpulkan bahwa Sistem Point of Sale (POS) merupakan sistem yang berfungsi untuk mengelola, mencatat, dan memproses transaksi penjualan serta menghasilkan informasi yang mendukung aktivitas penjualan. Sistem ini tidak terikat pada platform tertentu karena dapat diimplementasikan melalui berbagai perangkat
+
+dan  teknologi,  seperti  komputer,  perangkat  bergerak,  maupun  aplikasi berbasis web, selama mampu mendukung proses transaksi dan pengelolaan data penjualan. Usaha Singgah Ngopi membutuhkan sistem POS karena proses transaksi dan pencatatan penjualan masih dilakukan secara manual, serta belum tersedianya media informasi digital yang dapat menampilkan data usaha secara akurat kepada pelanggan. Dalam penelitian ini, sistem POS dikembangkan berbasis web untuk mengotomatiskan proses transaksi dan pencatatan penjualan, dalam penelitian ini sistem tersebut terintegrasi dengan landing  page  sehingga  informasi  usaha  dapat  selalu  diperbarui  secara terpusat dan akurat.
+
+2.1.2 Fungsi dan Komponen POS
+
+Penggunaan  sistem  Point  of  Sale  (POS)  menjadi  sangat  penting dalam dunia bisnis modern karena berfungsi sebagai pusat pengelolaan transaksi serta operasional usaha (Maulana & Widiono, 2024). Fungsi utama POS adalah memproses transaksi penjualan secara tersistematis, namun seiring perkembangan kebutuhan bisnis, POS juga berkembang menjadi alat kontrol stok yang akurat dan efisien sehingga setiap transaksi yang terjadi langsung memperbarui data persediaan secara otomatis (Putri et al., 2025). Selain itu, POS memungkinkan pemilik usaha untuk mengakses data penjualan secara real-time hingga menghasilkan laporan penjualan yang mendukung pengambilan keputusan bisnis berbasis data (Maulana & Widiono, 2024).
+
+Secara umum sistem POS tersusun atas dua komponen fundamental, yaitu komponen perangkat keras (hardware) dan komponen perangkat lunak
+
+(software) (Bere et al., 2023). Pertama, komponen perangkat keras mencakup seluruh perangkat fisik yang membantu mengoperasikan proses sistem POS seperti komputer, handphone, receipt printer, cash drawer, barcode scanner dan mini printer (Putri et al., 2025). Kedua, komponen perangkat lunak yang merupakan sistem POS itu sendiri yang di dalamnya terdapat fitur seperti sistem  kasir,  manajemen  persediaan,  pelaporan,  penjualan,  manajemen produk dan pembelian (Putri et al., 2025). Namun, tidak seluruh komponen tersebut digunakan dalam setiap implementasi sistem POS, melainkan disesuaikan dengan kebutuhan dan skala usaha. Pada penelitian ini, sistem POS dikembangkan berbasis web dan ditujukan untuk usaha mikro, sehingga komponen  yang  digunakan  meliputi  perangkat  akses  untuk  membuka aplikasi  POS  serta  aplikasi  POS  yang  memiliki  fitur  kasir,  manajemen produk, resep bahan baku, manajemen stok bahan baku, riwayat transaksi, laporan, dashboard, dan landing page yang sinkron dengan data POS.
+
+2.1.3 Manfaat POS untuk UMKM
+
+Penerapan sistem Point of Sale (POS) memberikan berbagai manfaat bagi UMKM dalam menunjang operasional usaha, mulai dari peningkatan efisiensi proses bisnis hingga penguatan daya saing di tengah persaingan yang semakin ketat (Pakpahan et al., 2022). Salah satu manfaat utama POS adalah  peningkatan  efisiensi  operasional  secara  menyeluruh.  Putri  et  al. (2025) menemukan bahwa penerapan sistem POS mampu meningkatkan efisiensi pencatatan transaksi sekaligus mengurangi beban kerja manual, sehingga   staf   dapat   lebih   fokus   pada   pelayanan   pelanggan.   Proses otomatisasi yang ditawarkan sistem POS juga mempercepat layanan kasir
+
+dan meminimalkan risiko kesalahan yang umum terjadi dalam pencatatan manual (Putri et al., 2025).
+
+Dalam aspek pengelolaan persediaan bahan baku, sistem POS berfungsi sebagai alat kontrol yang memungkinkan pemantauan stok secara real-time pada setiap transaksi yang terjadi (Putri et al., 2025). Sistem ini juga dilengkapi fitur notifikasi stok minimum yang membantu pemilik usaha dalam   mengantisipasi   kehabisan   bahan   baku   sebelum   terjadi,   serta mendukung perencanaan pengadaan ulang yang lebih terstruktur berdasarkan data penjualan aktual.
+
+Dari sisi transparansi kinerja keuangan, Putri et al., (2025) menyebutkan bahwa sistem POS memungkinkan seluruh transaksi baik tunai maupun non-tunai tercatat secara otomatis dan real-time, sehingga laporan keuangan mingguan maupun bulanan dapat diakses dengan cepat dan akurat. Kondisi ini meningkatkan akurasi data keuangan sekaligus memperkuat transparansi arus kas bagi pemilik usaha.
+
+Lebih  jauh, sistem  POS  juga berperan  dalam  mendukung pengambilan keputusan bisnis berbasis data. Maulana & Widiono, (2024) menegaskan bahwa sistem POS berbasis web memungkinkan pemilik usaha mengakses   data   penjualan   secara   real-time   dan   menganalisis   kinerja penjualan dari mana saja, sehingga memperkuat daya saing UMKM melalui layanan yang lebih responsif dan terdigitalisasi.
+
+Keempat manfaat tersebut efisiensi operasional, kontrol stok bahan baku, transparansi keuangan, dan dukungan keputusan berbasis data menjadi
+
+landasan utama yang diharapkan dapat terwujud melalui sistem yang dikembangkan  dalam  penelitian  ini.  Bagi  usaha  Singgah  Ngopi,  manfaat yang paling krusial adalah kemampuan sistem dalam mencatat transaksi secara terpusat dan memperbarui informasi usaha secara otomatis ke landing page, sehingga mengurangi fragmentasi data dan beban administrasi ganda yang selama ini dihadapi pemilik.
+
+
+
+
+2.2 Landing Page
+
+Selain kebutuhan akan sistem pengelolaan transaksi internal melalui POS, usaha kopi berbasis rumah seperti Singgah Ngopi juga membutuhkan media digital yang dapat menyampaikan informasi usaha secara konsisten kepada calon pelanggan. Salah satu media yang dapat digunakan untuk kebutuhan tersebut adalah landing page, yaitu halaman web yang pertama kali dijumpai pengunjung ketika hendak melakukan suatu tindakan penting yang menjadi tujuan dari pemilik usaha (Ekasmara & Santoso, 2020). Karakteristik ini lebih lanjut dijelaskan oleh Krestianti et al. (2024), yang menunjukkan bahwa landing page secara desain dibuat lebih ringkas dan tidak memuat banyak konten dibandingkan website pada umumnya, karena diarahkan  untuk  mendorong  pengunjung  segera  mengambil  satu tindakan spesifik   melalui   elemen   call-to-action.   Berdasarkan   kedua   pandangan tersebut, dapat disimpulkan bahwa landing page merupakan titik temu antara kebutuhan pemasaran usaha untuk mengarahkan calon pelanggan pada suatu tindakan tertentu, dengan kemudahan akses informasi yang dibutuhkan calon pelanggan tersebut dalam satu halaman yang sederhana.
+
+Landing page tidak hanya berfungsi sebagai media penyampaian informasi, tetapi juga sebagai sarana pemasaran yang membantu usaha menjangkau  calon  pelanggan  secara  lebih  efektif.  Ekasmara  &  Santoso (2020) menjelaskan bahwa landing page memiliki fungsi untuk mencatat lead pengunjung yang diharapkan dapat dikonversi menjadi transaksi serta mempercepat proses pengambilan keputusan dengan meminimalkan distraksi yang tidak berkaitan dengan tujuan utama halaman. Sementara itu, Krestianti et al. (2024) menyatakan bahwa landing page dapat dimanfaatkan sebagai sarana pemasaran digital yang terarah melalui penyajian informasi produk, promosi,  dan  elemen  call-to-action  yang  memudahkan  pelanggan memperoleh informasi tanpa harus datang langsung ke lokasi usaha. Selain membantu memperluas  jangkauan pemasaran secara digital, landing page juga memberikan kemudahan dalam pengelolaan dan penyajian informasi usaha karena konten yang ditampilkan dapat diperbarui melalui sistem pengelolaan  yang  tersedia,  sehingga  informasi  yang  diterima  pelanggan dapat tetap sesuai dengan kondisi usaha terkini.
+
+Kemampuan  landing  page  sebagai  media  informasi  terpusat  yang dapat diperbarui secara konsisten menjadi relevan khususnya bagi usaha Singgah Ngopi, mengingat permasalahan utama yang ditemukan pada tahap observasi sebagaimana telah diuraikan pada latar belakang adalah ambiguitas status operasional akibat informasi jam operasional dan menu pada media sosial yang tidak selalu diperbarui secara real-time. Dengan landing page yang  memperoleh  data  secara  otomatis  dari  sistem  POS,  pembaruan informasi usaha tidak lagi memerlukan proses manual pada beberapa kanal
+
+komunikasi sekaligus, sehingga konsistensi informasi yang diterima pelanggan  dapat  lebih  terjamin  dan  turut  berkontribusi  pada peningkatan kredibilitas usaha di mata calon pelanggan.
+
+
+
+
+2.3 Usaha Mikro Kecil dan Menengah (UMKM)
+
+Berdasarkan Undang-Undang Nomor 20 Tahun 2008 tentang Usaha Mikro, Kecil, dan Menengah, UMKM didefinisikan sebagai usaha ekonomi produktif yang dibedakan berdasarkan dua kriteria utama: kekayaan bersih (aset di luar tanah dan bangunan tempat usaha) dan hasil penjualan tahunan. Usaha Mikro memiliki kekayaan bersih maksimal Rp50 juta atau memiliki omzet  maksimal  Rp300  juta  per  tahun.  Usaha  Kecil  memiliki  kekayaan bersih antara Rp50 juta hingga Rp500 juta atau memiliki omzet antara Rp300 juta hingga Rp2,5 miliar per tahun. Usaha Menengah memiliki kekayaan bersih antara Rp500 juta hingga Rp10 miliar atau memiliki omzet antara Rp2,5 miliar hingga Rp50 miliar per tahun. Ketiga kategori tersebut dikelola secara independen dan bukan merupakan bagian dari usaha besar (Undang- Undang Nomor 20 Tahun 2008).
+
+Al Farisi et al. (2022) mengidentifikasi bahwa UMKM umumnya dijalankan oleh perseorangan atau rumah tangga dengan modal yang terbatas, di mana pengelolaan usaha dilakukan langsung oleh pemilik tanpa struktur organisasi yang formal. Dari sisi administratif, UMKM kerap belum menerapkan  pencatatan  keuangan  yang  teratur,  bahkan  sebagian  pelaku usaha  masih  mencampurkan  keuangan  usaha  dengan  keuangan  pribadi
+
+sehingga pengelolaan data usaha menjadi tidak terstruktur (Al Farisi et al.,
+
+2022). Kondisi ini diperparah oleh keterbatasan sumber daya manusia yang umumnya memiliki tingkat pendidikan dan literasi digital yang rendah, sehingga kemampuan dalam mengadopsi teknologi untuk mendukung operasional usaha masih sangat terbatas (Firdausya & Ompusunggu, 2023).
+
+Karakteristik  tersebut  menjadikan  UMKM  sebagai  segmen  usaha yang  membutuhkan  solusi  teknologi  yang  sederhana,   terjangkau,  dan langsung fungsional terhadap permasalahan operasional yang dihadapi. Firdausya & Ompusunggu (2023) menjelaskan bahwa digitalisasi melalui pemanfaatan teknologi informasi dan komunikasi dalam aspek produksi, pemasaran,   dan   pengelolaan   keuangan   dapat   mendukung   peningkatan efisiensi operasional sekaligus memperluas jangkauan pasar secara digital. Namun   demikian,   adopsi   teknologi   pada   UMKM   masih   menghadapi sejumlah kendala, di antaranya keterbatasan akses terhadap infrastruktur digital yang andal serta kurangnya keterampilan teknis pelaku usaha dalam memanfaatkan teknologi secara optimal (Firdausya & Ompusunggu, 2023). Oleh karena itu, pengembangan solusi teknologi bagi UMKM perlu disesuaikan dengan  kondisi  dan  kapasitas  nyata pelaku usaha agar dapat memberikan manfaat yang efektif.
+
+Berdasarkan karakteristik operasionalnya, usaha Singgah Ngopi termasuk dalam kategori usaha mikro sebagaimana dimaksud dalam Undang- Undang Nomor 20 Tahun 2008, yakni usaha yang dijalankan secara mandiri oleh pemilik dari lokasi tempat tinggalnya sendiri tanpa dukungan struktur organisasi  atau  tenaga  kerja  tetap.  Kondisi  ini  mencerminkan  beberapa
+
+karakteristik usaha mikro yang telah diuraikan sebelumnya: pengelolaan transaksi masih dilakukan secara manual, pencatatan penjualan belum terpusat, serta pembaruan informasi operasional kepada pelanggan masih dilakukan secara manual pada WhatsApp dan Instagram secara bersamaan. Karena seluruh beban operasional tersebut ditanggung oleh satu orang, fragmentasi antara pengelolaan data internal dan penyajian informasi publik menjadi permasalahan yang signifikan secara praktis sebagaimana diuraikan pada latar belakang penelitian. Kondisi ini memperkuat urgensi pengembangan sistem yang dapat mengintegrasikan pencatatan transaksi dengan penyajian informasi usaha secara otomatis dan terpusat.
+
+
+
+
+2.4 Laravel
+
+Laravel merupakan kerangka kerja (framework) untuk bahasa pemrograman PHP yang dirancang untuk memudahkan pengembangan aplikasi web dengan cara yang lebih terstruktur dan sistematis, dengan menekankan pada kesederhanaan dan fleksibilitas dalam proses (Kansha et al., 2023). Kerangka kerja ini bersifat open source di bawah lisensi MIT dan telah dirilis sejak Juni 2011 (Kansha et al., 2023). Laravel dikembangkan dengan basis arsitektur MVC (Model View Controller), yaitu pola pengembangan yang memisahkan tanggung jawab kode aplikasi menjadi tiga bagian: Model untuk mengelola data, View untuk menangani tampilan, dan Controller sebagai penghubung antara keduanya (Kansha et al., 2023).
+
+(Kansha et al., 2023) mencatat bahwa Laravel merupakan framework PHP yang paling banyak digunakan dengan persentase sebesar 67% berdasarkan survei JetBrains tahun 2021, serta secara konsisten menduduki posisi teratas dalam Google Trends sepanjang tahun 2022, menjadikannya salah satu framework PHP paling populer di kalangan pengembang web. Dari sisi fitur teknis, Laravel menyediakan sistem autentikasi bawaan yang memudahkan pengembang dalam mengimplementasikan mekanisme login dan otorisasi tanpa harus membangun sistem keamanan dari awal (Kansha et al., 2023). Selain itu, Laravel dilengkapi dengan template engine bernama Blade yang memisahkan logika bisnis dari logika tampilan, sehingga pengelolaan antarmuka aplikasi dapat dilakukan secara lebih terstruktur dan efisien (Kansha et al., 2023).
+
+Penggunaan Laravel dalam pengembangan sistem berbasis web untuk UMKM telah dibuktikan oleh (Maulana & Widiono, 2024), yang menggunakan Laravel versi 10 sebagai framework utama dalam membangun sistem Point of Sale berbasis web yang menangani proses frontend dan backend secara terintegrasi. Berdasarkan kebutuhan sistem yang dikembangkan dalam penelitian ini, Laravel dipilih karena fitur autentikasi bawaannya memungkinkan pengelolaan hak akses pengguna secara langsung tanpa  membangun  sistem  keamanan  dari  awal,  yang  relevan  mengingat sistem ini akan digunakan oleh pemilik usaha dengan peran ganda sebagai administrator sekaligus kasir. Selain itu, arsitektur MVC yang menjadi basis Laravel memungkinkan pemisahan logika pengelolaan data transaksi pada sistem POS dengan logika penyajian informasi pada landing page, meskipun
+
+keduanya berada dalam satu codebase yang sama. Dengan demikian, Laravel merupakan pilihan yang tepat untuk penelitian ini karena karakteristik teknisnya sesuai dengan kebutuhan pengembangan sistem yang terintegrasi namun tetap terstruktur.
+
+
+
+
+2.5 Metode Pengembangan Waterfall
+
+Metode Waterfall merupakan model pengembangan perangkat lunak yang bersifat sekuensial linier, di mana setiap tahap pengembangan harus diselesaikan secara penuh sebelum tahap berikutnya dapat dimulai (Syaputri et  al.,  2024).  (Akbar,  2022)  menjelaskan  bahwa  model  ini  juga  dikenal sebagai alur hidup klasik yang menyediakan pendekatan terstruktur dalam pengembangan sistem berbasis komputer, dengan setiap fase menghasilkan dokumentasi yang menjadi dasar bagi pelaksanaan fase selanjutnya. Karakteristik sekuensial dan terstruktur ini menjadikan metode Waterfall mudah dipahami dan diikuti, karena alur pengembangannya bersifat linear dan setiap fase hanya dilaksanakan satu kali secara berurutan tanpa pengulangan ke fase sebelumnya (Syaputri et al., 2024). Untuk memahami bagaimana metode ini bekerja secara operasional, perlu ditinjau kelima tahapan yang menyusun alur kerja Waterfall secara berurutan.
+
+Metode Waterfall terdiri dari lima tahapan yang dilaksanakan secara berurutan  (Syaputri et  al., 2024). Tahapan dimulai dari requirement atau analisis kebutuhan, yaitu proses mengidentifikasi dan mendokumentasikan seluruh kebutuhan sistem sebelum pengembangan dimulai. Dari hasil analisis
+
+tersebut, dilanjutkan ke tahap design, di mana arsitektur sistem, struktur data, dan antarmuka pengguna dirancang secara menyeluruh sebagai acuan implementasi. Tahap implementation kemudian menerjemahkan desain tersebut ke dalam kode program menggunakan bahasa pemrograman yang sesuai (Akbar, 2022). Setelah implementasi selesai, tahap verification atau pengujian dilakukan untuk memastikan sistem berfungsi sesuai spesifikasi dan meminimalkan kesalahan sebelum sistem diserahkan kepada pengguna. Terakhir, tahap maintenance atau pemeliharaan mencakup perbaikan dan penyesuaian sistem apabila ditemukan kekurangan atau perubahan kebutuhan setelah sistem berjalan (Syaputri et al., 2024).
+
+Syaputri et al. (2024) menegaskan bahwa metode Waterfall paling efektif  diterapkan  pada  proyek  yang  memiliki  spesifikasi  dan  kebutuhan yang jelas sejak awal serta tidak mengalami perubahan selama proses pengembangan, karena pendekatan sekuensialnya memungkinkan perencanaan dan pengendalian setiap fase secara terstruktur. Karakteristik tersebut sesuai dengan konteks penelitian ini, di mana kebutuhan sistem telah terdefinisi  secara jelas  melalui  observasi  dan  wawancara dengan  pemilik usaha Singgah Ngopi sebelum pengembangan dimulai, mencakup fitur POS, manajemen stok bahan baku, dan landing page yang terintegrasi sebagai satu kesatuan  sistem.  Selain  itu,  (Akbar,  2022)  telah  menerapkan  metode Waterfall dalam pengembangan sistem informasi penjualan dan persediaan pada usaha makanan berskala mikro, yang menunjukkan bahwa metode ini relevan dan dapat diterapkan pada konteks pengembangan sistem berbasis web untuk UMKM di sektor kuliner. Dengan demikian, metode Waterfall
+
+dipilih  dalam  penelitian  ini  karena  kesesuaiannya  dengan  karakteristik proyek yang memiliki ruang lingkup terdefinisi, kebutuhan yang stabil, serta tuntutan dokumentasi per fase yang sistematis sebagai bagian dari penelitian pengembangan akademis.
+
+
+
+
+2.6 Black Box Testing
+
+Black Box Testing merupakan teknik pengujian perangkat lunak yang berfokus pada evaluasi fungsionalitas sistem berdasarkan spesifikasi yang telah ditetapkan, tanpa memperhatikan implementasi kode sumber aplikasi (Azizi et al., 2024). Sementara itu, Putra et al. (2020) mendefinisikan Black Box Testing sebagai metode pengujian fungsionalitas aplikasi yang tidak memerlukan pengetahuan terhadap struktur internal atau cara kerja sistem di baliknya. Dari kedua definisi tersebut, dapat disimpulkan bahwa Black Box Testing menempatkan sistem sebagai sebuah kotak hitam yang hanya dapat diamati dari sisi masukan dan keluarannya, di mana penguji mendefinisikan kondisi   masukan   tertentu,   menjalankan   sistem,   lalu   membandingkan keluaran yang dihasilkan dengan spesifikasi fungsional yang diharapkan, tanpa perlu memahami implementasi teknis di balik sistem tersebut.
+
+Dalam praktiknya, Black Box Testing dijalankan dengan merancang skenario uji yang diturunkan dari kebutuhan fungsional sistem (Azizi et al.,
+2024). Setiap skenario mencakup dua jenis kondisi, yaitu kondisi valid yang merepresentasikan penggunaan normal sistem, dan kondisi tidak valid yang mensimulasikan masukan di luar batas yang diizinkan, sehingga pengujian
+
+dapat  memastikan  sistem  merespons  kedua  kondisi  tersebut  secara  tepat. Hasil dari setiap skenario kemudian dibandingkan dengan keluaran yang diharapkan   apabila sesuai maka dinyatakan valid, dan apabila tidak sesuai maka dinyatakan sebagai temuan yang perlu ditindaklanjuti  (Putra et al.,
+2020). Untuk sistem informasi berbasis web, salah satu pendekatan yang umum digunakan adalah pengujian berbasis use case, di mana skenario uji dirancang  mengikuti  alur  interaksi  pengguna  dengan  sistem  sebagaimana yang telah didefinisikan dalam spesifikasi kebutuhan (Azizi et al., 2024).
+
+Black Box Testing dipilih sebagai metode pengujian dalam penelitian ini karena pendekatannya yang berpusat pada perspektif pengguna, sehingga hasil pengujian mencerminkan langsung apakah sistem berfungsi sesuai dengan kebutuhan operasional pemilik usaha sebagai pengguna utama. (Putra et al., 2020) telah menerapkan metode ini dalam pengujian aplikasi Point of Sale berbasis web dan membuktikan bahwa Black Box Testing efektif untuk memverifikasi  seluruh  kebutuhan  fungsional  sistem  kasir  berbasis  web. Dalam penelitian ini, Black Box Testing akan digunakan untuk menguji seluruh fitur fungsional sistem yang dikembangkan, mencakup modul kasir, manajemen produk, manajemen stok bahan baku, riwayat transaksi, laporan, serta landing page yang terintegrasi dengan data sistem POS. Dengan demikian, pengujian yang dilakukan tidak hanya memverifikasi ketepatan fungsi pada masing-masing modul, tetapi juga memastikan bahwa integrasi antar komponen sistem berjalan sesuai dengan spesifikasi yang telah ditetapkan sejak tahap analisis kebutuhan.
+
+2.7 System Usability Scale (SUS)
+
+System Usability Scale (SUS) merupakan suatu teknik penggunaan kuesioner yang banyak digunakan untuk mengevaluasi tingkat kegunaan dari suatu sistem atau aplikasi (Kholifah et al., 2023). Kuesioner SUS terdiri dari sepuluh pernyataan yang dinilai menggunakan skala Likert dengan rentang satu hingga lima, di mana setiap  pernyataan  bernomor ganjil merupakan kalimat positif dan pernyataan bernomor genap merupakan kalimat negatif (Kholifah et al., 2023). Hasil dari seluruh pernyataan tersebut kemudian diekspresikan  dalam  bentuk  skor  tunggal  pada  rentang  0  hingga  100, sehingga memudahkan interpretasi tingkat usabilitas suatu sistem secara keseluruhan.
+
+Perhitungan skor SUS dilakukan dengan aturan tertentu pada setiap pernyataan: untuk pernyataan bernomor ganjil, skor yang diperoleh dikurangi satu, sedangkan untuk pernyataan bernomor genap, skor dihitung dengan cara  lima dikurangi  skor yang  diperoleh;  hasil  penjumlahan  dari  seluruh pernyataan tersebut kemudian dikalikan dengan faktor 2,5 untuk menghasilkan skor akhir (Kholifah et al., 2023). Skor akhir yang diperoleh selanjutnya diinterpretasikan berdasarkan tiga dimensi penilaian, yaitu Acceptability Range, Letter Grade, dan Adjective Rating (Fariyono & Sanjaya, 2023). Acceptability Range mengkategorikan skor ke dalam rentang Not Acceptable, Marginal, hingga Acceptable; Letter Grade memberikan peringkat  dari  A  hingga  F;  sedangkan  Adjective  Rating  memberikan penilaian kualitatif mulai dari Awful, Poor, OK, Good, hingga Excellent (Fariyono & Sanjaya, 2023).
+
+System Usability Scale dipilih sebagai metode evaluasi dalam penelitian ini karena kemampuannya mengukur tingkat usabilitas secara kuantitatif berdasarkan  persepsi langsung pengguna terhadap sistem yang digunakan. (Fariyono & Sanjaya, 2023) telah menerapkan metode ini untuk mengevaluasi UI/UX pada website UMKM, yang menunjukkan bahwa SUS relevan  digunakan  untuk  mengukur tingkat  kegunaan  sistem  digital  pada konteks usaha mikro, kecil, dan menengah. Dalam penelitian ini, SUS akan digunakan untuk mengukur tingkat kemudahan penggunaan sistem POS yang dikembangkan,  dengan  pemilik  usaha  Singgah  Ngopi  sebagai  pengguna utama yang akan mengisi kuesioner tersebut setelah sistem selesai diimplementasikan.  Dengan  demikian,  SUS  melengkapi  pengujian  Black Box Testing yang telah dijelaskan sebelumnya, di mana Black Box Testing memverifikasi bahwa fungsi-fungsi sistem berjalan sesuai spesifikasi, sementara SUS mengukur sejauh mana pengalaman pengguna dalam berinteraksi dengan sistem tersebut dapat diterima dan dirasakan mudah digunakan.
+
+BAB III METODE PENELITIAN
+3.1 Tahapan Penelitian
+
+
+Gambar 3.1 Tahapan Penelitian
+
+Penelitian ini merupakan penelitian pengembangan (Research and Development) yang tahapannya digambarkan pada Gambar 3.1. Tahap pertama adalah identifikasi masalah, yang dilakukan berdasarkan observasi awal terhadap kondisi operasional usaha Singgah Ngopi. Tahap kedua adalah studi pustaka, yang dilakukan untuk mengumpulkan landasan teori dan penelitian terdahulu terkait sistem Point of Sale, landing page, karakteristik UMKM, framework Laravel, metode Waterfall, Black Box Testing, dan System Usability Scale. Tahap ketiga adalah pengumpulan data, yang dilaksanakan melalui observasi lapangan dan wawancara dengan pemilik usaha  Singgah  Ngopi  pada  tahun  2026  untuk  memperoleh  informasi mengenai proses transaksi dan pengelolaan informasi usaha. Tahap keempat adalah analisis sistem berjalan, yang dilakukan untuk mengevaluasi proses operasional saat ini dan mengidentifikasi kelemahan seperti data penjualan yang tidak terpusat serta risiko inkonsistensi informasi antar kanal komunikasi. Tahap kelima adalah analisis kebutuhan sistem, yang mencakup kebutuhan fungsional dan non-fungsional. Tahap selanjutnya adalah pengembangan sistem menggunakan metode Waterfall, yang meliputi desain, implementasi,  dan  pengujian.  Tahap  pengujian  dilakukan  menggunakan Black Box Testing dan System Usability Scale untuk memverifikasi fungsionalitas dan mengukur kegunaan sistem. Jika hasil pengujian belum memenuhi spesifikasi, proses dikembalikan ke tahap implementasi untuk diperbaiki dan  diuji ulang hingga lulus. Tahap  terakhir adalah penarikan kesimpulan berdasarkan  hasil  pengujian  yang  telah memenuhi  kebutuhan sistem, kemudian dilanjutkan dengan penyusunan laporan penelitian.
+
+
+
+3.2 Metode Pengumpulan Data
+
+Pengumpulan  data  dalam  penelitian  ini  dilakukan  melalui  dua metode,  yaitu  Penelitian  Kepustakaan   dan  Penelitian  Lapangan.  Data sekunder dikumpulkan melalui Penelitian Kepustakaan, yaitu kajian terhadap berbagai referensi jurnal ilmiah yang relevan dengan topik penelitian, tanpa melibatkan kunjungan langsung ke lapangan. Kajian pustaka ini mencakup topik sistem Point of Sale, landing page, karakteristik Usaha Mikro, Kecil, dan Menengah, framework Laravel, metode pengembangan Waterfall, Black Box Testing, dan System Usability Scale, sebagaimana telah diuraikan pada Bab II, yang digunakan sebagai landasan teori dalam perancangan dan pengembangan sistem yang diusulkan.
+
+Pengumpulan data primer dilakukan melalui Penelitian Lapangan, yang terdiri atas dua instrumen, yaitu observasi dan wawancara semi- terstruktur.  Observasi  dilakukan  pada  tanggal  2  Maret  2026  di  Singgah Ngopi untuk mengamati kondisi operasional usaha secara langsung. Aspek yang diamati meliputi proses transaksi penjualan, pengelolaan stok bahan baku, pengelolaan informasi publik, pelaporan dan rekap penjualan, serta infrastruktur dan perangkat yang tersedia di lokasi usaha.
+
+Wawancara semi-terstruktur dilakukan pada tanggal 2 Maret 2026 dengan pemilik Singgah Ngopi. Wawancara ini bertujuan untuk menggali informasi yang tidak dapat diperoleh melalui observasi, seperti intensitas permasalahan  yang  dihadapi,  standar  komposisi  bahan  baku  pada  setiap menu, serta harapan pemilik terhadap sistem yang akan dikembangkan.
+
+3.3 Analisis Sistem Berjalan
+
+Analisis sistem berjalan pada sub-bab ini disusun berdasarkan hasil observasi dan wawancara yang telah diuraikan pada sub-bab 3.2, guna memahami  kondisi  operasional  Singgah  Ngopi  sebelum  pengembangan sistem dilakukan. Analisis ini mencakup proses pemasukan data, proses transaksi data, proses pelaporan, kelemahan sistem yang teridentifikasi, serta kebutuhan sistem yang menjadi dasar perancangan pada sub-bab berikutnya.
+
+3.3.1 Proses Pemasukan Data
+
+Pemasukan data pesanan dan transaksi pada Singgah Ngopi saat ini dilakukan secara manual menggunakan buku tulis. Pesanan yang masuk melalui WhatsApp dan Instagram diterima melalui pesan pribadi, kemudian ditulis ulang ke dalam catatan manual yang sama dengan pesanan pelanggan langsung, sehingga proses pemasukan data bergantung sepenuhnya pada ketelitian pencatatan oleh pemilik tanpa media terstruktur.
+
+Pemasukan  data  stok  dan  produk  dilakukan  melalui  pemantauan visual terhadap sisa persediaan bahan baku yang tersedia, tanpa media pencatatan digital maupun manual yang rutin. Standar komposisi bahan baku untuk setiap menu telah ditentukan berdasarkan pengalaman pemilik, namun belum  didokumentasikan  secara  sistematis,  sehingga  informasi  tersebut hanya diketahui dan diingat oleh pemilik sendiri.
+
+3.3.2 Proses Transaksi Data
+
+Alur pelayanan pelanggan yang datang langsung ke lokasi dimulai dari pemesanan, pencatatan manual, pemrosesan pesanan di dapur, penyerahan  pesanan  kepada  pelanggan,  kemudian  pembayaran  dilakukan
+
+menggunakan tunai, transfer, atau QRIS apabila tersedia. Pencatatan pembayaran menggunakan QRIS tetap dilakukan secara manual melalui pemeriksaan notifikasi atau riwayat mutasi, sehingga belum terhubung langsung dengan sistem pencatatan transaksi.
+
+Alur pelayanan pesanan yang masuk secara daring melalui WhatsApp atau Instagram dimulai dari penerimaan pesan, pencatatan manual agar tidak terlupa, kemudian diproses berdasarkan urutan kedatangan dengan memprioritaskan pelanggan yang hadir langsung di lokasi. Pesanan daring diproses setelah pelanggan langsung selesai dilayani, dan konfirmasi pembayaran  dilakukan  secara  manual  melalui  pemeriksaan  bukti  transfer atau riwayat pesan.
+
+3.3.3 Proses Pelaporan
+
+Rekap penjualan harian dilakukan dengan menjumlahkan seluruh catatan  transaksi  secara  manual,  umumnya dilaksanakan  pada  akhir  hari, tanpa  format  laporan  yang  baku  atau  terstruktur.  Proses  ini  memerlukan waktu tambahan di luar jam operasional dan berisiko menghasilkan data yang tidak akurat apabila ada catatan transaksi yang terlewat atau tidak terbaca.
+
+Data penjualan disimpan dalam bentuk buku catatan, foto catatan, atau arsip riwayat pesan, sehingga data mudah tercecer dan sulit ditemukan kembali apabila diperlukan sewaktu-waktu, terutama untuk kebutuhan pengecekan transaksi lama atau perhitungan ulang pendapatan. Kondisi ini menyebabkan pemilik harus mengandalkan ingatan pribadi ketika data yang
+
+dicari tidak lengkap atau tidak ditemukan, sehingga akurasi informasi yang diperoleh bergantung pada kemampuan mengingat pemilik dan bukan pada catatan yang tersimpan secara andal.
+
+3.3.4 Kelemahan Sistem Berjalan
+
+Berdasarkan uraian proses pemasukan data, transaksi data, dan pelaporan pada sub-bab sebelumnya, teridentifikasi empat kelemahan utama pada sistem yang sedang berjalan.
+
+1.  Data transaksi tidak terpusat, karena tersebar antara buku tulis, riwayat pesan WhatsApp, dan riwayat Instagram, sehingga rawan terjadi selisih pencatatan  serta  berisiko  keterlambatan  dan  duplikasi  data  antara
+pesanan langsung dan pesanan daring.
+
+2.   Stok bahan baku tidak terpantau secara sistematis, karena pemantauan hanya  dilakukan  secara  visual  tanpa  pencatatan  keluar-masuk  bahan baku, sehingga berisiko menimbulkan kehabisan bahan baku di tengah operasional, terutama pada kondisi penjualan yang ramai.
+3.   Informasi   antar   kanal   komunikasi   tidak   selalu   konsisten,   karena pembaruan informasi usaha pada Instagram dan WhatsApp dilakukan secara manual dan terpisah, sehingga pernah terjadi kondisi salah satu kanal belum diperbarui sementara kanal lainnya sudah diperbarui.
+4.   Tidak   tersedia   laporan   penjualan   yang   terstruktur,   karena   rekap penjualan masih berupa catatan  manual tanpa format baku,  sehingga menyulitkan pemilik dalam menganalisis kinerja usaha secara periodik, termasuk mengidentifikasi menu terlaris maupun tren pendapatan.
+
+
+
+3.3.5 Analisis Kebutuhan Sistem
+
+
+
+Berdasarkan kelemahan  sistem berjalan yang telah diuraikan pada sub-bab   3.3.4,   dilakukan   analisis   kebutuhan   sistem   yang   terdiri   atas kebutuhan fungsional dan kebutuhan non-fungsional sebagai dasar perancangan sistem yang diusulkan.
+
+Kebutuhan fungsional diturunkan langsung dari kelemahan yang teridentifikasi pada sistem berjalan, sebagaimana disajikan pada Tabel 3.1.
+
+Tabel 3.1 Pemetaan Kelemahan Sistem terhadap Kebutuhan
+Fungsional
+
+
+Kelemahan Sistem Berjalan                  Kebutuhan Fungsional
+
+
+Data transaksi tidak terpusat             Fitur kasir dan riwayat transaksi
+
+Stok bahan baku tidak terpantau secara sistematis
+Informasi antar kanal komunikasi tidak konsisten
+
+Tidak tersedia laporan penjualan terstruktur
+Manajemen resep dan pengurangan stok otomatis
+Manajemen landing page yang sinkron dengan data POS
+
+Laporan penjualan dan dashboard analisis
+
+
+Selain keempat fitur yang diturunkan langsung dari kelemahan di atas, sistem juga membutuhkan fitur manajemen produk atau menu sebagai fitur pendukung dasar yang menjadi prasyarat bagi fitur kasir dan manajemen resep untuk dapat berfungsi.
+
+Kebutuhan non-fungsional diturunkan dari harapan dan kekhawatiran pemilik  terhadap  sistem  baru  sebagaimana  diperoleh  melalui  wawancara,
+
+serta kondisi infrastruktur yang telah diamati, sebagaimana disajikan pada
+
+Tabel 3.2.
+
+
+
+Tabel 3.2 Kebutuhan Non-Fungsional Sistem
+
+
+Kategori                                           Kebutuhan
+
+Kegunaan           Antarmuka sederhana dan dapat dipahami tanpa memerlukan pelatihan khusus
+Akses sistem dilindungi melalui mekanisme autentikasi
+Keamanan
+login untuk mencegah penggunaan oleh pihak yang tidak berwenang
+
+Keandalan          Sistem tidak kehilangan data transaksi apabila terjadi gangguan selama proses berlangsung
+
+Kompatibilitas   Dapat diakses melalui peramban (browser) pada perangkat smartphone maupun laptop
+
+
+
+
+
+
+
+3.4 Rancangan Penelitian
+
+Rancangan penelitian disusun berdasarkan hasil analisis sistem berjalan pada sub-bab 3.3, yang menerjemahkan kelemahan sistem serta kebutuhan fungsional dan non-fungsional yang telah dirumuskan ke dalam bentuk rancangan teknis sistem yang akan dikembangkan. Sesuai dengan tema Aplikasi, rancangan penelitian ini mencakup pemodelan Unified Modeling Language (UML) berupa use case diagram dan activity diagram, rancangan basis data, flowchart program, serta rancangan tampilan input dan output. Selain komponen tersebut, disertakan pula rancangan sitemap landing page sebagai pelengkap yang merepresentasikan struktur navigasi halaman publik sistem, mengingat sistem yang dikembangkan turut mencakup landing page berbasis web di samping aplikasi POS itu sendiri.
+
+3.4.1 Use Case Diagram
+
+Use case diagram digunakan untuk menggambarkan interaksi antara aktor  dengan  sistem,  yang  merepresentasikan  fungsi-fungsi  yang  dapat diakses oleh aktor tersebut. Sistem POS Singgah Ngopi melibatkan aktor tunggal, yaitu pemilik usaha, karena usaha ini dijalankan langsung oleh pemilik yang berperan sekaligus sebagai administrator dan kasir. Rancangan ini  terdiri  atas  sembilan  use case yang  merepresentasikan  seluruh  fungsi utama sistem.
+
+Karena sistem hanya melibatkan satu aktor, seluruh use case dapat diakses penuh oleh pemilik setelah proses login berhasil dilakukan, tanpa pembatasan akses berdasarkan tingkatan pengguna. Pengurangan stok bahan baku secara otomatis tidak dimodelkan sebagai use case tersendiri karena merupakan proses internal sistem, bukan aksi yang dipicu langsung oleh aktor,  melainkan  proses  sistem  yang  dijalankan  secara  otomatis  sebagai bagian dari alur transaksi kasir.
+
+3.4.2 Activity Diagram
+
+Activity diagram digunakan untuk menggambarkan alur kerja suatu proses dari awal hingga akhir, termasuk titik keputusan yang memengaruhi jalannya proses tersebut. Pada sistem POS Singgah Ngopi, activity diagram dimodelkan untuk dua proses, yaitu proses login dan proses transaksi kasir, dengan pembagian dua partisi, yaitu Pemilik sebagai pengguna yang melakukan interaksi langsung dengan sistem dan Sistem sebagai pihak yang melakukan validasi serta pemrosesan data.
+
+Pada partisi Pemilik, proses dimulai dengan input username dan password. Kontrol kemudian berpindah ke partisi Sistem, yang melakukan validasi  terhadap  kredensial  yang  dimasukkan.  Apabila  kredensial  tidak valid, Sistem menampilkan pesan kesalahan dan alur kembali ke partisi Pemilik untuk input ulang. Apabila kredensial valid, Sistem mengarahkan pengguna masuk ke halaman dashboard.
+
+
+
+Pada partisi Pemilik, proses dimulai dengan penambahan produk ke keranjang, dilanjutkan dengan konfirmasi pembayaran yang memicu Sistem untuk memvalidasi ketersediaan stok bahan baku berdasarkan resep dari produk yang dipilih. Apabila stok tidak mencukupi, Sistem menampilkan informasi kekurangan stok dan alur kembali ke partisi Pemilik untuk melakukan revisi pada keranjang.
+
+Apabila stok mencukupi, Sistem menghitung total harga, kemudian kontrol berpindah kembali ke partisi Pemilik untuk memasukkan jumlah pembayaran. Sistem menghitung kembalian berdasarkan jumlah pembayaran tersebut, menyimpan data transaksi  ke basis  data, mengurangi  stok  bahan  baku  secara otomatis sesuai dengan resep dari produk yang terjual, dan menampilkan struk sebagai konfirmasi bahwa transaksi telah berhasil.
+
+
+
+
+3.4.3 Rancangan Database
+
+Rancangan basis data mengikuti prinsip normalisasi hingga bentuk normal ketiga (3NF) untuk menghindari duplikasi data. Tabel recipes dipisahkan sebagai tabel penghubung antara products dan ingredients karena satu produk dapat menggunakan banyak bahan baku, dan satu bahan baku dapat digunakan oleh banyak produk, sehingga relasi many-to-many tersebut tidak dapat direpresentasikan dengan menyimpan data bahan baku langsung di tabel products. Prinsip  yang  sama  diterapkan  pada  tabel  transaction_details,  yang menghubungkan transactions dengan products karena satu transaksi dapat terdiri atas banyak produk. Tabel categories dipisahkan dari products untuk menghindari duplikasi nama dan deskripsi kategori pada setiap baris produk yang memiliki kategori sama. Tabel shop_profiles berdiri independen tanpa relasi ke tabel lain karena menyimpan data profil usaha yang bersifat tunggal dan tidak berulang. Struktur  ini  memastikan  setiap  atribut  bergantung  penuh  pada  primary  key tabelnya  masing-masing,  tanpa  dependensi  transitif  antar  kolom  yang  tidak relevan.
+
+
+
+
+
+Rancangan basis data mengikuti prinsip normalisasi hingga bentuk normal ketiga (3NF) untuk menghindari duplikasi data. Tabel recipes dipisahkan sebagai tabel penghubung antara products dan ingredients karena satu produk dapat menggunakan banyak bahan baku, dan satu bahan baku dapat digunakan oleh banyak produk, sehingga relasi many-to-many tersebut tidak dapat direpresentasikan dengan menyimpan data bahan baku langsung di tabel products. Prinsip  yang  sama  diterapkan  pada  tabel  transaction_details,  yang menghubungkan transactions dengan products karena satu transaksi dapat terdiri atas banyak produk. Tabel categories dipisahkan dari products untuk menghindari duplikasi nama dan deskripsi kategori pada setiap baris produk yang memiliki kategori sama. Tabel shop_profiles berdiri independen tanpa relasi ke tabel lain
+
+karena menyimpan data profil usaha yang bersifat tunggal dan tidak berulang. Struktur  ini  memastikan  setiap  atribut  bergantung  penuh  pada  primary  key tabelnya  masing-masing,  tanpa  dependensi  transitif  antar  kolom  yang  tidak relevan.
+
+3.4.4 Flowchart Program
+
+Flowchart program digunakan untuk menggambarkan alur program secara keseluruhan menggunakan notasi flowchart konvensional, mulai dari aplikasi dijalankan hingga pengguna keluar dari sistem. Berbeda dengan activity diagram pada sub-bab sebelumnya yang berfokus pada detail satu proses bisnis tertentu, flowchart ini menggambarkan navigasi program secara umum, meliputi proses login, akses ke menu utama, hingga proses logout.
+
+Program dimulai dengan pengguna memasukkan username dan password pada halaman login. Sistem melakukan validasi terhadap kredensial yang dimasukkan; apabila tidak valid, pengguna diminta memasukkan kembali kredensial tersebut, dan apabila valid, sistem menampilkan menu utama. Pada menu utama, pengguna dapat memilih salah satu dari sembilan fungsi yang tersedia, sesuai dengan use case yang telah dirancang pada sub-bab 3.4.1. Setelah proses pada menu yang dipilih selesai dijalankan, sistem menampilkan kembali menu utama, dan pengguna dapat memilih untuk melanjutkan ke fungsi lain atau melakukan logout untuk mengakhiri sesi program.
+
+
+
+
+3.4.5 Rancangan Tampilan Input dan Output
+
+Rancangan tampilan input dan output dibuat untuk memberikan gambaran antarmuka sistem sebelum memasuki tahap implementasi. Rancangan ini mencakup enam halaman representatif, yaitu halaman login, dashboard, kasir, kelola produk, laporan penjualan, dan landing page. Halaman-halaman lain yang tidak digambarkan secara terpisah (kelola bahan baku, kelola resep, riwayat transaksi) memiliki pola struktur antarmuka yang serupa dengan halaman kelola produk atau laporan penjualan.
+
+Login
+
+
+Halaman  login  menyediakan  input  username  dan  password  sebagai gerbang autentikasi tunggal menuju sistem
+
+
+
+
+
+
+
+Dashboard
+
+
+Halaman  dashboard  menampilkan  ringkasan  penjualan  harian,  jumlah transaksi,  dan  peringatan  stok  bahan  baku  menipis  sebagai  gambaran  cepat kondisi usaha.
+
+
+
+
+Kasir
+
+
+Halaman kasir menyediakan pemilihan produk, keranjang belanja, dan proses  pembayaran  sesuai  alur  yang  telah  dirancang  pada  activity  diagram transaksi kasir.
+
+
+
+
+
+
+
+Kelola Produk
+
+
+Halaman kelola produk menampilkan daftar produk dalam bentuk tabel beserta aksi tambah, ubah, dan hapus, dengan pola struktur yang sama diterapkan pada halaman kelola bahan baku dan kelola resep.
+
+
+
+
+
+
+
+Laporan Penjualan
+
+
+Halaman  laporan  penjualan menyediakan  filter  rentang  tanggal  beserta ringkasan total penjualan dan daftar transaksi, dengan pola yang sama diterapkan pada halaman riwayat transaksi.
+
+Landing Page
+
+
+Halaman landing page menampilkan profil usaha, menu unggulan, dan informasi  kontak  yang  dapat  diakses  publik,  bersumber  dari  data  yang  sama dengan sistem POS. Seluruh konten pada halaman landing page bersumber dari tabel shop_profiles yang dikelola melalui panel admin, sehingga perubahan data profil usaha yang dilakukan pemilik akan otomatis tercermin pada halaman publik tanpa memerlukan pembaruan manual pada tampilan.
+
+DAFTAR PUSTAKA
+
+
+Akbar, M. F. (2022). Penerapan Metode Waterfall pada Sistem Informasi Penjualan Dan Persediaan Pada Warung Makan Hejo Karawang. Indonesian Journal Computer Science, 2(1), 29–34. https://doi.org/10.31294/ijcs.v2i1.1902
+
+Al Farisi, S., Fasa, M. I., & Suharto. (2022). PERAN UMKM (USAHA MIKRO KECIL MENENGAH) DALAM MENINGKATKAN KESEJAHTERAAN MASYARAKAT. Jurnal Dinamika Ekonomi Syariah, 9(1), 73–84. https://doi.org/10.53429/jdes.v9i1.307
+
+Azizi, J. N., Silalahi, E. O., Damara, R., Fahrezy, M. F., Saputra, F., Wicaksono, A., & Nasir, M. (2024). PENGUJIAN BLACK BOX PADA WEBSITE BUITENZORG OUTDOOR MENGGUNAKAN METODE USE CASE TESTING DAN BOUNDARY VALUE. Jurnal Cakrawala Informasi, 4(2), 22–32. https://doi.org/10.54066/jci.v4i2.502
+
+Bere, S. Y. P., Estiyanti, N. M., & Utami, N. W. (2023). Analisis Dan Perancangan Sistem Point Of Sales (POS) Pada Toko Harco Bali. Smart Techno (Smart Technology, Informatics and Technopreneurship), 5(1), 49–58. https://doi.org/10.59356/smart-techno.v5i1.79
+
+Ekasmara, A. S., & Santoso, N. (2020). Pengembangan Web Portal Landing Page E- Commerce Dengan Pola Single Page Application. Jurnal Pengembangan Teknologi Informasi dan Ilmu Komputer, 4(8), 2713–2721. https://j- ptiik.ub.ac.id/index.php/j-ptiik/article/view/7753
+
+Fariyono, F., & Sanjaya, W. (2023). Penerapan Metode System Usability Scale untuk Analisis UI/UX Website UMKM Lancar Jaya Food. JITU : Journal Informatic Technology And Communication, 7(1), 59–71. https://doi.org/10.36596/jitu.v7i1.1020
+
+Firdausya, L. Z., & Ompusunggu, D. P. (2023). Micro, Small And Medium Enterprises
+(Msme) The Digital Age Of The 21st Century: Usaha Mikro, Kecil Dan
+Menengah (Umkm) Era Digital Di Abad Ke-21. TALI JAGAD JOURNAL, 1(1),
+14–18. https://doi.org/10.55732/unu.tjj.2023.01.3
+
+Kansha, W. M., Saherih, & Muchlis. (2023). Analisis Perbandingan Struktur dan Performa Framework Codeigniter dan Laravel dalam Pengembangan Web Application. Jurnal Teknik Informatika STMIK Antar Bangsa, 9(1), 27–33. https://doi.org/10.51998/jti.v9i1.511
+
+Kementerian Koordinator Bidang Perekonomian Republik Indonesia. (2022a, January
+27). Pemerintah Dukung Pemberdayaan UMKM Melalui Peningkatan Porsi Kredit UMKM agar Berkontribusi Lebih Besar bagi Perekonomian Nasional. Ekon.Go.Id. https://www.ekon.go.id/publikasi/detail/3616/pemerintah-dukung- pemberdayaan-umkm-melalui-peningkatan-porsi-kredit-umkm-agar- berkontribusi-lebih-besar-bagi-perekonomian-nasional
+
+Kementerian Koordinator Bidang Perekonomian Republik Indonesia. (2022b, May 30).
+Kajian dan Perbaikan Kebijakan UMKM Menjadi Modal Kuat Pengembangan UMKM di Indonesia. Ekon.Go.Id. https://ekon.go.id/publikasi/detail/4190/kajian- dan-perbaikan-kebijakan-umkm-menjadi-modal-kuat-pengembangan-umkm-di- indonesia%20diakases%204%20April%202023
+
+Kholifah, S. N., Heryana, N., & Nugraha, H. B. (2023). Analisis Usability Pada Aplikasi Himfo Menggunakan Metode System Usability Scale (SUS). JATI (Jurnal Mahasiswa Teknik Informatika), 7(2), 1416–1422. https://doi.org/10.36040/jati.v7i2.6781
+
+Krestianti, A., Utomo, R. B., Akbar, A., Hendrianu, R., Prananingrum, L., Agustin, S.
+K., & Irawaty, I. (2024). Pengembangan landing page sebagai alat pemasaran digital yang efektif bagi umkm (studi kasus pada umkm dechefdefinzs). Jurnal Digital Teknologi Informasi, 7(1), 6–17.
+
+Levni, D. S., Andrinaldo, A., Agustina, D. A., & Yulianti, S. (2026). Analisis Perbandingan Pencatatan Keuangan Manual dan Berbasis Sistem Informasi pada UMKM. Musytari : Jurnal Manajemen, Akuntansi, Dan Ekonomi, 25(2), 781–
+790. https://cibinstitute.id/index.php/musytari/article/view/5626
+
+Lutfiani, N., Wijono, S., Purnomo, H. D., & Zakaria, N. A. (2025). Organizational Readiness and Barriers to Digital Transformation in Indonesian SMEs. APTISI Transactions on Management, 9(3), 256–266. https://doi.org/10.33050/atm.v9i3.2541
+
+Maulana, F. A., & Widiono, S. (2024). Inovasi Teknologi dalam Manajemen Penjualan: Aplikasi Point of Sales Berbasis Web untuk UMKM. INFOMATEK: Jurnal Informatika, Manajemen Dan Teknologi, 26(2), 161–174. https://doi.org/10.23969/infomatek.v26i2.19007
+
+Ningsih, W., & Nurfauziah, H. (2023). Perbandingan model waterfall dan metode prototype untuk pengembangan aplikasi pada sistem informasi. Jurnal Ilmiah METADATA, 5(1), 83–95.
+
+Pakpahan, W. M., Febrian, A., Jati, P. R., Winardi, S., & Pardosi, I. A. (2022). Analisis dan perancangan sistem aplikasi pengkasiran digital (Point of Sales). Jurnal SIFO Mikroskil, 23(1), 41–50.
+
+Pradana, R. A., Nasution, M. R., Syabil, M. A., Atiqi, M. F., & Lubis, A. A. (2026).
+Strategi Digitalisasi UMKM melalui Rancang Bangun Website sebagai Langkah Promosi dan Pelayanan Informasi. Jurnal Pengabdian Kepada Masyarakat Nusantara, 7(1), 6–12. https://doi.org/10.55338/jpkmn.v7i1.7515
+
+Pratamansyah, S. R. (2024). Transformasi digital dan pertumbuhan UMKM: Analisis dampak teknologi pada kinerja usaha kecil dan menengah di Indonesia. Jurnal Akuntansi, Manajemen, Dan Perencanaan Kebijakan, 2(2), 17.
+
+Putra, A. P., Andriyanto, F., Karisman, K., Harti, T. D. M., & Sari, W. P. (2020).
+PENGUJIAN APLIKASI POINT OF SALE MENGGUNAKAN BLACKBOX TESTING. Jurnal Bina Komputer, 2(1), 74–78. https://doi.org/10.33557/binakomputer.v2i1.757
+
+Putri, R. A., Aulia, S. D., Amalia, M. I., Sinaga, J. N., Suhayat, N. D., Andini, S. N., & Septiawan, B. (2025). PENGARUH PENGGUNAAN SISTEM POINT OF SALE (POS) TERHADAP KINERJA KEUANGAN DAN MANAJEMEN STOK
+PADA COFFE BAWA STUDIO. Jurnal Riset Ekonomi Dan Bisnis Mahasiswa: Brainy, 6(1), 71–83.
+
+Syaputri, L., Putra, E. G., Syahrani, E., Dwian, E., & Purwani, F. (2024).
+PERBANDINGAN EFEKTIVITAS METODE WATERFALL DAN AGILE DALAM PENGEMBANGAN SISTEM INFORMASI: SEBUAH SYSTEMATIC LITERATURE REVIEW. Journal of Scientech Research and Development, 6(2). https://doi.org/10.56670/jsrd.v6i2.585
+
+Undang-Undang Republik Indonesia Nomor 20 Tahun 2008 Tentang Usaha Mikro, Kecil, Dan Menengah, Lembaran Negara Republik Indonesia Tahun 2008 Nomor
+93 (2008). https://peraturan.bpk.go.id/details/39653/uu-no-20-tahun-2008

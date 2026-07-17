@@ -38,8 +38,8 @@
                     $menu = [
                         ['route' => 'dashboard', 'label' => 'Dashboard', 'icon' => 'grid'],
                         ['route' => 'product', 'label' => 'Kelola Produk', 'icon' => 'box'],
-                        ['route' => 'bahan-baku.index', 'label' => 'Bahan Baku', 'icon' => 'layers'],
-                        ['route' => 'resep.index', 'label' => 'Kelola Resep', 'icon' => 'clipboard'],
+                        ['route' => 'ingredient', 'label' => 'Bahan Baku', 'icon' => 'layers'],
+                        ['route' => 'recipe', 'label' => 'Kelola Resep', 'icon' => 'clipboard'],
                         ['route' => 'kasir.index', 'label' => 'Transaksi Kasir', 'icon' => 'cart'],
                         ['route' => 'riwayat.index', 'label' => 'Riwayat Transaksi', 'icon' => 'clock'],
                         ['route' => 'laporan.index', 'label' => 'Laporan Penjualan', 'icon' => 'chart'],
