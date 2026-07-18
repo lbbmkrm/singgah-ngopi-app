@@ -40,10 +40,10 @@
                         ['route' => 'product', 'label' => 'Kelola Produk', 'icon' => 'box'],
                         ['route' => 'ingredient', 'label' => 'Bahan Baku', 'icon' => 'layers'],
                         ['route' => 'recipe', 'label' => 'Kelola Resep', 'icon' => 'clipboard'],
-                        ['route' => 'kasir.index', 'label' => 'Transaksi Kasir', 'icon' => 'cart'],
-                        ['route' => 'riwayat.index', 'label' => 'Riwayat Transaksi', 'icon' => 'clock'],
-                        ['route' => 'laporan.index', 'label' => 'Laporan Penjualan', 'icon' => 'chart'],
-                        ['route' => 'landing-page.edit', 'label' => 'Landing Page', 'icon' => 'globe'],
+                        ['route' => 'cashier', 'label' => 'Transaksi Kasir', 'icon' => 'cart'],
+                        ['route' => 'history', 'label' => 'Riwayat Transaksi', 'icon' => 'clock'],
+                        ['route' => 'report', 'label' => 'Laporan Penjualan', 'icon' => 'chart'],
+                        ['route' => 'landing-page', 'label' => 'Landing Page', 'icon' => 'globe'],
                     ];
                 @endphp
 
