@@ -24,6 +24,7 @@ Route::middleware('auth')->group(function () {
     Route::livewire('/products', 'pages::product')->name('product');
     Route::livewire('/ingredients', 'pages::ingredient')->name('ingredient');
     Route::livewire('/recipes', 'pages::recipe')->name('recipe');
-    Route::livewire('/cashier', 'pages::cashier')->name('cashier');
-    Route::livewire('/report', 'pages::report')->name('report');
+    Route::livewire('/cashiers', 'pages::cashier')->name('cashier');
+    Route::livewire('/reports', 'pages::report')->name('report');
+    Route::livewire('/shop-profiles', 'pages::shop-profile')->name('shop-profile');
 });

@@ -1,12 +1,15 @@
 <?php
 
 use Livewire\Attributes\Layout;
+use Livewire\Attributes\Title;
 use Livewire\Component;
 use App\Models\Product;
 use App\Models\Ingredient;
 use App\Models\Recipe;
 
-new class extends Component {
+new
+#[Title('Resep')]
+class extends Component {
 
     public $selectedProductId = '';
     public array $rows = []; // [['ingredient_id' => '', 'quantity' => '']]

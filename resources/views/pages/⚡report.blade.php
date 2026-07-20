@@ -1,11 +1,14 @@
 <?php
 
 use Livewire\Component;
+use Livewire\Attributes\Title;
 use App\Models\Transaction;
 use App\Models\TransactionDetail;
 use Barryvdh\DomPDF\Facade\Pdf;
 
-new class extends Component
+new
+#[Title('Laporan')]
+class extends Component
 {
     public string $startDate = '';
     public string $endDate = '';

@@ -4,8 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $title ?? 'Singgah Ngopi' }} — Singgah Ngopi</title>
+    <title>{{ $title ?? 'Singgah Ngopi' }} - Singgah Ngopi</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     @livewireStyles
 </head>
 <body class="bg-gray-50" x-data="{ sidebarCollapsed: localStorage.getItem('sidebar-collapsed') === 'true' }"
@@ -43,7 +44,7 @@
                         ['route' => 'cashier', 'label' => 'Transaksi Kasir', 'icon' => 'cart'],
                         ['route' => 'history', 'label' => 'Riwayat Transaksi', 'icon' => 'clock'],
                         ['route' => 'report', 'label' => 'Laporan Penjualan', 'icon' => 'chart'],
-                        ['route' => 'landing-page', 'label' => 'Landing Page', 'icon' => 'globe'],
+                        ['route' => 'shop-profile', 'label' => 'Shop Profile', 'icon' => 'globe'],
                     ];
                 @endphp
 

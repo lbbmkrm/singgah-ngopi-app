@@ -2,9 +2,12 @@
 
 use Livewire\Component;
 use Livewire\WithPagination;
+use Livewire\Attributes\Title;
 use App\Models\Ingredient;
 
-new class extends Component {
+new
+#[Title('Bahan Baku')]
+class extends Component {
 
     use WithPagination;
 
@@ -124,7 +127,7 @@ new class extends Component {
                     </div>
 
                     <div class="flex gap-3 pt-2">
-                        <button wire:click="openEdit({{ $ingredient->id }})" 
+                        <button wire:click="openEdit({{ $ingredient->id }})"
                                 class="flex-1 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium rounded-xl text-sm transition-colors">
                             Edit
                         </button>
@@ -174,7 +177,7 @@ new class extends Component {
                                 @endif
                             </td>
                             <td class="px-6 py-4 text-right space-x-4">
-                                <button wire:click="openEdit({{ $ingredient->id }})" 
+                                <button wire:click="openEdit({{ $ingredient->id }})"
                                         class="text-gray-600 hover:text-gray-900 font-medium">Edit</button>
                                 <button wire:click="delete({{ $ingredient->id }})"
                                         wire:confirm="Yakin ingin menghapus bahan baku ini?"
@@ -209,7 +212,7 @@ new class extends Component {
                     <form wire:submit="save" class="space-y-5">
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-1.5">Nama Bahan Baku</label>
-                            <input type="text" wire:model="name" 
+                            <input type="text" wire:model="name"
                                    class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:ring-2 focus:ring-gray-900">
                             @error('name') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                         </div>
@@ -224,13 +227,13 @@ new class extends Component {
                         <div class="grid grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-1.5">Stok Saat Ini</label>
-                                <input type="number" step="0.01" wire:model="stock" 
+                                <input type="number" step="0.01" wire:model="stock"
                                        class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:ring-2 focus:ring-gray-900">
                                 @error('stock') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                             </div>
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-1.5">Stok Minimum</label>
-                                <input type="number" step="0.01" wire:model="min_stock" 
+                                <input type="number" step="0.01" wire:model="min_stock"
                                        class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:ring-2 focus:ring-gray-900">
                                 @error('min_stock') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                             </div>

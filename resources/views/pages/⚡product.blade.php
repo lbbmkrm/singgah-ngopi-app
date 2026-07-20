@@ -3,10 +3,13 @@
 use Livewire\Component;
 use Livewire\WithFileUploads;
 use Livewire\WithPagination;
+use Livewire\Attributes\Title;
 use App\Models\Product;
 use App\Models\Category;
 
-new class extends Component
+new
+#[Title('Produk')]
+class extends Component
 {
     use WithFileUploads, WithPagination;
 
@@ -105,13 +108,13 @@ new class extends Component
 
     <!-- Mobile Cards + Desktop Table -->
     <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden">
-        
+
         <!-- Mobile View: Cards -->
         <div class="block sm:hidden divide-y divide-gray-100">
             @forelse ($products as $product)
                 <div wire:key="product-{{ $product->id }}" class="p-4 space-y-3">
                     <div class="flex items-start gap-4">
-                        <img src="{{ Storage::url($product->image) }}" 
+                        <img src="{{ Storage::url($product->image) }}"
                              alt="{{ $product->name }}"
                              class="w-16 h-16 object-cover rounded-xl flex-shrink-0">
                         <div class="flex-1 min-w-0">
@@ -122,9 +125,9 @@ new class extends Component
                             </p>
                         </div>
                     </div>
-                    
+
                     <div class="flex gap-3 pt-2">
-                        <button wire:click="openEdit({{ $product->id }})" 
+                        <button wire:click="openEdit({{ $product->id }})"
                                 class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium py-3 rounded-xl text-sm transition-colors">
                             Edit
                         </button>
@@ -158,7 +161,7 @@ new class extends Component
                     @forelse ($products as $product)
                         <tr wire:key="product-{{ $product->id }}">
                             <td class="px-6 py-4">
-                                <img src="{{ Storage::url($product->image) }}" 
+                                <img src="{{ Storage::url($product->image) }}"
                                      alt="{{ $product->name }}"
                                      class="w-12 h-12 object-cover rounded-lg">
                             </td>
@@ -168,7 +171,7 @@ new class extends Component
                                 Rp {{ number_format($product->price, 0, ',', '.') }}
                             </td>
                             <td class="px-6 py-4 text-right space-x-4">
-                                <button wire:click="openEdit({{ $product->id }})" 
+                                <button wire:click="openEdit({{ $product->id }})"
                                         class="text-gray-600 hover:text-gray-900 font-medium text-sm">Edit</button>
                                 <button wire:click="delete({{ $product->id }})"
                                         wire:confirm="Yakin ingin menghapus produk ini?"
@@ -203,7 +206,7 @@ new class extends Component
                     <form wire:submit="save" class="space-y-5">
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-1.5">Kategori</label>
-                            <select wire:model="category_id" 
+                            <select wire:model="category_id"
                                     class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:ring-2 focus:ring-gray-900 focus:border-transparent">
                                 <option value="">Pilih kategori</option>
                                 @foreach ($categories as $category)
@@ -215,27 +218,27 @@ new class extends Component
 
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-1.5">Nama Produk</label>
-                            <input type="text" wire:model="name" 
+                            <input type="text" wire:model="name"
                                    class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm">
                             @error('name') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                         </div>
 
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-1.5">Harga</label>
-                            <input type="number" wire:model="price" 
+                            <input type="number" wire:model="price"
                                    class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm">
                             @error('price') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                         </div>
 
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-1.5">Deskripsi</label>
-                            <textarea wire:model="description" rows="3" 
+                            <textarea wire:model="description" rows="3"
                                       class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm"></textarea>
                         </div>
 
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-1.5">Gambar</label>
-                            <input type="file" wire:model="image" 
+                            <input type="file" wire:model="image"
                                    class="w-full text-sm file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-medium file:bg-gray-100 hover:file:bg-gray-200">
                             <div wire:loading wire:target="image" class="text-xs text-gray-400 mt-2">Mengunggah...</div>
                             @if ($image)

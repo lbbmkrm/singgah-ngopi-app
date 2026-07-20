@@ -24,7 +24,7 @@ class ShopProfileSeeder extends Seeder
             'instagram' => '@poscoffee',
             'tiktok' => '@poscoffee',
             'whatsapp' => '081234567890',
-            'open_hours' => '08:00-20:00',
+            'opening_hours' => '08:00-20:00',
             'logo' => null,
             'created_at' => $now,
             'updated_at' => $now,

@@ -12,12 +12,10 @@
       x-init="$watch('sidebarCollapsed', value => localStorage.setItem('sidebar-collapsed', value))">
 
     <div class="flex h-screen overflow-hidden">
-
-            {{-- Content --}}
-            <main class="flex-1 overflow-y-auto">
-                {{ $slot }}
-            </main>
-        </div>
+        {{-- Content --}}
+        <main class="flex-1 overflow-y-auto">
+            {{ $slot }}
+        </main>
     </div>
 
     @livewireScripts

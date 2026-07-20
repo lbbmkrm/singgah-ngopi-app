@@ -2,13 +2,16 @@
 
 use Livewire\Attributes\Layout;
 use Livewire\Component;
+use Livewire\Attributes\Title;
 use App\Models\Product;
 use App\Models\Recipe;
 use App\Models\Transaction;
 use App\Models\TransactionDetail;
 use Illuminate\Support\Facades\DB;
 
-new class extends Component {
+new
+#[Title('Kasir')]
+class extends Component {
 
     public array $cart = [];
     public $paidAmount = null;
@@ -18,6 +21,7 @@ new class extends Component {
     public ?float $successTotal = null;
     public ?float $successPayment = null;
     public ?float $successChange = null;
+
 
     #[Url(as: 'q', keep: true)]
     public string $search = '';
@@ -181,13 +185,13 @@ new class extends Component {
         <div class="flex-1">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-4">
                 <h1 class="text-2xl font-semibold text-gray-900">Cashier</h1>
-                
+
                 <div class="relative flex-1 max-w-md">
                     <input type="text" wire:model.live.debounce.300ms="search"
-                           placeholder="Cari nama produk..." 
+                           placeholder="Cari nama produk..."
                            class="w-full px-5 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:border-gray-500">
                     @if($search)
-                        <button wire:click="$set('search', '')" 
+                        <button wire:click="$set('search', '')"
                                 class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
                             ✕
                         </button>
@@ -199,7 +203,7 @@ new class extends Component {
                 @forelse ($allProducts as $product)
                     <button wire:click="addToCart({{ $product->id }})"
                             class="bg-white border border-gray-200 rounded-2xl p-4 hover:shadow-md transition text-left">
-                        <img src="{{ Storage::url($product->image) }}" 
+                        <img src="{{ Storage::url($product->image) }}"
                              class="w-full aspect-square object-cover rounded-xl mb-3">
                         <p class="font-medium text-gray-900">{{ $product->name }}</p>
                         <p class="text-lg font-semibold text-gray-700 mt-1">
@@ -225,14 +229,14 @@ new class extends Component {
                             <p class="font-medium">{{ $item['name'] }}</p>
                             <p class="text-sm text-gray-500">Rp {{ number_format($item['price'], 0, ',', '.') }}</p>
                         </div>
-                        
+
                         <div class="flex items-center gap-3">
-                            <button wire:click="decreaseQty({{ $id }})" 
+                            <button wire:click="decreaseQty({{ $id }})"
                                     class="w-9 h-9 flex items-center justify-center bg-white border border-gray-300 rounded-xl text-xl font-light hover:bg-gray-100">
                                 −
                             </button>
                             <span class="w-8 text-center font-semibold">{{ $item['quantity'] }}</span>
-                            <button wire:click="addToCart({{ $id }})" 
+                            <button wire:click="addToCart({{ $id }})"
                                     class="w-9 h-9 flex items-center justify-center bg-white border border-gray-300 rounded-xl text-xl font-light hover:bg-gray-100">
                                 +
                             </button>
@@ -240,7 +244,7 @@ new class extends Component {
 
                         <div class="text-right ml-4">
                             <p class="font-semibold">Rp {{ number_format($item['price'] * $item['quantity'], 0, ',', '.') }}</p>
-                            <button wire:click="removeFromCart({{ $id }})" 
+                            <button wire:click="removeFromCart({{ $id }})"
                                     class="text-red-500 text-xs mt-1 hover:text-red-600">Hapus</button>
                         </div>
                     </div>
@@ -257,11 +261,11 @@ new class extends Component {
             </div>
 
             <div class="mt-6 space-y-3">
-                <button wire:click="clearCart" 
+                <button wire:click="clearCart"
                         class="w-full py-3 border border-gray-300 rounded-2xl text-gray-600 hover:bg-gray-50">
                     Hapus Semua
                 </button>
-                <button wire:click="openCheckout" 
+                <button wire:click="openCheckout"
                         class="w-full py-4 bg-gray-900 text-white rounded-2xl font-medium">
                     Bayar Sekarang
                 </button>
@@ -274,7 +278,7 @@ new class extends Component {
         <div class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
             <div class="bg-white rounded-3xl max-w-md w-full p-6">
                 <h3 class="text-xl font-bold mb-6">Konfirmasi Pembayaran</h3>
-                
+
                 @error('cart')
                     <div class="bg-red-50 border border-red-200 text-red-600 p-3 rounded-2xl mb-4">
                         {{ $message }}
@@ -288,7 +292,7 @@ new class extends Component {
                     </div>
                 </div>
 
-                <input type="number" wire:model="paidAmount" 
+                <input type="number" wire:model="paidAmount"
                        class="w-full text-2xl font-semibold text-center border border-gray-300 rounded-2xl py-4 focus:outline-none"
                        placeholder="Masukkan jumlah uang">
 
@@ -308,9 +312,9 @@ new class extends Component {
                 </div>
 
                 <div class="flex gap-3 mt-8">
-                    <button wire:click="closeCheckout" 
+                    <button wire:click="closeCheckout"
                             class="flex-1 py-4 border border-gray-300 rounded-2xl">Batal</button>
-                    <button wire:click="checkout" 
+                    <button wire:click="checkout"
                             class="flex-1 py-4 bg-green-600 text-white rounded-2xl">Konfirmasi</button>
                 </div>
             </div>
@@ -336,7 +340,7 @@ new class extends Component {
                     </div>
                 </div>
 
-                <button wire:click="$set('showSuccess', false)" 
+                <button wire:click="$set('showSuccess', false)"
                         class="w-full py-4 bg-gray-900 text-white rounded-2xl">Selesai</button>
             </div>
         </div>

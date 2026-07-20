@@ -20,7 +20,7 @@ return new class extends Migration
             $table->string('instagram')->nullable();
             $table->string('tiktok')->nullable();
             $table->string('whatsapp')->nullable();
-            $table->string('open_hours')->nullable();
+            $table->string('opening_hours')->nullable();
             $table->string('logo')->nullable();
             $table->timestamps();
         });
