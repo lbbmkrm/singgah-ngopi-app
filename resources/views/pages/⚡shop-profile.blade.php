@@ -19,6 +19,7 @@
         public $instagram = '';
         public $tiktok = '';
         public $whatsapp = '';
+        public $is_open = true;
         public $logo = null;
 
         public function mount(): void
@@ -32,6 +33,7 @@
             $this->instagram = $this->profile->instagram;
             $this->tiktok = $this->profile->tiktok;
             $this->whatsapp = $this->profile->whatsapp;
+            $this->is_open = (bool) ($this->profile->is_open ?? true);
         }
 
         public function rules(): array
@@ -44,6 +46,7 @@
                 'instagram'     => ['nullable', 'string', 'max:255'],
                 'tiktok'        => ['nullable', 'string', 'max:255'],
                 'whatsapp'      => ['nullable', 'string', 'max:255'],
+                'is_open'       => ['boolean'],
                 'logo'          => ['nullable', 'image', 'max:2048'],
             ];
         }
@@ -84,6 +87,17 @@
     @endif
 
     <form wire:submit="save" class="bg-white border border-gray-200 rounded-xl p-6 space-y-4">
+
+        <div class="flex items-center justify-between pb-4 border-b border-gray-100">
+            <div>
+                <label class="block text-sm font-semibold text-gray-900">Status Operasional Toko</label>
+                <p class="text-xs text-gray-500">Tampilkan toko sedang buka atau tutup di landing page.</p>
+            </div>
+            <div class="relative flex items-center">
+                <input type="checkbox" wire:model="is_open" id="is_open" class="rounded border-gray-300 text-gray-900 focus:ring-gray-900 h-5 w-5">
+                <label for="is_open" class="ml-2 text-sm font-medium text-gray-700">Sedang Buka</label>
+            </div>
+        </div>
 
         <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">Nama Toko</label>

@@ -21,6 +21,7 @@ return new class extends Migration
             $table->string('tiktok')->nullable();
             $table->string('whatsapp')->nullable();
             $table->string('opening_hours')->nullable();
+            $table->boolean('is_open')->default(true);
             $table->string('logo')->nullable();
             $table->timestamps();
         });

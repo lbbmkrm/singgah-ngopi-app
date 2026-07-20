@@ -3,9 +3,7 @@
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return redirect(route('login'));
-});
+Route::livewire('/', 'pages::home')->name('home');
 
 Route::middleware('guest')->group(function () {
     Route::livewire('/auth/login', 'pages::auth.login')->name('login');

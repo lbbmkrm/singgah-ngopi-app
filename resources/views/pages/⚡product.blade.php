@@ -20,6 +20,7 @@ class extends Component
     public $name = '';
     public $price = '';
     public $description = '';
+    public $is_active = true;
     public $image = null;
 
     public function rules(): array
@@ -29,13 +30,14 @@ class extends Component
             'name'        => ['required', 'string', 'max:255'],
             'price'       => ['required', 'numeric', 'min:0'],
             'description' => ['nullable', 'string'],
+            'is_active'   => ['boolean'],
             'image'       => [$this->editing ? 'nullable' : 'required', 'image', 'max:2048'],
         ];
     }
 
     public function openCreate(): void
     {
-        $this->reset(['editing', 'category_id', 'name', 'price', 'description', 'image']);
+        $this->reset(['editing', 'category_id', 'name', 'price', 'description', 'is_active', 'image']);
         $this->showModal = true;
     }
 
@@ -46,6 +48,7 @@ class extends Component
         $this->name = $product->name;
         $this->price = $product->price;
         $this->description = $product->description;
+        $this->is_active = (bool) $product->is_active;
         $this->image = null;
         $this->showModal = true;
     }
@@ -234,6 +237,12 @@ class extends Component
                             <label class="block text-sm font-medium text-gray-700 mb-1.5">Deskripsi</label>
                             <textarea wire:model="description" rows="3"
                                       class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm"></textarea>
+                        </div>
+
+                        <div class="flex items-center">
+                            <input type="checkbox" id="is_active" wire:model="is_active"
+                                   class="rounded border-gray-300 text-gray-900 focus:ring-gray-900 h-4 w-4">
+                            <label for="is_active" class="ml-2 text-sm font-medium text-gray-750">Menu Aktif / Tersedia</label>
                         </div>
 
                         <div>
