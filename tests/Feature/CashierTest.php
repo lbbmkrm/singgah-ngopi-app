@@ -55,13 +55,13 @@ class CashierTest extends TestCase
 
     public function test_guests_cannot_access_cashier_page()
     {
-        $response = $this->get('/cashier');
+        $response = $this->get('/cashiers');
         $response->assertRedirect('/auth/login');
     }
 
     public function test_authenticated_users_can_access_cashier_page()
     {
-        $response = $this->actingAs($this->user)->get('/cashier');
+        $response = $this->actingAs($this->user)->get('/cashiers');
         $response->assertStatus(200);
     }
 

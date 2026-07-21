@@ -1,154 +1,189 @@
 <?php
 
-    use Livewire\Component;
-    use Livewire\WithFileUploads;
-    use App\Models\ShopProfile;
-    use Livewire\Attributes\Title;
-    new
-    #[Title('Shop Profile')]
-    class extends Component {
+use Livewire\Component;
+use Livewire\WithFileUploads;
+use App\Models\ShopProfile;
+use Livewire\Attributes\Title;
 
-        use WithFileUploads;
+new
+#[Title('Shop Profile')]
+class extends Component {
 
-        public ?ShopProfile $profile = null;
+    use WithFileUploads;
 
-        public $shop_name = '';
-        public $description = '';
-        public $address = '';
-        public $opening_hours = '';
-        public $instagram = '';
-        public $tiktok = '';
-        public $whatsapp = '';
-        public $is_open = true;
-        public $logo = null;
+    public ?ShopProfile $profile = null;
 
-        public function mount(): void
-        {
-            $this->profile = ShopProfile::first() ?? new ShopProfile();
+    public $shop_name = '';
+    public $description = '';
+    public $address = '';
+    public $opening_hours = '';
+    public $instagram = '';
+    public $tiktok = '';
+    public $whatsapp = '';
+    public $is_open = true;
+    public $logo = null;
 
-            $this->shop_name = $this->profile->shop_name;
-            $this->description = $this->profile->description;
-            $this->address = $this->profile->address;
-            $this->opening_hours = $this->profile->opening_hours;
-            $this->instagram = $this->profile->instagram;
-            $this->tiktok = $this->profile->tiktok;
-            $this->whatsapp = $this->profile->whatsapp;
-            $this->is_open = (bool) ($this->profile->is_open ?? true);
-        }
+    public function mount(): void
+    {
+        $this->profile = ShopProfile::first() ?? new ShopProfile();
 
-        public function rules(): array
-        {
-            return [
-                'shop_name'     => ['required', 'string', 'max:255'],
-                'description'   => ['nullable', 'string'],
-                'address'       => ['nullable', 'string'],
-                'opening_hours' => ['nullable', 'string', 'max:255'],
-                'instagram'     => ['nullable', 'string', 'max:255'],
-                'tiktok'        => ['nullable', 'string', 'max:255'],
-                'whatsapp'      => ['nullable', 'string', 'max:255'],
-                'is_open'       => ['boolean'],
-                'logo'          => ['nullable', 'image', 'max:2048'],
-            ];
-        }
-
-        public function save(): void
-        {
-            $validated = $this->validate();
-
-            if ($this->logo) {
-                if ($this->profile->logo) {
-                    \Storage::disk('public')->delete($this->profile->logo);
-                }
-                $validated['logo'] = $this->logo->store('shop', 'public');
-            } else {
-                unset($validated['logo']); // jangan timpa logo lama kalau tidak ada upload baru
-            }
-
-            if ($this->profile->exists) {
-                $this->profile->update($validated);
-            } else {
-                $this->profile = ShopProfile::create($validated);
-            }
-
-            session()->flash('status', 'Profil landing page berhasil diperbarui.');
-        }
-
+        $this->shop_name = $this->profile->shop_name;
+        $this->description = $this->profile->description;
+        $this->address = $this->profile->address;
+        $this->opening_hours = $this->profile->opening_hours;
+        $this->instagram = $this->profile->instagram;
+        $this->tiktok = $this->profile->tiktok;
+        $this->whatsapp = $this->profile->whatsapp;
+        $this->is_open = (bool) ($this->profile->is_open ?? true);
     }
+
+    public function rules(): array
+    {
+        return [
+            'shop_name'     => ['required', 'string', 'max:255'],
+            'description'   => ['nullable', 'string'],
+            'address'       => ['nullable', 'string'],
+            'opening_hours' => ['nullable', 'string', 'max:255'],
+            'instagram'     => ['nullable', 'string', 'max:255'],
+            'tiktok'        => ['nullable', 'string', 'max:255'],
+            'whatsapp'      => ['nullable', 'string', 'max:255'],
+            'is_open'       => ['boolean'],
+            'logo'          => ['nullable', 'image', 'max:2048'],
+        ];
+    }
+
+    public function save(): void
+    {
+        $validated = $this->validate();
+
+        if ($this->logo) {
+            if ($this->profile->logo) {
+                \Storage::disk('public')->delete($this->profile->logo);
+            }
+            $validated['logo'] = $this->logo->store('shop', 'public');
+        }
+
+        if ($this->profile->exists) {
+            $this->profile->update($validated);
+        } else {
+            $this->profile = ShopProfile::create($validated);
+        }
+
+        session()->flash('status', 'Profil landing page berhasil diperbarui.');
+    }
+
+};
 
 ?>
 
-<div class="p-6 max-w-2xl">
-    <h1 class="text-xl font-semibold text-gray-900 mb-6">Kelola Landing Page</h1>
+<div class="max-w-2xl mx-auto px-4 sm:px-6 py-6 md:py-10">
+
+    <div class="mb-6 md:mb-8">
+        <h1 class="text-2xl md:text-3xl font-bold text-text-dark tracking-tight">Shop Profile</h1>
+        <p class="text-sm md:text-base text-text-muted mt-1">Kelola informasi yang tampil di halaman landing page</p>
+    </div>
 
     @if (session('status'))
-        <div class="mb-4 text-sm text-green-700 bg-green-50 border border-green-200 rounded-lg p-3">
+        <div class="mb-6 bg-success/10 border border-success/20 text-success rounded-2xl p-4 text-sm flex items-center gap-2">
+            <x-lucide-check-circle-2 class="w-5 h-5 flex-shrink-0" />
             {{ session('status') }}
         </div>
     @endif
 
-    <form wire:submit="save" class="bg-white border border-gray-200 rounded-xl p-6 space-y-4">
+    <form wire:submit="save" class="bg-surface border border-border rounded-2xl md:rounded-3xl p-5 md:p-8 space-y-6 md:space-y-8">
 
-        <div class="flex items-center justify-between pb-4 border-b border-gray-100">
+        <!-- Status Operasional -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 md:pb-6 border-b border-border">
             <div>
-                <label class="block text-sm font-semibold text-gray-900">Status Operasional Toko</label>
-                <p class="text-xs text-gray-500">Tampilkan toko sedang buka atau tutup di landing page.</p>
+                <label class="font-medium text-text-dark">Status Operasional Toko</label>
+                <p class="text-sm text-text-muted">Tampilkan status buka/tutup di landing page</p>
             </div>
-            <div class="relative flex items-center">
-                <input type="checkbox" wire:model="is_open" id="is_open" class="rounded border-gray-300 text-gray-900 focus:ring-gray-900 h-5 w-5">
-                <label for="is_open" class="ml-2 text-sm font-medium text-gray-700">Sedang Buka</label>
+            <div class="flex items-center gap-3">
+                <input type="checkbox" id="is_open" wire:model="is_open"
+                       class="w-5 h-5 text-primary border-border rounded focus:ring-accent">
+                <label for="is_open" class="text-sm font-medium cursor-pointer">Sedang Buka</label>
             </div>
         </div>
 
+        <!-- Nama Toko -->
         <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">Nama Toko</label>
-            <input type="text" wire:model="shop_name" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm">
-            @error('shop_name') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+            <label class="block text-sm font-medium text-text-dark mb-2">Nama Toko</label>
+            <input type="text" wire:model="shop_name"
+                   class="w-full bg-background border border-border rounded-2xl px-4 md:px-5 py-3.5 md:py-4 focus:border-accent transition">
+            @error('shop_name') <p class="mt-1 text-danger text-xs">{{ $message }}</p> @enderror
         </div>
 
+        <!-- Deskripsi -->
         <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">Deskripsi</label>
-            <textarea wire:model="description" rows="3" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"></textarea>
+            <label class="block text-sm font-medium text-text-dark mb-2">Deskripsi Toko</label>
+            <textarea wire:model="description" rows="4"
+                      class="w-full bg-background border border-border rounded-2xl px-4 md:px-5 py-3.5 md:py-4 focus:border-accent transition"></textarea>
         </div>
 
+        <!-- Alamat -->
         <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">Alamat</label>
-            <textarea wire:model="address" rows="2" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"></textarea>
+            <label class="block text-sm font-medium text-text-dark mb-2">Alamat Lengkap</label>
+            <textarea wire:model="address" rows="3"
+                      class="w-full bg-background border border-border rounded-2xl px-4 md:px-5 py-3.5 md:py-4 focus:border-accent transition"></textarea>
         </div>
 
+        <!-- Jam Buka -->
         <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">Jam Buka</label>
-            <input type="text" wire:model="opening_hours" placeholder="mis. Senin-Minggu, 08:00-22:00"
-                   class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm">
+            <label class="block text-sm font-medium text-text-dark mb-2">Jam Operasional</label>
+            <input type="text" wire:model="opening_hours" placeholder="Senin - Minggu, 08:00 - 22:00"
+                   class="w-full bg-background border border-border rounded-2xl px-4 md:px-5 py-3.5 md:py-4 focus:border-accent transition">
         </div>
 
-        <div class="grid grid-cols-3 gap-3">
+        <!-- Sosial Media -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Instagram</label>
-                <input type="text" wire:model="instagram" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm">
+                <label class="flex items-center gap-1.5 text-sm font-medium text-text-dark mb-2">
+                    <x-lucide-instagram class="w-4 h-4 text-text-muted" />
+                    Instagram
+                </label>
+                <input type="text" wire:model="instagram" placeholder="@username"
+                       class="w-full bg-background border border-border rounded-2xl px-4 md:px-5 py-3.5 md:py-4 focus:border-accent transition">
             </div>
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">TikTok</label>
-                <input type="text" wire:model="tiktok" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm">
+                <label class="flex items-center gap-1.5 text-sm font-medium text-text-dark mb-2">
+                    <x-lucide-music-2 class="w-4 h-4 text-text-muted" />
+                    TikTok
+                </label>
+                <input type="text" wire:model="tiktok" placeholder="@username"
+                       class="w-full bg-background border border-border rounded-2xl px-4 md:px-5 py-3.5 md:py-4 focus:border-accent transition">
             </div>
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">WhatsApp</label>
-                <input type="text" wire:model="whatsapp" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm">
+                <label class="flex items-center gap-1.5 text-sm font-medium text-text-dark mb-2">
+                    <x-lucide-phone class="w-4 h-4 text-text-muted" />
+                    WhatsApp
+                </label>
+                <input type="text" wire:model="whatsapp" placeholder="081234567890"
+                       class="w-full bg-background border border-border rounded-2xl px-4 md:px-5 py-3.5 md:py-4 focus:border-accent transition">
             </div>
         </div>
 
+        <!-- Logo -->
         <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">Logo</label>
-            <input type="file" wire:model="logo" class="w-full text-sm">
-            <div wire:loading wire:target="logo" class="text-xs text-gray-400 mt-1">Mengunggah...</div>
-            @if ($logo && in_array($logo->getMimeType(), ['image/jpeg', 'image/png', 'image/webp', 'image/gif']))
-                <img src="{{ $logo->temporaryUrl() }}" class="mt-2 w-16 h-16 object-cover rounded-lg" alt="logo">
-            @elseif ($profile->logo)
-                <img src="{{ Storage::url($profile->logo) }}" class="mt-2 w-16 h-16 object-cover rounded-lg" alt="logo">
+            <label class="block text-sm font-medium text-text-dark mb-2">Logo Toko</label>
+            <input type="file" wire:model="logo"
+                   class="w-full text-sm file:mr-4 file:py-3 file:px-5 md:file:px-6 file:rounded-2xl file:border-0 file:bg-background file:text-text-dark hover:file:bg-border">
+
+            <div wire:loading wire:target="logo" class="flex items-center gap-1.5 text-xs text-text-muted mt-2">
+                <x-lucide-loader-2 class="w-3.5 h-3.5 animate-spin" />
+                Mengunggah...
+            </div>
+
+            @if ($logo)
+                <img src="{{ $logo->temporaryUrl() }}" class="mt-4 w-20 h-20 md:w-24 md:h-24 object-cover rounded-2xl border border-border" alt="logo preview">
+            @elseif ($profile?->logo)
+                <img src="{{ Storage::url($profile->logo) }}" class="mt-4 w-20 h-20 md:w-24 md:h-24 object-cover rounded-2xl border border-border" alt="logo">
             @endif
-            @error('logo') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+
+            @error('logo') <p class="mt-1 text-danger text-xs">{{ $message }}</p> @enderror
         </div>
 
-        <button type="submit" class="w-full bg-gray-900 text-white text-sm font-medium py-2.5 rounded-lg hover:bg-gray-800">
+        <button type="submit"
+                class="w-full mt-2 md:mt-4 bg-primary hover:bg-primary-dark text-surface font-semibold py-3.5 md:py-4 rounded-2xl transition">
             Simpan Perubahan
         </button>
     </form>

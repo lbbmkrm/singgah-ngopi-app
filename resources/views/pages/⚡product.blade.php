@@ -8,7 +8,7 @@ use App\Models\Product;
 use App\Models\Category;
 
 new
-#[Title('Produk')]
+#[Title('Kelola Produk')]
 class extends Component
 {
     use WithFileUploads, WithPagination;
@@ -28,7 +28,7 @@ class extends Component
         return [
             'category_id' => ['required', 'exists:categories,id'],
             'name'        => ['required', 'string', 'max:255'],
-            'price'       => ['required', 'numeric', 'min:0'],
+            'price'       => ['required', 'numeric', 'gt:0'],
             'description' => ['nullable', 'string'],
             'is_active'   => ['boolean'],
             'image'       => [$this->editing ? 'nullable' : 'required', 'image', 'max:2048'],
@@ -71,6 +71,7 @@ class extends Component
         }
 
         $this->showModal = false;
+        $this->reset(['image']);
         session()->flash('status', 'Produk berhasil disimpan.');
     }
 
@@ -86,184 +87,212 @@ class extends Component
     public function with(): array
     {
         return [
-            'products'   => Product::with('category')->latest()->paginate(10),
-            'categories' => Category::all(),
+            'products'   => Product::with('category')->latest()->paginate(12),
+            'categories' => Category::orderBy('name')->get(),
         ];
     }
 };
+
 ?>
 
+<div class="space-y-6 md:space-y-8 max-w-7xl mx-auto px-4 sm:px-6">
 
-<div class="p-4 sm:p-6 max-w-7xl mx-auto">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-        <h1 class="text-xl font-semibold text-gray-900">Kelola Produk</h1>
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+            <h1 class="text-2xl md:text-3xl font-bold text-text-dark tracking-tight">Kelola Produk</h1>
+            <p class="text-sm md:text-base text-text-muted mt-1">Kelola semua menu dan produk Singgah Ngopi</p>
+        </div>
         <button wire:click="openCreate"
-                class="w-full sm:w-auto bg-gray-900 text-white text-sm font-medium px-5 py-3 rounded-xl hover:bg-gray-800 transition-colors">
-            + Tambah Produk
+                class="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-dark text-surface font-semibold px-5 md:px-6 py-3 md:py-3.5 rounded-2xl transition-all active:scale-95">
+            <x-lucide-plus class="w-5 h-5" />
+            Tambah Produk
         </button>
     </div>
 
     @if (session('status'))
-        <div class="mb-6 text-sm text-green-700 bg-green-50 border border-green-200 rounded-xl p-4">
+        <div class="bg-success/10 border border-success/20 text-success rounded-2xl p-4 text-sm flex items-center gap-2">
+            <x-lucide-check-circle-2 class="w-5 h-5 flex-shrink-0" />
             {{ session('status') }}
         </div>
     @endif
 
-    <!-- Mobile Cards + Desktop Table -->
-    <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden">
+    {{-- Content Container --}}
+    <div class="bg-surface border border-border rounded-2xl md:rounded-3xl overflow-hidden shadow-sm">
 
-        <!-- Mobile View: Cards -->
-        <div class="block sm:hidden divide-y divide-gray-100">
+        <!-- Mobile Cards -->
+        <div class="block sm:hidden divide-y divide-border">
             @forelse ($products as $product)
-                <div wire:key="product-{{ $product->id }}" class="p-4 space-y-3">
-                    <div class="flex items-start gap-4">
-                        <img src="{{ Storage::url($product->image) }}"
+                <div wire:key="product-{{ $product->id }}" class="p-4">
+                    <div class="flex gap-4">
+                        <img src="{{ $product->image ? Storage::url($product->image) : asset('images/placeholder.jpg') }}"
                              alt="{{ $product->name }}"
-                             class="w-16 h-16 object-cover rounded-xl flex-shrink-0">
+                             class="w-20 h-20 object-cover rounded-2xl flex-shrink-0 border border-border">
                         <div class="flex-1 min-w-0">
-                            <p class="font-semibold text-gray-900 text-base">{{ $product->name }}</p>
-                            <p class="text-sm text-gray-500">{{ $product->category->name }}</p>
-                            <p class="text-lg font-medium text-gray-900 mt-1">
+                            <p class="font-semibold text-text-dark text-base truncate">{{ $product->name }}</p>
+                            <p class="text-sm text-text-muted truncate">{{ $product->category->name ?? '-' }}</p>
+                            <p class="text-lg font-semibold text-primary mt-1">
                                 Rp {{ number_format($product->price, 0, ',', '.') }}
                             </p>
+                            <div class="mt-4 flex gap-3">
+                                <button wire:click="openEdit({{ $product->id }})"
+                                        class="flex-1 flex items-center justify-center gap-1.5 py-2.5 text-sm font-medium bg-background hover:bg-accent/10 text-text-dark rounded-2xl transition">
+                                    <x-lucide-pencil class="w-4 h-4" />
+                                    Edit
+                                </button>
+                                <button wire:click="delete({{ $product->id }})"
+                                        wire:confirm="Yakin ingin menghapus produk ini?"
+                                        class="flex-1 flex items-center justify-center gap-1.5 py-2.5 text-sm font-medium bg-danger/10 hover:bg-danger/20 text-danger rounded-2xl transition">
+                                    <x-lucide-trash-2 class="w-4 h-4" />
+                                    Hapus
+                                </button>
+                            </div>
                         </div>
-                    </div>
-
-                    <div class="flex gap-3 pt-2">
-                        <button wire:click="openEdit({{ $product->id }})"
-                                class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium py-3 rounded-xl text-sm transition-colors">
-                            Edit
-                        </button>
-                        <button wire:click="delete({{ $product->id }})"
-                                wire:confirm="Yakin ingin menghapus produk ini?"
-                                class="flex-1 bg-red-50 hover:bg-red-100 text-red-600 font-medium py-3 rounded-xl text-sm transition-colors">
-                            Hapus
-                        </button>
                     </div>
                 </div>
             @empty
-                <div class="p-8 text-center text-gray-400">
-                    Belum ada produk.
-                </div>
+                <div class="p-10 text-center text-text-muted text-sm">Belum ada produk yang ditambahkan.</div>
             @endforelse
         </div>
 
         <!-- Desktop Table -->
-        <div class="hidden sm:block">
-            <table class="w-full text-sm">
-                <thead class="bg-gray-50 text-gray-600">
-                    <tr>
-                        <th class="px-6 py-4 text-left">Gambar</th>
-                        <th class="px-6 py-4 text-left">Nama</th>
-                        <th class="px-6 py-4 text-left">Kategori</th>
-                        <th class="px-6 py-4 text-left">Harga</th>
-                        <th class="px-6 py-4 text-right">Aksi</th>
-                    </tr>
+        <div class="hidden sm:block overflow-x-auto">
+            <table class="w-full">
+                <thead>
+                <tr class="border-b border-border bg-background">
+                    <th class="px-6 lg:px-8 py-4 lg:py-5 text-left text-text-muted font-medium w-20">Gambar</th>
+                    <th class="px-6 lg:px-8 py-4 lg:py-5 text-left text-text-muted font-medium">Nama Produk</th>
+                    <th class="px-6 lg:px-8 py-4 lg:py-5 text-left text-text-muted font-medium">Kategori</th>
+                    <th class="px-6 lg:px-8 py-4 lg:py-5 text-left text-text-muted font-medium">Harga</th>
+                    <th class="px-6 lg:px-8 py-4 lg:py-5 text-right text-text-muted font-medium w-32">Aksi</th>
+                </tr>
                 </thead>
-                <tbody class="divide-y divide-gray-100">
-                    @forelse ($products as $product)
-                        <tr wire:key="product-{{ $product->id }}">
-                            <td class="px-6 py-4">
-                                <img src="{{ Storage::url($product->image) }}"
-                                     alt="{{ $product->name }}"
-                                     class="w-12 h-12 object-cover rounded-lg">
-                            </td>
-                            <td class="px-6 py-4 font-medium text-gray-900">{{ $product->name }}</td>
-                            <td class="px-6 py-4 text-gray-600">{{ $product->category->name }}</td>
-                            <td class="px-6 py-4 text-gray-600 font-medium">
-                                Rp {{ number_format($product->price, 0, ',', '.') }}
-                            </td>
-                            <td class="px-6 py-4 text-right space-x-4">
+                <tbody class="divide-y divide-border">
+                @forelse ($products as $product)
+                    <tr wire:key="product-{{ $product->id }}" class="hover:bg-background/70 transition-colors">
+                        <td class="px-6 lg:px-8 py-4 lg:py-5">
+                            <img src="{{ $product->image ? Storage::url($product->image) : asset('images/placeholder.jpg') }}"
+                                 alt="{{ $product->name }}"
+                                 class="w-14 h-14 object-cover rounded-2xl border border-border">
+                        </td>
+                        <td class="px-6 lg:px-8 py-4 lg:py-5 font-medium text-text-dark">{{ $product->name }}</td>
+                        <td class="px-6 lg:px-8 py-4 lg:py-5 text-text-muted">{{ $product->category->name ?? '-' }}</td>
+                        <td class="px-6 lg:px-8 py-4 lg:py-5 font-semibold text-primary">
+                            Rp {{ number_format($product->price, 0, ',', '.') }}
+                        </td>
+                        <td class="px-6 lg:px-8 py-4 lg:py-5 text-right">
+                            <div class="flex items-center justify-end gap-4">
                                 <button wire:click="openEdit({{ $product->id }})"
-                                        class="text-gray-600 hover:text-gray-900 font-medium text-sm">Edit</button>
+                                        class="text-text-muted hover:text-primary font-medium">
+                                    <x-lucide-pencil class="w-4 h-4" />
+                                </button>
                                 <button wire:click="delete({{ $product->id }})"
                                         wire:confirm="Yakin ingin menghapus produk ini?"
-                                        class="text-red-600 hover:text-red-700 font-medium text-sm">Hapus</button>
-                            </td>
-                        </tr>
-                    @empty
-                        <tr>
-                            <td colspan="5" class="px-6 py-12 text-center text-gray-400">
-                                Belum ada produk.
-                            </td>
-                        </tr>
-                    @endforelse
+                                        class="text-danger hover:text-danger">
+                                    <x-lucide-trash-2 class="w-4 h-4" />
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="5" class="px-8 py-16 text-center text-text-muted">
+                            Belum ada produk yang ditambahkan.
+                        </td>
+                    </tr>
+                @endforelse
                 </tbody>
             </table>
         </div>
     </div>
 
-    <div class="mt-6 flex justify-center">
+    {{-- Pagination --}}
+    <div class="flex justify-center">
         {{ $products->links() }}
     </div>
 
-    {{-- Modal Tambah/Edit --}}
+    {{-- ==================== MODAL ==================== --}}
     @if ($showModal)
-        <div class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-            <div class="bg-white rounded-2xl w-full max-w-md max-h-[90vh] overflow-auto">
-                <div class="p-6">
-                    <h2 class="text-xl font-semibold text-gray-900 mb-5">
-                        {{ $editing ? 'Edit Produk' : 'Tambah Produk' }}
-                    </h2>
+        <div class="fixed inset-0 bg-black/70 flex items-end sm:items-center justify-center z-[100] sm:p-4"
+             wire:click="$set('showModal', false)"
+             x-data
+             x-init="document.body.style.overflow = 'hidden'"
+             x-on:unmount="document.body.style.overflow = 'auto'">
 
-                    <form wire:submit="save" class="space-y-5">
+            <div class="bg-surface rounded-t-3xl sm:rounded-3xl w-full max-w-lg max-h-[92vh] overflow-auto shadow-2xl"
+                 wire:click.stop>
+
+                <!-- Header Modal -->
+                <div class="flex items-center justify-between border-b border-border px-5 md:px-8 py-4 md:py-5 sticky top-0 bg-surface z-10">
+                    <h2 class="text-xl md:text-2xl font-bold text-text-dark">
+                        {{ $editing ? 'Edit Produk' : 'Tambah Produk Baru' }}
+                    </h2>
+                    <button wire:click="$set('showModal', false)"
+                            class="w-9 h-9 flex items-center justify-center text-text-muted hover:text-text-dark transition">
+                        <x-lucide-x class="w-5 h-5" />
+                    </button>
+                </div>
+
+                <div class="p-5 md:p-8">
+                    <form wire:submit="save" class="space-y-5 md:space-y-6">
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1.5">Kategori</label>
+                            <label class="block text-sm font-medium text-text-dark mb-2">Kategori</label>
                             <select wire:model="category_id"
-                                    class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:ring-2 focus:ring-gray-900 focus:border-transparent">
-                                <option value="">Pilih kategori</option>
-                                @foreach ($categories as $category)
-                                    <option value="{{ $category->id }}">{{ $category->name }}</option>
+                                    class="w-full bg-background border border-border rounded-2xl px-4 md:px-5 py-3.5 md:py-4 focus:border-accent transition">
+                                <option value="">Pilih Kategori</option>
+                                @foreach ($categories as $cat)
+                                    <option value="{{ $cat->id }}">{{ $cat->name }}</option>
                                 @endforeach
                             </select>
-                            @error('category_id') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+                            @error('category_id') <p class="text-danger text-xs mt-1">{{ $message }}</p> @enderror
                         </div>
 
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1.5">Nama Produk</label>
+                            <label class="block text-sm font-medium text-text-dark mb-2">Nama Produk</label>
                             <input type="text" wire:model="name"
-                                   class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm">
-                            @error('name') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+                                   class="w-full bg-background border border-border rounded-2xl px-4 md:px-5 py-3.5 md:py-4 focus:border-accent transition">
+                            @error('name') <p class="text-danger text-xs mt-1">{{ $message }}</p> @enderror
                         </div>
 
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1.5">Harga</label>
+                            <label class="block text-sm font-medium text-text-dark mb-2">Harga (Rp)</label>
                             <input type="number" wire:model="price"
-                                   class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm">
-                            @error('price') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+                                   class="w-full bg-background border border-border rounded-2xl px-4 md:px-5 py-3.5 md:py-4 focus:border-accent transition">
+                            @error('price') <p class="text-danger text-xs mt-1">{{ $message }}</p> @enderror
                         </div>
 
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1.5">Deskripsi</label>
+                            <label class="block text-sm font-medium text-text-dark mb-2">Deskripsi</label>
                             <textarea wire:model="description" rows="3"
-                                      class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm"></textarea>
+                                      class="w-full bg-background border border-border rounded-2xl px-4 md:px-5 py-3.5 md:py-4 focus:border-accent transition"></textarea>
                         </div>
 
-                        <div class="flex items-center">
+                        <div class="flex items-center gap-3">
                             <input type="checkbox" id="is_active" wire:model="is_active"
-                                   class="rounded border-gray-300 text-gray-900 focus:ring-gray-900 h-4 w-4">
-                            <label for="is_active" class="ml-2 text-sm font-medium text-gray-750">Menu Aktif / Tersedia</label>
+                                   class="w-5 h-5 text-primary border-border rounded focus:ring-accent">
+                            <label for="is_active" class="text-sm font-medium text-text-dark cursor-pointer">
+                                Produk aktif dan tersedia
+                            </label>
                         </div>
 
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1.5">Gambar</label>
+                            <label class="block text-sm font-medium text-text-dark mb-2">Gambar Produk</label>
                             <input type="file" wire:model="image"
-                                   class="w-full text-sm file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-medium file:bg-gray-100 hover:file:bg-gray-200">
-                            <div wire:loading wire:target="image" class="text-xs text-gray-400 mt-2">Mengunggah...</div>
+                                   class="w-full text-sm file:mr-4 file:py-3 file:px-5 md:file:px-6 file:rounded-2xl file:border-0 file:bg-background file:text-text-dark hover:file:bg-border">
                             @if ($image)
-                                <img src="{{ $image->temporaryUrl() }}" class="mt-3 w-20 h-20 object-cover rounded-xl">
+                                <img src="{{ $image->temporaryUrl() }}" class="mt-4 w-24 h-24 object-cover rounded-2xl border border-border">
                             @endif
-                            @error('image') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+                            @error('image') <p class="text-danger text-xs mt-1">{{ $message }}</p> @enderror
                         </div>
 
-                        <div class="flex flex-col sm:flex-row gap-3 pt-4">
-                            <button type="button" wire:click="$set('showModal', false)"
-                                    class="w-full sm:flex-1 py-3.5 text-sm font-medium text-gray-600 bg-gray-100 hover:bg-gray-200 rounded-xl transition-colors">
+                        <div class="flex gap-3 md:gap-4 pt-4 md:pt-6">
+                            <button type="button"
+                                    wire:click="$set('showModal', false)"
+                                    class="flex-1 py-3.5 md:py-4 text-text-muted font-medium bg-background hover:bg-border rounded-2xl transition">
                                 Batal
                             </button>
                             <button type="submit"
-                                    class="w-full sm:flex-1 py-3.5 text-sm font-medium bg-gray-900 text-white rounded-xl hover:bg-gray-800 transition-colors">
-                                Simpan
+                                    class="flex-1 py-3.5 md:py-4 font-semibold bg-primary text-surface hover:bg-primary-dark rounded-2xl transition">
+                                {{ $editing ? 'Simpan Perubahan' : 'Tambah Produk' }}
                             </button>
                         </div>
                     </form>

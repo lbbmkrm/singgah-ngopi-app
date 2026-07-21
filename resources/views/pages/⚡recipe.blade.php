@@ -8,11 +8,11 @@ use App\Models\Ingredient;
 use App\Models\Recipe;
 
 new
-#[Title('Resep')]
+#[Title('Kelola Resep')]
 class extends Component {
 
     public $selectedProductId = '';
-    public array $rows = []; // [['ingredient_id' => '', 'quantity' => '']]
+    public array $rows = [];
 
     public function mount(): void
     {
@@ -81,63 +81,90 @@ class extends Component {
 
 };
 ?>
-<div class="p-6 max-w-2xl">
-    <h1 class="text-xl font-semibold text-gray-900 mb-6">Kelola Resep</h1>
+
+<div class="max-w-2xl mx-auto px-4 sm:px-6 py-6 md:py-8">
+
+    <div class="flex items-center justify-between mb-6 md:mb-8">
+        <div>
+            <h1 class="text-2xl md:text-3xl font-bold text-text-dark tracking-tight">Kelola Resep</h1>
+            <p class="text-sm md:text-base text-text-muted mt-1">Tentukan komposisi bahan baku untuk setiap produk</p>
+        </div>
+    </div>
 
     @if (session('status'))
-        <div class="mb-4 text-sm text-green-700 bg-green-50 border border-green-200 rounded-lg p-3">
+        <div class="mb-6 bg-success/10 border border-success/20 text-success rounded-2xl p-4 text-sm flex items-center gap-2">
+            <x-lucide-check-circle-2 class="w-5 h-5 flex-shrink-0" />
             {{ session('status') }}
         </div>
     @endif
 
-    <div class="bg-white border border-gray-200 rounded-xl p-6 space-y-5">
-        <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">Pilih Produk</label>
-            <select wire:model.live="selectedProductId" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm">
-                <option value="">-- pilih produk --</option>
+    <div class="bg-surface border border-border rounded-2xl md:rounded-3xl p-5 md:p-8">
+
+        <div class="mb-6 md:mb-8">
+            <label class="block text-sm font-medium text-text-dark mb-2">Pilih Produk</label>
+            <select wire:model.live="selectedProductId"
+                    class="w-full bg-background border border-border rounded-2xl px-4 md:px-5 py-3.5 md:py-4 focus:border-accent transition">
+                <option value="">-- Pilih Produk --</option>
                 @foreach ($products as $product)
                     <option value="{{ $product->id }}">{{ $product->name }}</option>
                 @endforeach
             </select>
-            @error('selectedProductId') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+            @error('selectedProductId') <p class="mt-2 text-danger text-xs">{{ $message }}</p> @enderror
         </div>
 
         @if ($selectedProductId)
-            <div class="space-y-3">
-                <label class="block text-sm font-medium text-gray-700">Komposisi Bahan Baku</label>
+            <div>
+                <label class="block text-sm font-medium text-text-dark mb-4">Komposisi Bahan Baku</label>
 
                 @foreach ($rows as $i => $row)
-                    <div class="flex gap-2 items-start" wire:key="row-{{ $i }}">
-                        <select wire:model="rows.{{ $i }}.ingredient_id"
-                                class="flex-1 rounded-lg border border-gray-300 px-3 py-2 text-sm">
-                            <option value="">-- bahan baku --</option>
-                            @foreach ($ingredients as $ingredient)
-                                <option value="{{ $ingredient->id }}">{{ $ingredient->name }} ({{ $ingredient->unit }})</option>
-                            @endforeach
-                        </select>
+                    <div class="flex flex-col sm:flex-row gap-3 sm:items-start mb-4 pb-4 sm:pb-0 border-b sm:border-0 border-border last:border-0" wire:key="row-{{ $i }}">
+                        <div class="flex-1">
+                            <select wire:model="rows.{{ $i }}.ingredient_id"
+                                    class="w-full bg-background border border-border rounded-2xl px-4 md:px-5 py-3.5 md:py-4 focus:border-accent transition">
+                                <option value="">-- Pilih Bahan Baku --</option>
+                                @foreach ($ingredients as $ingredient)
+                                    <option value="{{ $ingredient->id }}">
+                                        {{ $ingredient->name }} ({{ $ingredient->unit }})
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
 
-                        <input type="number" step="0.01" wire:model="rows.{{ $i }}.quantity"
-                               placeholder="Jumlah"
-                               class="w-28 rounded-lg border border-gray-300 px-3 py-2 text-sm">
+                        <div class="flex gap-3">
+                            <div class="flex-1 sm:flex-none sm:w-32">
+                                <input type="number" step="0.01" wire:model="rows.{{ $i }}.quantity"
+                                       placeholder="Jumlah"
+                                       class="w-full bg-background border border-border rounded-2xl px-4 md:px-5 py-3.5 md:py-4 focus:border-accent transition">
+                            </div>
 
-                        <button type="button" wire:click="removeRow({{ $i }})"
-                                class="text-red-500 hover:text-red-700 px-2 py-2 text-sm">✕</button>
+                            <button type="button" wire:click="removeRow({{ $i }})"
+                                    aria-label="Hapus baris"
+                                    class="flex-shrink-0 w-12 sm:w-11 flex items-center justify-center text-danger hover:bg-danger/10 rounded-2xl transition">
+                                <x-lucide-trash-2 class="w-5 h-5" />
+                            </button>
+                        </div>
                     </div>
                 @endforeach
 
-                @error('rows.*.ingredient_id') <p class="text-xs text-red-600">{{ $message }}</p> @enderror
-                @error('rows.*.quantity') <p class="text-xs text-red-600">{{ $message }}</p> @enderror
-                @error('rows') <p class="text-xs text-red-600">{{ $message }}</p> @enderror
+                @error('rows.*.ingredient_id') <p class="text-danger text-xs">{{ $message }}</p> @enderror
+                @error('rows.*.quantity') <p class="text-danger text-xs">{{ $message }}</p> @enderror
+                @error('rows') <p class="text-danger text-xs">{{ $message }}</p> @enderror
 
-                <button type="button" wire:click="addRow" class="text-sm text-gray-600 hover:text-gray-900">
-                    + Tambah bahan baku
+                <button type="button" wire:click="addRow"
+                        class="mt-4 text-sm text-text-muted hover:text-text-dark flex items-center gap-1.5">
+                    <x-lucide-plus class="w-4 h-4" /> Tambah bahan baku
                 </button>
             </div>
 
             <button wire:click="save"
-                    class="w-full bg-gray-900 text-white text-sm font-medium py-2.5 rounded-lg hover:bg-gray-800">
+                    class="mt-8 md:mt-10 w-full bg-primary hover:bg-primary-dark text-surface font-semibold py-3.5 md:py-4 rounded-2xl transition">
                 Simpan Resep
             </button>
+        @else
+            <div class="flex flex-col items-center gap-2 text-center py-10 md:py-12 text-text-muted">
+                <x-lucide-scroll class="w-8 h-8 text-text-muted/60" />
+                <span class="text-sm md:text-base">Pilih produk terlebih dahulu untuk mengatur resep.</span>
+            </div>
         @endif
     </div>
 </div>

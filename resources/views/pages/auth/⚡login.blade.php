@@ -4,7 +4,7 @@ use Livewire\Component;
 use Livewire\Attributes\Layout;
 use Illuminate\Support\Facades\Auth;
 
-new #[Layout('layouts::auth')] 
+new #[Layout('layouts::auth')]
 class extends Component
 {
     public string $username = '';
@@ -30,7 +30,7 @@ class extends Component
 ?>
 
 <div class="min-h-screen bg-background flex items-center justify-center p-4">
-    <div class="w-full max-w-4xl flex rounded-3xl overflow-hidden shadow-xl bg-surface">
+    <div class="w-full max-w-4xl flex rounded-2xl md:rounded-3xl overflow-hidden shadow-xl bg-surface">
 
         {{-- ===================== --}}
         {{-- PANEL KIRI (Branding) --}}
@@ -38,14 +38,14 @@ class extends Component
         <div class="hidden md:flex md:w-5/12 bg-primary flex-col items-center justify-center gap-8 px-10 py-12 text-surface">
 
             {{-- Logo --}}
-            <img src="{{ asset('images/singgah-ngopi-logo.png') }}" 
-                 alt="Logo Singgah Ngopi" 
+            <img src="{{ asset('images/singgah-ngopi-logo.png') }}"
+                 alt="Logo Singgah Ngopi"
                  class="w-40 h-40 object-contain drop-shadow-lg">
 
             {{-- Nama & Tagline --}}
             <div class="text-center">
                 <h1 class="text-4xl font-bold tracking-tight">Singgah Ngopi</h1>
-                
+
                 <div class="flex items-center gap-3 mt-4">
                     <div class="flex-1 h-px bg-accent/30"></div>
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-accent" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -65,7 +65,6 @@ class extends Component
                  viewBox="0 0 200 130" fill="none" stroke="currentColor"
                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                  aria-hidden="true">
-                <!-- SVG content tetap sama -->
                 <rect x="20" y="10" width="80" height="90" rx="6"/>
                 <rect x="30" y="20" width="20" height="16" rx="3"/>
                 <rect x="54" y="20" width="20" height="16" rx="3"/>
@@ -93,21 +92,29 @@ class extends Component
         {{-- ========================= --}}
         {{-- PANEL KANAN (Form Login)  --}}
         {{-- ========================= --}}
-        <div class="w-full md:w-7/12 flex flex-col items-center justify-center px-8 py-12 bg-surface">
+        <div class="w-full md:w-7/12 flex flex-col items-center justify-center px-6 sm:px-8 py-8 sm:py-12 bg-surface">
 
-            {{-- Avatar --}}
-            <div class="w-20 h-20 rounded-2xl bg-primary/10 flex items-center justify-center mb-6">
-                <svg xmlns="http://www.w3.org/2000/svg"
-                     class="w-10 h-10 text-primary"
-                     viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
-                </svg>
+            {{-- Logo (mobile) / Divider Beraksen (desktop) --}}
+            <div class="mb-5 md:mb-6">
+                {{-- Mobile: tampilkan logo toko --}}
+                <img src="{{ asset('images/singgah-ngopi-logo.png') }}"
+                     alt="Logo Singgah Ngopi"
+                     class="md:hidden w-16 h-16 object-contain drop-shadow-md mx-auto">
+
+                {{-- Desktop: divider beraksen, echo elemen di panel kiri --}}
+                <div class="hidden md:flex items-center gap-3 w-24">
+                    <div class="flex-1 h-px bg-accent/30"></div>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-accent flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"/>
+                    </svg>
+                    <div class="flex-1 h-px bg-accent/30"></div>
+                </div>
             </div>
 
-            <h2 class="text-3xl font-bold text-text-dark mb-1">Selamat Datang Kembali</h2>
-            <p class="text-text-muted mb-8">Masuk untuk mengelola kedai Anda</p>
+            <h2 class="text-2xl md:text-3xl font-bold text-text-dark mb-1 text-center">Selamat Datang Kembali</h2>
+            <p class="text-sm md:text-base text-text-muted mb-6 md:mb-8 text-center">Masuk untuk mengelola kedai Anda</p>
 
-            <form wire:submit="login" class="w-full max-w-sm space-y-6">
+            <form wire:submit="login" class="w-full max-w-sm space-y-5 md:space-y-6">
 
                 {{-- Username --}}
                 <div>
@@ -116,9 +123,7 @@ class extends Component
                     </label>
                     <div class="relative">
                         <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-text-muted" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
-                            </svg>
+                            <x-lucide-user class="w-5 h-5 text-text-muted" />
                         </div>
                         <input
                             type="text"
@@ -130,7 +135,7 @@ class extends Component
                         />
                     </div>
                     @error('username')
-                        <p class="mt-1.5 text-xs text-red-500">{{ $message }}</p>
+                    <p class="mt-1.5 text-xs text-danger">{{ $message }}</p>
                     @enderror
                 </div>
 
@@ -141,10 +146,7 @@ class extends Component
                     </label>
                     <div class="relative" x-data="{ show: false }">
                         <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-                                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                            </svg>
+                            <x-lucide-lock class="w-5 h-5 text-text-muted" />
                         </div>
                         <input
                             id="password"
@@ -157,27 +159,26 @@ class extends Component
                         <button
                             type="button"
                             @click="show = !show"
+                            aria-label="Tampilkan atau sembunyikan password"
                             class="absolute inset-y-0 right-0 flex items-center pr-4 text-text-muted hover:text-accent transition-colors"
                         >
-                            <!-- Toggle SVG tetap sama -->
+                            <x-lucide-eye x-show="!show" class="w-5 h-5" />
+                            <x-lucide-eye-off x-show="show" x-cloak class="w-5 h-5" />
                         </button>
                     </div>
                     @error('password')
-                        <p class="mt-1.5 text-xs text-red-500">{{ $message }}</p>
+                    <p class="mt-1.5 text-xs text-danger">{{ $message }}</p>
                     @enderror
                 </div>
 
                 {{-- Button Login --}}
                 <button
                     type="submit"
-                    class="w-full py-4 text-base font-semibold text-surface bg-primary hover:bg-primary-dark active:bg-primary-dark rounded-2xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent/50 data-loading:opacity-75 cursor-pointer"
+                    class="w-full py-3.5 md:py-4 text-base font-semibold text-surface bg-primary hover:bg-primary-dark active:bg-primary-dark rounded-2xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent/50 data-loading:opacity-75 cursor-pointer"
                 >
                     <span wire:loading.remove wire:target="login">Masuk</span>
                     <span wire:loading wire:target="login" class="flex items-center justify-center gap-2">
-                        <svg class="animate-spin h-5 w-5 text-surface" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
-                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
-                        </svg>
+                        <x-lucide-loader-2 class="w-5 h-5 animate-spin" />
                     </span>
                 </button>
 

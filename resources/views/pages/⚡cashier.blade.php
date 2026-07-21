@@ -1,6 +1,7 @@
 <?php
 
 use Livewire\Attributes\Layout;
+use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\Attributes\Title;
 use App\Models\Product;
@@ -21,7 +22,6 @@ class extends Component {
     public ?float $successTotal = null;
     public ?float $successPayment = null;
     public ?float $successChange = null;
-
 
     #[Url(as: 'q', keep: true)]
     public string $search = '';
@@ -65,7 +65,7 @@ class extends Component {
     public function clearCart(): void
     {
         $this->cart = [];
-        session()->flash('success', 'Keranjang berhasil dikosongkan.');
+        session()->flash('status', 'Keranjang berhasil dikosongkan.');
     }
 
     protected function hasSufficientStock(int $productId, int $requestedQty): bool
@@ -115,7 +115,7 @@ class extends Component {
     public function checkout(): void
     {
         if (empty($this->cart)) {
-            $this->addError('cart', 'Keranjang masih kosong. Silakan tambahkan produk terlebih dahulu.');
+            $this->addError('cart', 'Keranjang masih kosong.');
             return;
         }
 
@@ -163,7 +163,7 @@ class extends Component {
         $this->reset(['cart', 'paidAmount', 'showCheckout']);
         $this->showSuccess = true;
 
-        session()->flash('success', 'Transaksi berhasil disimpan.');
+        session()->flash('status', 'Transaksi berhasil disimpan.');
     }
 
     public function with(): array
@@ -178,40 +178,49 @@ class extends Component {
 };
 ?>
 
-<div class="p-4 lg:p-6 max-w-7xl mx-auto">
-    <div class="flex flex-col lg:flex-row gap-6">
+<div class="p-4 lg:p-8 max-w-7xl mx-auto pb-28 lg:pb-8">
+
+    <div class="flex flex-col lg:flex-row gap-6 lg:gap-8">
 
         <!-- Menu Section -->
-        <div class="flex-1">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-4">
-                <h1 class="text-2xl font-semibold text-gray-900">Cashier</h1>
+        <div class="flex-1 min-w-0">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-6 md:mb-8 gap-4">
+                <h1 class="text-2xl md:text-3xl font-bold text-text-dark">Cashier</h1>
 
                 <div class="relative flex-1 max-w-md">
                     <input type="text" wire:model.live.debounce.300ms="search"
                            placeholder="Cari nama produk..."
-                           class="w-full px-5 py-3 border border-gray-300 rounded-2xl focus:outline-none focus:border-gray-500">
+                           class="w-full bg-background border border-border rounded-2xl pl-5 pr-11 py-3.5 md:py-4 focus:border-accent transition">
                     @if($search)
                         <button wire:click="$set('search', '')"
-                                class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
-                            ✕
+                                class="absolute right-4 top-1/2 -translate-y-1/2 text-text-muted hover:text-text-dark">
+                            <x-lucide-x class="w-4 h-4" />
                         </button>
                     @endif
                 </div>
             </div>
 
-            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            @error('stock')
+            <div class="mb-4 bg-danger/10 border border-danger/20 text-danger rounded-2xl p-4 text-sm flex items-center gap-2">
+                <x-lucide-alert-triangle class="w-5 h-5 flex-shrink-0" />
+                {{ $message }}
+            </div>
+            @enderror
+
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
                 @forelse ($allProducts as $product)
                     <button wire:click="addToCart({{ $product->id }})"
-                            class="bg-white border border-gray-200 rounded-2xl p-4 hover:shadow-md transition text-left">
-                        <img src="{{ Storage::url($product->image) }}"
-                             class="w-full aspect-square object-cover rounded-xl mb-3">
-                        <p class="font-medium text-gray-900">{{ $product->name }}</p>
-                        <p class="text-lg font-semibold text-gray-700 mt-1">
+                            class="group bg-surface border border-border hover:border-accent/30 rounded-2xl md:rounded-3xl p-2 transition-all hover:shadow-md text-left">
+                        <img src="{{ $product->image ? Storage::url($product->image) : asset('images/placeholder.jpg') }}"
+                             alt="{{$product->name}}"
+                             class="w-full aspect-square object-cover rounded-xl md:rounded-2xl mb-3 md:mb-4 group-hover:scale-105 transition">
+                        <p class="font-semibold text-text-dark text-sm md:text-base truncate">{{ $product->name }}</p>
+                        <p class="text-base md:text-xl font-semibold text-primary mt-1 md:mt-2">
                             Rp {{ number_format($product->price, 0, ',', '.') }}
                         </p>
                     </button>
                 @empty
-                    <div class="col-span-full text-center py-12 text-gray-500">
+                    <div class="col-span-full text-center py-12 text-text-muted">
                         Produk tidak ditemukan.
                     </div>
                 @endforelse
@@ -219,54 +228,59 @@ class extends Component {
         </div>
 
         <!-- Cart Section -->
-        <div class="lg:w-96 bg-white border border-gray-200 rounded-3xl p-6 flex flex-col">
-            <h2 class="text-xl font-semibold mb-4">Pesanan Saat Ini</h2>
+        <div class="lg:w-96 bg-surface border border-border rounded-2xl md:rounded-3xl p-5 md:p-6 flex flex-col h-fit lg:sticky lg:top-6">
+            <h2 class="text-xl md:text-2xl font-semibold mb-4 md:mb-6">Pesanan Saat Ini</h2>
 
-            <div class="flex-1 overflow-auto space-y-4">
+            <div class="flex-1 overflow-auto space-y-3 mb-4 md:mb-6 max-h-[50vh] lg:max-h-none">
                 @forelse ($cart as $id => $item)
-                    <div class="flex justify-between items-center bg-gray-50 rounded-2xl p-4">
-                        <div class="flex-1">
-                            <p class="font-medium">{{ $item['name'] }}</p>
-                            <p class="text-sm text-gray-500">Rp {{ number_format($item['price'], 0, ',', '.') }}</p>
-                        </div>
-
-                        <div class="flex items-center gap-3">
-                            <button wire:click="decreaseQty({{ $id }})"
-                                    class="w-9 h-9 flex items-center justify-center bg-white border border-gray-300 rounded-xl text-xl font-light hover:bg-gray-100">
-                                −
-                            </button>
-                            <span class="w-8 text-center font-semibold">{{ $item['quantity'] }}</span>
-                            <button wire:click="addToCart({{ $id }})"
-                                    class="w-9 h-9 flex items-center justify-center bg-white border border-gray-300 rounded-xl text-xl font-light hover:bg-gray-100">
-                                +
-                            </button>
-                        </div>
-
-                        <div class="text-right ml-4">
-                            <p class="font-semibold">Rp {{ number_format($item['price'] * $item['quantity'], 0, ',', '.') }}</p>
+                    <div class="bg-background rounded-2xl p-4">
+                        <div class="flex justify-between items-start gap-3">
+                            <div class="min-w-0">
+                                <p class="font-medium text-text-dark truncate">{{ $item['name'] }}</p>
+                                <p class="text-sm text-text-muted">Rp {{ number_format($item['price'], 0, ',', '.') }}</p>
+                            </div>
                             <button wire:click="removeFromCart({{ $id }})"
-                                    class="text-red-500 text-xs mt-1 hover:text-red-600">Hapus</button>
+                                    class="flex-shrink-0 text-danger hover:bg-danger/10 p-1.5 rounded-lg transition">
+                                <x-lucide-trash-2 class="w-4 h-4" />
+                            </button>
+                        </div>
+
+                        <div class="flex justify-between items-center mt-3">
+                            <div class="flex items-center gap-2">
+                                <button wire:click="decreaseQty({{ $id }})"
+                                        class="w-8 h-8 flex items-center justify-center bg-surface border border-border rounded-xl hover:bg-white transition">
+                                    <x-lucide-minus class="w-3.5 h-3.5" />
+                                </button>
+                                <span class="w-6 text-center font-semibold text-sm">{{ $item['quantity'] }}</span>
+                                <button wire:click="addToCart({{ $id }})"
+                                        class="w-8 h-8 flex items-center justify-center bg-surface border border-border rounded-xl hover:bg-white transition">
+                                    <x-lucide-plus class="w-3.5 h-3.5" />
+                                </button>
+                            </div>
+                            <p class="font-semibold text-primary text-sm md:text-base">
+                                Rp {{ number_format($item['price'] * $item['quantity'], 0, ',', '.') }}
+                            </p>
                         </div>
                     </div>
                 @empty
-                    <p class="text-gray-400 py-8 text-center">Belum ada pesanan</p>
+                    <p class="text-text-muted py-10 text-center text-sm">Keranjang masih kosong</p>
                 @endforelse
             </div>
 
-            <div class="border-t pt-4 mt-4">
-                <div class="flex justify-between text-lg font-semibold">
-                    <span>Total</span>
-                    <span>Rp {{ number_format($this->total, 0, ',', '.') }}</span>
+            <div class="border-t border-border pt-4 md:pt-6">
+                <div class="flex justify-between text-lg md:text-xl font-semibold">
+                    <span class="text-text-dark">Total</span>
+                    <span class="text-primary">Rp {{ number_format($this->total, 0, ',', '.') }}</span>
                 </div>
             </div>
 
-            <div class="mt-6 space-y-3">
+            <div class="mt-6 md:mt-8 space-y-3">
                 <button wire:click="clearCart"
-                        class="w-full py-3 border border-gray-300 rounded-2xl text-gray-600 hover:bg-gray-50">
+                        class="w-full py-3 md:py-4 border border-border rounded-2xl text-text-muted hover:bg-background transition text-sm md:text-base">
                     Hapus Semua
                 </button>
                 <button wire:click="openCheckout"
-                        class="w-full py-4 bg-gray-900 text-white rounded-2xl font-medium">
+                        class="w-full py-3 md:py-4 bg-primary text-surface rounded-2xl font-semibold hover:bg-primary-dark transition">
                     Bayar Sekarang
                 </button>
             </div>
@@ -275,47 +289,44 @@ class extends Component {
 
     <!-- Checkout Modal -->
     @if ($showCheckout)
-        <div class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-            <div class="bg-white rounded-3xl max-w-md w-full p-6">
-                <h3 class="text-xl font-bold mb-6">Konfirmasi Pembayaran</h3>
+        <div class="fixed inset-0 bg-black/70 flex items-end sm:items-center justify-center z-[100] sm:p-4"
+             wire:click="$set('showCheckout', false)">
+            <div class="bg-surface rounded-t-3xl sm:rounded-3xl max-w-md w-full max-h-[92vh] overflow-auto p-5 md:p-8" wire:click.stop>
+                <h3 class="text-xl md:text-2xl font-bold mb-5 md:mb-6">Konfirmasi Pembayaran</h3>
 
-                @error('cart')
-                    <div class="bg-red-50 border border-red-200 text-red-600 p-3 rounded-2xl mb-4">
-                        {{ $message }}
-                    </div>
-                @enderror
-
-                <div class="bg-gray-50 rounded-2xl p-4 mb-6">
-                    <div class="flex justify-between mb-2">
-                        <span class="text-gray-600">Total</span>
-                        <span class="font-bold">Rp {{ number_format($this->total, 0, ',', '.') }}</span>
+                <div class="bg-background rounded-2xl p-5 md:p-6 mb-5 md:mb-6">
+                    <div class="flex justify-between">
+                        <span class="text-text-muted">Total Belanja</span>
+                        <span class="font-semibold">Rp {{ number_format($this->total, 0, ',', '.') }}</span>
                     </div>
                 </div>
 
                 <input type="number" wire:model="paidAmount"
-                       class="w-full text-2xl font-semibold text-center border border-gray-300 rounded-2xl py-4 focus:outline-none"
+                       inputmode="numeric"
+                       class="w-full text-2xl md:text-3xl font-semibold text-center bg-background border border-border rounded-2xl py-5 md:py-6 focus:border-accent"
                        placeholder="Masukkan jumlah uang">
+                @error('paidAmount') <p class="text-danger text-xs mt-2 text-center">{{ $message }}</p> @enderror
 
                 @if ($paidAmount)
-                    <div class="mt-4 p-4 bg-green-50 rounded-2xl text-center">
-                        <p class="text-sm text-green-600">Kembalian</p>
-                        <p class="text-2xl font-bold text-green-700">
+                    <div class="mt-5 md:mt-6 p-5 md:p-6 bg-success/10 rounded-2xl text-center">
+                        <p class="text-success text-sm">Kembalian</p>
+                        <p class="text-2xl md:text-3xl font-bold text-success">
                             Rp {{ number_format($paidAmount - $this->total, 0, ',', '.') }}
                         </p>
                     </div>
                 @endif
 
-                <div class="grid grid-cols-3 gap-3 mt-6">
-                    <button wire:click="setQuickAmount(50000)" class="py-3 bg-gray-100 hover:bg-gray-200 rounded-2xl text-sm">50.000</button>
-                    <button wire:click="setQuickAmount(100000)" class="py-3 bg-gray-100 hover:bg-gray-200 rounded-2xl text-sm">100.000</button>
-                    <button wire:click="setExactAmount" class="py-3 bg-gray-100 hover:bg-gray-200 rounded-2xl text-sm">Pas</button>
+                <div class="grid grid-cols-3 gap-2 md:gap-3 mt-6 md:mt-8">
+                    <button wire:click="setQuickAmount(50000)" class="py-3 md:py-4 bg-background hover:bg-accent/10 rounded-2xl text-xs md:text-sm">50.000</button>
+                    <button wire:click="setQuickAmount(100000)" class="py-3 md:py-4 bg-background hover:bg-accent/10 rounded-2xl text-xs md:text-sm">100.000</button>
+                    <button wire:click="setExactAmount" class="py-3 md:py-4 bg-background hover:bg-accent/10 rounded-2xl text-xs md:text-sm">Pas</button>
                 </div>
 
-                <div class="flex gap-3 mt-8">
+                <div class="flex gap-3 md:gap-4 mt-8 md:mt-10">
                     <button wire:click="closeCheckout"
-                            class="flex-1 py-4 border border-gray-300 rounded-2xl">Batal</button>
+                            class="flex-1 py-3.5 md:py-4 border border-border rounded-2xl text-text-muted">Batal</button>
                     <button wire:click="checkout"
-                            class="flex-1 py-4 bg-green-600 text-white rounded-2xl">Konfirmasi</button>
+                            class="flex-1 py-3.5 md:py-4 bg-success text-surface rounded-2xl font-medium">Konfirmasi Bayar</button>
                 </div>
             </div>
         </div>
@@ -323,25 +334,30 @@ class extends Component {
 
     <!-- Success Modal -->
     @if ($showSuccess)
-        <div class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-            <div class="bg-white rounded-3xl max-w-md w-full p-8 text-center">
-                <div class="text-green-500 text-6xl mb-4">✓</div>
-                <h3 class="text-2xl font-bold mb-2">Pembayaran Berhasil!</h3>
-                <p class="text-gray-600 mb-6">Transaksi telah diproses</p>
+        <div class="fixed inset-0 bg-black/70 flex items-end sm:items-center justify-center z-[100] sm:p-4"
+             wire:click="$set('showSuccess', false)">
+            <div class="bg-surface rounded-t-3xl sm:rounded-3xl max-w-md w-full p-6 md:p-10 text-center" wire:click.stop>
+                <div class="w-16 h-16 md:w-20 md:h-20 bg-success/10 text-success rounded-full flex items-center justify-center mx-auto mb-5 md:mb-6">
+                    <x-lucide-check class="w-8 h-8 md:w-10 md:h-10" />
+                </div>
+                <h3 class="text-2xl md:text-3xl font-bold text-text-dark mb-2">Pembayaran Berhasil!</h3>
+                <p class="text-sm md:text-base text-text-muted mb-6 md:mb-8">Terima kasih telah berbelanja di Singgah Ngopi</p>
 
-                <div class="bg-gray-50 rounded-2xl p-5 text-left mb-6">
-                    <div class="flex justify-between mb-2">
-                        <span>Total</span>
-                        <span>Rp {{ number_format($successTotal, 0, ',', '.') }}</span>
+                <div class="bg-background rounded-2xl p-5 md:p-6 text-left mb-6 md:mb-8">
+                    <div class="flex justify-between mb-3">
+                        <span class="text-text-muted text-sm md:text-base">Total</span>
+                        <span class="font-semibold text-sm md:text-base">Rp {{ number_format($successTotal, 0, ',', '.') }}</span>
                     </div>
                     <div class="flex justify-between">
-                        <span>Kembalian</span>
-                        <span class="text-green-600">Rp {{ number_format($successChange, 0, ',', '.') }}</span>
+                        <span class="text-text-muted text-sm md:text-base">Kembalian</span>
+                        <span class="text-success font-semibold text-sm md:text-base">Rp {{ number_format($successChange, 0, ',', '.') }}</span>
                     </div>
                 </div>
 
                 <button wire:click="$set('showSuccess', false)"
-                        class="w-full py-4 bg-gray-900 text-white rounded-2xl">Selesai</button>
+                        class="w-full py-3.5 md:py-4 bg-primary text-surface rounded-2xl font-semibold">
+                    Selesai
+                </button>
             </div>
         </div>
     @endif

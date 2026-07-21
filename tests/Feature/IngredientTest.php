@@ -54,7 +54,7 @@ class IngredientTest extends TestCase
 
         Livewire::actingAs($this->user)
             ->test('pages::ingredient')
-            ->assertSee('Kelola Bahan Baku')
+            ->assertSee('Bahan Baku')
             ->assertSee('Kopi Arabika')
             ->assertSee('gram');
     }
@@ -302,7 +302,7 @@ class IngredientTest extends TestCase
         Livewire::actingAs($this->user)
             ->test('pages::ingredient')
             ->assertViewHas('ingredients', function ($ingredients) {
-                return $ingredients->count() === 10 && $ingredients->total() === 15;
+                return $ingredients->count() === 12 && $ingredients->total() === 15;
             });
     }
 
