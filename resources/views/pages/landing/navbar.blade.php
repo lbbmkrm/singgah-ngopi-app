@@ -6,17 +6,24 @@
 >
     <div class="max-w-7xl mx-auto flex justify-between items-center">
         <!-- Logo -->
-        <a href="/"
-           :class="scrolled ? 'text-primary' : 'text-white'"
-           class="text-2xl sm:text-3xl font-serif font-bold tracking-tight transition-colors duration-300">
-            @php
-                $shopName = strtoupper($profile->shop_name ?? 'Singgah Ngopi');
-                $words = explode(' ', $shopName, 2);
-            @endphp
-            @if(count($words) > 1)
-                {{ $words[0] }}<span class="text-accent">{{ $words[1] }}</span>
+        <a href="/" class="flex items-center gap-3 decoration-none">
+            @if($profile && $profile->logo)
+                <img src="{{ Storage::url($profile->logo) }}" alt="Logo {{ $profile->shop_name }}" class="h-10 sm:h-12 w-auto object-contain">
+            @elseif(file_exists(public_path('images/singgah-ngopi-logo-monokrom.png')))
+                <img :src="scrolled ? '{{ asset('images/singgah-ngopi-logo.png') }}' : '{{ asset('images/singgah-ngopi-logo-monokrom.png') }}'" 
+                     alt="Singgah Ngopi" class="h-10 sm:h-12 w-auto object-contain transition-all duration-300">
             @else
-                {{ $shopName }}
+                <span :class="scrolled ? 'text-primary' : 'text-white'" class="text-2xl sm:text-3xl font-serif font-bold tracking-tight transition-colors duration-300">
+                    @php
+                        $shopName = strtoupper($profile->shop_name ?? 'Singgah Ngopi');
+                        $words = explode(' ', $shopName, 2);
+                    @endphp
+                    @if(count($words) > 1)
+                        {{ $words[0] }}<span class="text-accent">{{ $words[1] }}</span>
+                    @else
+                        {{ $shopName }}
+                    @endif
+                </span>
             @endif
         </a>
 

@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="{{ asset('images/singgah-ngopi-logo.png') }}" type="image/png">
     <title>{{ $title ?? 'Singgah Ngopi' }} - Singgah Ngopi</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -21,15 +22,24 @@
         >
             {{-- Logo --}}
             <div class="h-16 flex items-center gap-3 px-5 border-b border-gray-100 overflow-hidden">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-gray-700 flex-shrink-0"
-                     viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"
-                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M10 20 Q10 44 32 44 Q54 44 54 20 Z"/>
-                    <path d="M54 26 Q62 26 62 33 Q62 40 54 40"/>
-                    <line x1="6" y1="48" x2="58" y2="48"/>
-                </svg>
+                @php
+                    $profile = \App\Models\ShopProfile::first();
+                @endphp
+                @if($profile && $profile->logo)
+                    <img src="{{ Storage::url($profile->logo) }}" alt="Logo" class="w-8 h-8 rounded-lg object-cover flex-shrink-0">
+                @elseif(file_exists(public_path('images/singgah-ngopi-logo-monokrom.png')))
+                    <img src="{{ asset('images/singgah-ngopi-logo-monokrom.png') }}" alt="Logo" class="w-8 h-8 rounded-lg object-cover flex-shrink-0">
+                @else
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-gray-700 flex-shrink-0"
+                         viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M10 20 Q10 44 32 44 Q54 44 54 20 Z"/>
+                        <path d="M54 26 Q62 26 62 33 Q62 40 54 40"/>
+                        <line x1="6" y1="48" x2="58" y2="48"/>
+                    </svg>
+                @endif
                 <span x-show="!sidebarCollapsed" x-transition class="font-semibold text-gray-800 whitespace-nowrap">
-                    Singgah Ngopi
+                    {{ $profile->shop_name ?? 'Singgah Ngopi' }}
                 </span>
             </div>
 
@@ -37,14 +47,14 @@
             <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
                 @php
                     $menu = [
-                        ['route' => 'dashboard', 'label' => 'Dashboard', 'icon' => 'grid'],
-                        ['route' => 'product', 'label' => 'Kelola Produk', 'icon' => 'box'],
-                        ['route' => 'ingredient', 'label' => 'Bahan Baku', 'icon' => 'layers'],
-                        ['route' => 'recipe', 'label' => 'Kelola Resep', 'icon' => 'clipboard'],
-                        ['route' => 'cashier', 'label' => 'Transaksi Kasir', 'icon' => 'cart'],
-                        ['route' => 'history', 'label' => 'Riwayat Transaksi', 'icon' => 'clock'],
-                        ['route' => 'report', 'label' => 'Laporan Penjualan', 'icon' => 'chart'],
-                        ['route' => 'shop-profile', 'label' => 'Shop Profile', 'icon' => 'globe'],
+                        ['route' => 'dashboard', 'label' => 'Dashboard', 'icon' => 'layout-dashboard'],
+                        ['route' => 'product', 'label' => 'Kelola Produk', 'icon' => 'coffee'],
+                        ['route' => 'ingredient', 'label' => 'Bahan Baku', 'icon' => 'package-2'],
+                        ['route' => 'recipe', 'label' => 'Kelola Resep', 'icon' => 'scroll'],
+                        ['route' => 'cashier', 'label' => 'Transaksi Kasir', 'icon' => 'shopping-cart'],
+                        ['route' => 'history', 'label' => 'Riwayat Transaksi', 'icon' => 'history'],
+                        ['route' => 'report', 'label' => 'Laporan Penjualan', 'icon' => 'line-chart'],
+                        ['route' => 'shop-profile', 'label' => 'Shop Profile', 'icon' => 'settings'],
                     ];
                 @endphp
 
@@ -54,10 +64,20 @@
                        class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition
                               {{ request()->routeIs($item['route']) ? 'bg-gray-900 text-white' : 'text-gray-600 hover:bg-gray-100' }}"
                     >
-                        <x-dynamic-component :component="'icons.' . $item['icon']" class="w-5 h-5 flex-shrink-0" />
+                        <x-dynamic-component :component="'lucide-' . $item['icon']" class="w-5 h-5 flex-shrink-0" />
                         <span x-show="!sidebarCollapsed" x-transition class="whitespace-nowrap">{{ $item['label'] }}</span>
                     </a>
                 @endforeach
+
+                <div class="pt-4 mt-4 border-t border-gray-100">
+                    <a href="{{ route('home') }}"
+                       target="_blank"
+                       class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-100 transition"
+                    >
+                        <x-dynamic-component component="lucide-external-link" class="w-5 h-5 flex-shrink-0" />
+                        <span x-show="!sidebarCollapsed" x-transition class="whitespace-nowrap">Lihat Landing Page</span>
+                    </a>
+                </div>
             </nav>
 
             {{-- Toggle collapse --}}

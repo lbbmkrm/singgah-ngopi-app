@@ -8,7 +8,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
 </head>
-<body class="bg-gray-50" x-data="{ sidebarCollapsed: localStorage.getItem('sidebar-collapsed') === 'true' }"
+<body class="bg-background" x-data="{ sidebarCollapsed: localStorage.getItem('sidebar-collapsed') === 'true' }"
       x-init="$watch('sidebarCollapsed', value => localStorage.setItem('sidebar-collapsed', value))">
 
     <div class="flex h-screen overflow-hidden">
