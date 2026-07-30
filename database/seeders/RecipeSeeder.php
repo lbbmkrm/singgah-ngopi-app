@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
@@ -16,33 +15,139 @@ class RecipeSeeder extends Seeder
     {
         $now = Carbon::now();
 
-        // Ambil product dan ingredient berdasarkan nama
-        $espressoId = DB::table('products')->where('name', 'Espresso')->value('id');
-        $latteId = DB::table('products')->where('name', 'Latte')->value('id');
-        $hotChocoId = DB::table('products')->where('name', 'Hot Chocolate')->value('id');
+        // Helper untuk mengambil id berdasarkan nama
+        $product = fn(string $name) => DB::table('products')
+            ->where('name', $name)
+            ->value('id');
 
-        $coffeeBeansId = DB::table('ingredients')->where('name', 'Coffee Beans')->value('id');
-        $milkId = DB::table('ingredients')->where('name', 'Milk')->value('id');
-        $chocoId = DB::table('ingredients')->where('name', 'Chocolate Syrup')->value('id');
-        $waterId = DB::table('ingredients')->where('name', 'Water')->value('id');
+        $ingredient = fn(string $name) => DB::table('ingredients')
+            ->where('name', $name)
+            ->value('id');
+
+        // Daftar resep
+        $recipeData = [
+
+            // ==========================
+            // Coffee
+            // ==========================
+
+            'Espresso' => [
+                ['Biji Kopi', 18],
+                ['Air Mineral', 30],
+            ],
+
+            'Americano' => [
+                ['Biji Kopi', 18],
+                ['Air Mineral', 150],
+            ],
+
+            'Cappuccino' => [
+                ['Biji Kopi', 18],
+                ['Susu Fresh Milk', 150],
+            ],
+
+            'Cafe Latte' => [
+                ['Biji Kopi', 18],
+                ['Susu Fresh Milk', 180],
+            ],
+
+            'Kopi Susu Gula Aren' => [
+                ['Biji Kopi', 18],
+                ['Susu Fresh Milk', 150],
+                ['Gula Aren', 20],
+            ],
+
+            'Kopi Tubruk' => [
+                ['Biji Kopi', 15],
+                ['Air Mineral', 180],
+            ],
+
+            'Sanger' => [
+                ['Biji Kopi', 18],
+                ['Susu Fresh Milk', 120],
+                ['Gula Pasir', 10],
+            ],
+
+            'V60' => [
+                ['Biji Kopi', 20],
+                ['Air Mineral', 300],
+            ],
+
+            // ==========================
+            // Non Coffee
+            // ==========================
+
+            'Green Tea' => [
+                ['Green Tea Powder', 15],
+                ['Susu Fresh Milk', 180],
+            ],
+
+            'Matcha' => [
+                ['Matcha Powder', 15],
+                ['Susu Fresh Milk', 180],
+            ],
+
+            'Milk Tea' => [
+                ['Teh Hitam', 10],
+                ['Susu Fresh Milk', 180],
+                ['Gula Pasir', 10],
+            ],
+
+            'Susu' => [
+                ['Susu Fresh Milk', 200],
+            ],
+
+            // ==========================
+            // Snack
+            // ==========================
+
+            'Kentang Goreng' => [
+                ['Kentang Beku', 150],
+            ],
+
+            'Nugget' => [
+                ['Nugget Ayam', 6],
+            ],
+
+            'Roti' => [
+                ['Roti Tawar', 2],
+            ],
+
+            'Roti Bakar' => [
+                ['Roti Tawar', 2],
+            ],
+
+            'Pisang Goreng' => [
+                ['Pisang', 2],
+            ],
+        ];
 
         $recipes = [];
 
-        if ($espressoId && $coffeeBeansId) {
-            $recipes[] = ['product_id' => $espressoId, 'ingredient_id' => $coffeeBeansId, 'quantity' => 18.00, 'created_at' => $now, 'updated_at' => $now];
-            if ($waterId) {
-                $recipes[] = ['product_id' => $espressoId, 'ingredient_id' => $waterId, 'quantity' => 30.00, 'created_at' => $now, 'updated_at' => $now];
+        foreach ($recipeData as $productName => $ingredients) {
+
+            $productId = $product($productName);
+
+            if (!$productId) {
+                continue;
             }
-        }
 
-        if ($latteId && $coffeeBeansId && $milkId) {
-            $recipes[] = ['product_id' => $latteId, 'ingredient_id' => $coffeeBeansId, 'quantity' => 18.00, 'created_at' => $now, 'updated_at' => $now];
-            $recipes[] = ['product_id' => $latteId, 'ingredient_id' => $milkId, 'quantity' => 200.00, 'created_at' => $now, 'updated_at' => $now];
-        }
+            foreach ($ingredients as [$ingredientName, $quantity]) {
 
-        if ($hotChocoId && $chocoId && $milkId) {
-            $recipes[] = ['product_id' => $hotChocoId, 'ingredient_id' => $chocoId, 'quantity' => 40.00, 'created_at' => $now, 'updated_at' => $now];
-            $recipes[] = ['product_id' => $hotChocoId, 'ingredient_id' => $milkId, 'quantity' => 200.00, 'created_at' => $now, 'updated_at' => $now];
+                $ingredientId = $ingredient($ingredientName);
+
+                if (!$ingredientId) {
+                    continue;
+                }
+
+                $recipes[] = [
+                    'product_id' => $productId,
+                    'ingredient_id' => $ingredientId,
+                    'quantity' => $quantity,
+                    'created_at' => $now,
+                    'updated_at' => $now,
+                ];
+            }
         }
 
         if (!empty($recipes)) {

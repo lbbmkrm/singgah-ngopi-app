@@ -30,7 +30,6 @@ class DatabaseSeeder extends Seeder
             IngredientSeeder::class,
             RecipeSeeder::class,
             TransactionSeeder::class,
-            TransactionDetailSeeder::class,
         ]);
     }
 }

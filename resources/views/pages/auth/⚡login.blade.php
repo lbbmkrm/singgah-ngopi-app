@@ -135,7 +135,7 @@ class extends Component
                         />
                     </div>
                     @error('username')
-                    <p class="mt-1.5 text-xs text-danger">{{ $message }}</p>
+                        <p class="mt-1.5 text-xs text-danger">{{ $message }}</p>
                     @enderror
                 </div>
 
@@ -167,7 +167,7 @@ class extends Component
                         </button>
                     </div>
                     @error('password')
-                    <p class="mt-1.5 text-xs text-danger">{{ $message }}</p>
+                        <p class="mt-1.5 text-xs text-danger">{{ $message }}</p>
                     @enderror
                 </div>
 

@@ -17,9 +17,24 @@ class CategorySeeder extends Seeder
         $now = Carbon::now();
 
         DB::table('categories')->insert([
-            ['name' => 'Coffee', 'description' => 'Minuman berbasis kopi', 'created_at' => $now, 'updated_at' => $now],
-            ['name' => 'Non-Coffee', 'description' => 'Minuman non-kopi seperti teh dan cokelat', 'created_at' => $now, 'updated_at' => $now],
-            ['name' => 'Snack', 'description' => 'Makanan ringan dan kue', 'created_at' => $now, 'updated_at' => $now],
-        ]);
+    [
+        'name' => 'Coffee',
+        'description' => 'Minuman berbasis kopi seperti espresso, latte, americano, dan manual brew.',
+        'created_at' => $now,
+        'updated_at' => $now,
+    ],
+    [
+        'name' => 'Non-Coffee',
+        'description' => 'Minuman tanpa kopi seperti matcha, green tea, milk tea, dan susu.',
+        'created_at' => $now,
+        'updated_at' => $now,
+    ],
+    [
+        'name' => 'Snack',
+        'description' => 'Makanan ringan pendamping kopi seperti roti bakar, kentang goreng, nugget, dan pisang goreng.',
+        'created_at' => $now,
+        'updated_at' => $now,
+    ],
+]);
     }
 }
