@@ -78,6 +78,7 @@
             @php
                 $menu = [
                     ['route' => 'dashboard', 'label' => 'Dashboard', 'icon' => 'layout-dashboard'],
+                    ['route' => 'category', 'label' => 'Kategori', 'icon' => 'tags'],
                     ['route' => 'product', 'label' => 'Kelola Produk', 'icon' => 'coffee'],
                     ['route' => 'ingredient', 'label' => 'Bahan Baku', 'icon' => 'package-2'],
                     ['route' => 'recipe', 'label' => 'Kelola Resep', 'icon' => 'scroll'],

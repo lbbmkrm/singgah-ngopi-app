@@ -15,14 +15,17 @@ Route::middleware('auth')->group(function () {
         Auth::logout();
         request()->session()->invalidate();
         request()->session()->regenerateToken();
+
         return redirect(route('login'));
     })->name('logout');
     Route::livewire('/settings/password', 'pages::auth.change-password')->name('password.edit');
 
+    Route::livewire('/categories', 'pages::category')->name('category');
     Route::livewire('/products', 'pages::product')->name('product');
     Route::livewire('/ingredients', 'pages::ingredient')->name('ingredient');
     Route::livewire('/recipes', 'pages::recipe')->name('recipe');
     Route::livewire('/cashiers', 'pages::cashier')->name('cashier');
+    Route::livewire('/transactions/history', 'pages::history')->name('history');
     Route::livewire('/reports', 'pages::report')->name('report');
     Route::livewire('/shop-profiles', 'pages::shop-profile')->name('shop-profile');
 });
