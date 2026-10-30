@@ -4,6 +4,8 @@ namespace Tests\Feature;
 
 use App\Models\Category;
 use App\Models\Product;
+use App\Models\Transaction;
+use App\Models\TransactionDetail;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -16,6 +18,7 @@ class ProductTest extends TestCase
     use RefreshDatabase;
 
     protected User $user;
+
     protected Category $category;
 
     protected function setUp(): void
@@ -28,7 +31,7 @@ class ProductTest extends TestCase
         // Create a test category
         $this->category = Category::create([
             'name' => 'Kopi',
-            'description' => 'Menu minuman kopi'
+            'description' => 'Menu minuman kopi',
         ]);
     }
 
@@ -53,7 +56,7 @@ class ProductTest extends TestCase
             'name' => 'Kopi Susu Gula Aren',
             'price' => 18000,
             'description' => 'Es kopi susu dengan gula aren asli',
-            'image' => 'products/kopi-aren.jpg'
+            'image' => 'products/kopi-aren.jpg',
         ]);
 
         Livewire::actingAs($this->user)
@@ -76,7 +79,7 @@ class ProductTest extends TestCase
                 'name' => 'required',
                 'price' => 'required',
                 'category_id' => 'required',
-                'image' => 'required'
+                'image' => 'required',
             ]);
     }
 
@@ -113,13 +116,13 @@ class ProductTest extends TestCase
     public function test_authenticated_user_can_edit_an_existing_product()
     {
         Storage::fake('public');
-        
+
         $product = Product::create([
             'category_id' => $this->category->id,
             'name' => 'Americano',
             'price' => 12000,
             'description' => 'Espresso dengan air panas',
-            'image' => 'products/americano.jpg'
+            'image' => 'products/americano.jpg',
         ]);
 
         Livewire::actingAs($this->user)
@@ -140,14 +143,14 @@ class ProductTest extends TestCase
             'id' => $product->id,
             'name' => 'Americano Large',
             'price' => 15000,
-            'description' => 'Americano dengan ukuran lebih besar'
+            'description' => 'Americano dengan ukuran lebih besar',
         ]);
     }
 
     public function test_authenticated_user_can_delete_a_product()
     {
         Storage::fake('public');
-        
+
         // Setup image file for deletion check
         $imagePath = 'products/delete-me.jpg';
         Storage::disk('public')->put($imagePath, 'dummy image content');
@@ -157,7 +160,7 @@ class ProductTest extends TestCase
             'name' => 'Produk Gagal',
             'price' => 5000,
             'description' => 'Akan segera dihapus',
-            'image' => $imagePath
+            'image' => $imagePath,
         ]);
 
         Storage::disk('public')->assertExists($imagePath);
@@ -169,10 +172,122 @@ class ProductTest extends TestCase
 
         // Verify product deleted from database
         $this->assertDatabaseMissing('products', [
-            'id' => $product->id
+            'id' => $product->id,
         ]);
 
         // Verify image deleted from storage
         Storage::disk('public')->assertMissing($imagePath);
+    }
+
+    public function test_product_used_in_transaction_is_deactivated_instead_of_deleted()
+    {
+        Storage::fake('public');
+
+        $imagePath = 'products/sold-product.jpg';
+        Storage::disk('public')->put($imagePath, 'image content');
+
+        $product = Product::create([
+            'category_id' => $this->category->id,
+            'name' => 'Produk Terjual',
+            'price' => 12000,
+            'description' => 'Produk yang tercatat dalam transaksi',
+            'image' => $imagePath,
+        ]);
+
+        $transaction = Transaction::create([
+            'invoice_number' => 'INV-TEST-001',
+            'total_amount' => 12000,
+            'paid_amount' => 12000,
+            'change_amount' => 0,
+            'transaction_date' => now(),
+        ]);
+
+        TransactionDetail::create([
+            'transaction_id' => $transaction->id,
+            'product_id' => $product->id,
+            'product_name' => $product->name,
+            'price' => $product->price,
+            'quantity' => 1,
+            'subtotal' => $product->price,
+        ]);
+
+        Livewire::actingAs($this->user)
+            ->test('pages::product')
+            ->call('delete', $product)
+            ->assertHasNoErrors()
+            ->assertSee('Produk dinonaktifkan karena sudah tercatat dalam transaksi.');
+
+        $this->assertDatabaseHas('products', [
+            'id' => $product->id,
+            'is_active' => false,
+        ]);
+        $this->assertDatabaseHas('transaction_details', [
+            'product_id' => $product->id,
+        ]);
+        Storage::disk('public')->assertExists($imagePath);
+    }
+
+    public function test_product_active_status_is_persisted_when_created()
+    {
+        Storage::fake('public');
+
+        Livewire::actingAs($this->user)
+            ->test('pages::product')
+            ->call('openCreate')
+            ->set('category_id', $this->category->id)
+            ->set('name', 'Produk Nonaktif')
+            ->set('price', 10000)
+            ->set('is_active', false)
+            ->set('image', UploadedFile::fake()->image('product.jpg'))
+            ->call('save')
+            ->assertHasNoErrors();
+
+        $this->assertDatabaseHas('products', [
+            'name' => 'Produk Nonaktif',
+            'is_active' => false,
+        ]);
+    }
+
+    public function test_deactivated_product_can_be_reactivated_from_product_form()
+    {
+        $product = Product::create([
+            'category_id' => $this->category->id,
+            'name' => 'Produk Nonaktif',
+            'price' => 10000,
+            'is_active' => false,
+        ]);
+
+        Livewire::actingAs($this->user)
+            ->test('pages::product')
+            ->call('openEdit', $product)
+            ->set('is_active', true)
+            ->call('save')
+            ->assertHasNoErrors();
+
+        $this->assertDatabaseHas('products', [
+            'id' => $product->id,
+            'is_active' => true,
+        ]);
+    }
+
+    public function test_inactive_product_can_be_reactivated_from_product_list_action()
+    {
+        $product = Product::create([
+            'category_id' => $this->category->id,
+            'name' => 'Produk Nonaktif',
+            'price' => 10000,
+            'is_active' => false,
+        ]);
+
+        Livewire::actingAs($this->user)
+            ->test('pages::product')
+            ->assertSee('Aktifkan')
+            ->call('activate', $product)
+            ->assertSee('Produk berhasil diaktifkan kembali.');
+
+        $this->assertDatabaseHas('products', [
+            'id' => $product->id,
+            'is_active' => true,
+        ]);
     }
 }

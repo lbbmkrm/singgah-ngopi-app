@@ -37,7 +37,7 @@ class ProductSeeder extends Seeder
             | Non Coffee
             |--------------------------------------------------------------------------
             */
-            ['category_id' => $nonCoffeeCategoryId, 'name' => 'Green Tea', 'description' => 'Minuman green tea.', 'price' => 18000, 'image_file' => null],
+            ['category_id' => $nonCoffeeCategoryId, 'name' => 'Green Tea', 'description' => 'Minuman green tea.', 'price' => 18000, 'image_file' => 'green-tea.png'],
             ['category_id' => $nonCoffeeCategoryId, 'name' => 'Susu',      'description' => 'Susu segar.',        'price' => 15000, 'image_file' => null],
             ['category_id' => $nonCoffeeCategoryId, 'name' => 'Milk Tea',  'description' => 'Teh susu manis.',    'price' => 18000, 'image_file' => null],
             ['category_id' => $nonCoffeeCategoryId, 'name' => 'Matcha',    'description' => 'Matcha latte.',      'price' => 22000, 'image_file' => null],
@@ -47,7 +47,7 @@ class ProductSeeder extends Seeder
             | Snack
             |--------------------------------------------------------------------------
             */
-            ['category_id' => $snackCategoryId, 'name' => 'Kentang Goreng', 'description' => 'Kentang goreng renyah.',             'price' => 18000, 'image_file' => null],
+            ['category_id' => $snackCategoryId, 'name' => 'Kentang Goreng', 'description' => 'Kentang goreng renyah.',             'price' => 18000, 'image_file' => 'kentang-goreng.png'],
             ['category_id' => $snackCategoryId, 'name' => 'Nugget',         'description' => 'Nugget ayam goreng.',                'price' => 18000, 'image_file' => null],
             ['category_id' => $snackCategoryId, 'name' => 'Roti',           'description' => 'Roti tawar dengan selai.',           'price' => 12000, 'image_file' => null],
             ['category_id' => $snackCategoryId, 'name' => 'Roti Bakar',     'description' => 'Roti bakar dengan topping pilihan.', 'price' => 18000, 'image_file' => null],

@@ -91,6 +91,42 @@ class CashierTest extends TestCase
             ->assertHasErrors('stock');
     }
 
+    public function test_inactive_products_are_not_listed_in_cashier()
+    {
+        $this->product->update(['is_active' => false]);
+
+        Livewire::actingAs($this->user)
+            ->test('pages::cashier')
+            ->assertDontSee('Espresso');
+    }
+
+    public function test_inactive_product_cannot_be_added_to_cart()
+    {
+        $this->product->update(['is_active' => false]);
+
+        Livewire::actingAs($this->user)
+            ->test('pages::cashier')
+            ->call('addToCart', $this->product->id)
+            ->assertHasErrors('product')
+            ->assertSet('cart', []);
+    }
+
+    public function test_checkout_rejects_product_deactivated_after_adding_to_cart()
+    {
+        $component = Livewire::actingAs($this->user)
+            ->test('pages::cashier')
+            ->call('addToCart', $this->product->id)
+            ->set('paidAmount', 30000);
+
+        $this->product->update(['is_active' => false]);
+
+        $component->call('checkout')
+            ->assertHasErrors('product')
+            ->assertSet('cart.' . $this->product->id . '.quantity', 1);
+
+        $this->assertDatabaseCount('transactions', 0);
+    }
+
     public function test_can_increase_and_decrease_quantity()
     {
         Livewire::actingAs($this->user)

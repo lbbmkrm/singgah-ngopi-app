@@ -21,7 +21,7 @@
         <div class="flex flex-col items-center space-y-8">
             <div class="space-y-4">
                 <span class="text-accent uppercase tracking-[0.3em] font-bold text-sm block">
-                    Nikmati Kopi Pilihan • Sejak {{ $profile?->created_at?->format('Y') ?? date('Y') }}
+                    Nikmati Kopi Pilihan • Sejak 2018
                 </span>
 
                 <h1 class="text-5xl md:text-8xl text-white font-serif leading-none tracking-tight">
@@ -41,10 +41,11 @@
                     <span aria-hidden="true">→</span>
                 </a>
                 <a href="https://wa.me/{{ $whatsappNumber }}?text={{ $waText }}"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="px-10 py-5 font-bold text-white border border-white/30 hover:bg-white hover:text-primary transition-all backdrop-blur-sm text-lg select-none text-center">
-                    Booking Tempat
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex items-center justify-center gap-3 px-10 py-5 font-bold text-white border border-white/30 hover:bg-white hover:text-primary transition-all backdrop-blur-sm text-lg select-none">
+                    Pesan Sekarang
+                    <x-dynamic-component component="lucide-phone" class="w-5 h-5 flex-shrink-0" />
                 </a>
             </div>
         </div>

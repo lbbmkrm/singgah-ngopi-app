@@ -29,6 +29,12 @@ class extends Component {
     public function addToCart(int $productId): void
     {
         $product = Product::findOrFail($productId);
+
+        if (!$product->is_active) {
+            $this->addError('product', 'Produk ini sudah tidak aktif dan tidak dapat ditambahkan ke pesanan.');
+            return;
+        }
+
         $currentQty = $this->cart[$productId]['quantity'] ?? 0;
         $nextQty = $currentQty + 1;
 
@@ -44,6 +50,7 @@ class extends Component {
             'quantity' => $nextQty,
         ];
         $this->resetErrorBag('stock');
+        $this->resetErrorBag('product');
     }
 
     public function decreaseQty($productId): void
@@ -124,6 +131,12 @@ class extends Component {
         ]);
 
         foreach ($this->cart as $productId => $item) {
+            $product = Product::find($productId);
+            if (!$product || !$product->is_active) {
+                $this->addError('product', "Produk {$item['name']} sudah tidak aktif dan tidak dapat diproses.");
+                return;
+            }
+
             if (!$this->hasSufficientStock($productId, $item['quantity'])) {
                 $this->addError('stock', "Stok tidak mencukupi untuk {$item['name']}.");
                 return;
@@ -170,6 +183,7 @@ class extends Component {
     {
         return [
             'allProducts' => Product::with('category')
+                ->where('is_active', true)
                 ->when($this->search, fn($q) => $q->where('name', 'like', "%{$this->search}%"))
                 ->orderBy('name')
                 ->get(),
@@ -178,7 +192,7 @@ class extends Component {
 };
 ?>
 
-<div class="p-4 lg:p-8 max-w-7xl mx-auto pb-28 lg:pb-8">
+<div class="p-4 lg:p-8 max-w-7xl mx-auto pb-32 lg:pb-8">
 
     <div class="flex flex-col lg:flex-row gap-6 lg:gap-8">
 
@@ -206,6 +220,12 @@ class extends Component {
                 {{ $message }}
             </div>
             @enderror
+            @error('product')
+            <div class="mb-4 bg-danger/10 border border-danger/20 text-danger rounded-2xl p-4 text-sm flex items-center gap-2">
+                <x-lucide-alert-triangle class="w-5 h-5 flex-shrink-0" />
+                {{ $message }}
+            </div>
+            @enderror
 
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
                 @forelse ($allProducts as $product)
@@ -228,10 +248,15 @@ class extends Component {
         </div>
 
         <!-- Cart Section -->
-        <div class="lg:w-96 bg-surface border border-border rounded-2xl md:rounded-3xl p-5 md:p-6 flex flex-col h-fit lg:sticky lg:top-6">
+        <div class="fixed inset-x-0 bottom-0 z-40 bg-surface border-t border-border rounded-t-3xl p-5 shadow-[0_-8px_30px_rgba(0,0,0,0.08)] max-h-[80vh] flex flex-col
+                    lg:static lg:inset-auto lg:z-auto lg:w-96 lg:border lg:rounded-3xl lg:p-6 lg:shadow-none lg:sticky lg:top-6 lg:max-h-none lg:h-fit">
+
+            <!-- Drag handle, mobile only -->
+            <div class="w-10 h-1.5 bg-border rounded-full mx-auto mb-4 lg:hidden"></div>
+
             <h2 class="text-xl md:text-2xl font-semibold mb-4 md:mb-6">Pesanan Saat Ini</h2>
 
-            <div class="flex-1 overflow-auto space-y-3 mb-4 md:mb-6 max-h-[50vh] lg:max-h-none">
+            <div class="flex-1 overflow-auto space-y-3 mb-4 md:mb-6 max-h-[30vh] lg:max-h-none">
                 @forelse ($cart as $id => $item)
                     <div class="bg-background rounded-2xl p-4">
                         <div class="flex justify-between items-start gap-3">

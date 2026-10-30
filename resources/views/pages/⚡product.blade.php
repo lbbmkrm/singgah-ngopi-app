@@ -1,11 +1,16 @@
 <?php
 
+use App\Models\Category;
+use App\Models\Product;
+use App\Models\TransactionDetail;
+use Illuminate\Database\QueryException;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
+use Livewire\Attributes\Title;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 use Livewire\WithPagination;
-use Livewire\Attributes\Title;
-use App\Models\Product;
-use App\Models\Category;
 
 new
 #[Title('Kelola Produk')]
@@ -14,24 +19,30 @@ class extends Component
     use WithFileUploads, WithPagination;
 
     public bool $showModal = false;
+
     public ?Product $editing = null;
 
     public $category_id = '';
+
     public $name = '';
+
     public $price = '';
+
     public $description = '';
+
     public $is_active = true;
+
     public $image = null;
 
     public function rules(): array
     {
         return [
             'category_id' => ['required', 'exists:categories,id'],
-            'name'        => ['required', 'string', 'max:255'],
-            'price'       => ['required', 'numeric', 'gt:0'],
+            'name' => ['required', 'string', 'max:255'],
+            'price' => ['required', 'numeric', 'gt:0'],
             'description' => ['nullable', 'string'],
-            'is_active'   => ['boolean'],
-            'image'       => [$this->editing ? 'nullable' : 'required', 'image', 'max:2048'],
+            'is_active' => ['boolean'],
+            'image' => [$this->editing ? 'nullable' : 'required', 'image', 'max:2048'],
         ];
     }
 
@@ -77,17 +88,80 @@ class extends Component
 
     public function delete(Product $product): void
     {
-        if ($product->image) {
-            \Storage::disk('public')->delete($product->image);
+        Log::debug('Product deletion requested.', [
+            'product_id' => $product->id,
+            'has_image' => (bool) $product->image,
+        ]);
+
+        try {
+            $transactionDetailCount = DB::transaction(function () use ($product): int {
+                $count = TransactionDetail::where('product_id', $product->id)->count();
+
+                Log::debug('Product transaction references checked.', [
+                    'product_id' => $product->id,
+                    'transaction_detail_count' => $count,
+                ]);
+
+                if ($count > 0) {
+                    $product->update(['is_active' => false]);
+                } else {
+                    $product->delete();
+                }
+
+                return $count;
+            });
+        } catch (QueryException $exception) {
+            Log::error('Product deletion failed at database layer.', [
+                'product_id' => $product->id,
+                'sql_state' => $exception->errorInfo[0] ?? (string) $exception->getCode(),
+                'exception_class' => $exception::class,
+            ]);
+
+            session()->flash('error', 'Produk gagal dihapus karena terjadi kesalahan database. Periksa log aplikasi.');
+
+            return;
         }
-        $product->delete();
+
+        if ($transactionDetailCount > 0) {
+            Log::info('Product deactivated because transaction history exists.', [
+                'product_id' => $product->id,
+                'transaction_detail_count' => $transactionDetailCount,
+            ]);
+            session()->flash('status', 'Produk dinonaktifkan karena sudah tercatat dalam transaksi.');
+
+            return;
+        }
+
+        $image = $product->image;
+        Log::debug('Product row deleted.', ['product_id' => $product->id]);
+
+        if ($image && ! Storage::disk('public')->delete($image)) {
+            Log::warning('Product row was deleted but its image could not be removed.', [
+                'product_id' => $product->id,
+                'image_path' => $image,
+            ]);
+        } elseif ($image) {
+            Log::debug('Product image deleted.', [
+                'product_id' => $product->id,
+                'image_path' => $image,
+            ]);
+        }
+
         session()->flash('status', 'Produk berhasil dihapus.');
+    }
+
+    public function activate(Product $product): void
+    {
+        $product->update(['is_active' => true]);
+
+        Log::info('Product activated.', ['product_id' => $product->id]);
+        session()->flash('status', 'Produk berhasil diaktifkan kembali.');
     }
 
     public function with(): array
     {
         return [
-            'products'   => Product::with('category')->latest()->paginate(12),
+            'products' => Product::with('category')->latest()->paginate(12),
             'categories' => Category::orderBy('name')->get(),
         ];
     }
@@ -116,6 +190,13 @@ class extends Component
         </div>
     @endif
 
+    @if (session('error'))
+        <div class="bg-danger/10 border border-danger/20 text-danger rounded-2xl p-4 text-sm flex items-center gap-2">
+            <x-lucide-alert-triangle class="w-5 h-5 flex-shrink-0" />
+            {{ session('error') }}
+        </div>
+    @endif
+
     {{-- Content Container --}}
     <div class="bg-surface border border-border rounded-2xl md:rounded-3xl overflow-hidden shadow-sm">
 
@@ -130,6 +211,9 @@ class extends Component
                         <div class="flex-1 min-w-0">
                             <p class="font-semibold text-text-dark text-base truncate">{{ $product->name }}</p>
                             <p class="text-sm text-text-muted truncate">{{ $product->category->name ?? '-' }}</p>
+                            <span class="inline-flex mt-1 px-2.5 py-1 rounded-full text-xs font-medium {{ $product->is_active ? 'bg-success/10 text-success' : 'bg-background text-text-muted' }}">
+                                {{ $product->is_active ? 'Aktif' : 'Nonaktif' }}
+                            </span>
                             <p class="text-lg font-semibold text-primary mt-1">
                                 Rp {{ number_format($product->price, 0, ',', '.') }}
                             </p>
@@ -139,12 +223,20 @@ class extends Component
                                     <x-lucide-pencil class="w-4 h-4" />
                                     Edit
                                 </button>
-                                <button wire:click="delete({{ $product->id }})"
-                                        wire:confirm="Yakin ingin menghapus produk ini?"
-                                        class="flex-1 flex items-center justify-center gap-1.5 py-2.5 text-sm font-medium bg-danger/10 hover:bg-danger/20 text-danger rounded-2xl transition">
-                                    <x-lucide-trash-2 class="w-4 h-4" />
-                                    Hapus
-                                </button>
+                                @if ($product->is_active)
+                                    <button wire:click="delete({{ $product->id }})"
+                                            wire:confirm="Yakin ingin menghapus produk ini?"
+                                            class="flex-1 flex items-center justify-center gap-1.5 py-2.5 text-sm font-medium bg-danger/10 hover:bg-danger/20 text-danger rounded-2xl transition">
+                                        <x-lucide-trash-2 class="w-4 h-4" />
+                                        Hapus
+                                    </button>
+                                @else
+                                    <button wire:click="activate({{ $product->id }})"
+                                            class="flex-1 flex items-center justify-center gap-1.5 py-2.5 text-sm font-medium bg-success/10 hover:bg-success/20 text-success rounded-2xl transition">
+                                        <x-lucide-check class="w-4 h-4" />
+                                        Aktifkan
+                                    </button>
+                                @endif
                             </div>
                         </div>
                     </div>
@@ -162,6 +254,7 @@ class extends Component
                     <th class="px-6 lg:px-8 py-4 lg:py-5 text-left text-text-muted font-medium w-20">Gambar</th>
                     <th class="px-6 lg:px-8 py-4 lg:py-5 text-left text-text-muted font-medium">Nama Produk</th>
                     <th class="px-6 lg:px-8 py-4 lg:py-5 text-left text-text-muted font-medium">Kategori</th>
+                    <th class="px-6 lg:px-8 py-4 lg:py-5 text-left text-text-muted font-medium">Status</th>
                     <th class="px-6 lg:px-8 py-4 lg:py-5 text-left text-text-muted font-medium">Harga</th>
                     <th class="px-6 lg:px-8 py-4 lg:py-5 text-right text-text-muted font-medium w-32">Aksi</th>
                 </tr>
@@ -176,6 +269,11 @@ class extends Component
                         </td>
                         <td class="px-6 lg:px-8 py-4 lg:py-5 font-medium text-text-dark">{{ $product->name }}</td>
                         <td class="px-6 lg:px-8 py-4 lg:py-5 text-text-muted">{{ $product->category->name ?? '-' }}</td>
+                        <td class="px-6 lg:px-8 py-4 lg:py-5">
+                            <span class="inline-flex px-3 py-1 rounded-full text-xs font-medium {{ $product->is_active ? 'bg-success/10 text-success' : 'bg-background text-text-muted' }}">
+                                {{ $product->is_active ? 'Aktif' : 'Nonaktif' }}
+                            </span>
+                        </td>
                         <td class="px-6 lg:px-8 py-4 lg:py-5 font-semibold text-primary">
                             Rp {{ number_format($product->price, 0, ',', '.') }}
                         </td>
@@ -185,17 +283,26 @@ class extends Component
                                         class="text-text-muted hover:text-primary font-medium">
                                     <x-lucide-pencil class="w-4 h-4" />
                                 </button>
-                                <button wire:click="delete({{ $product->id }})"
-                                        wire:confirm="Yakin ingin menghapus produk ini?"
-                                        class="text-danger hover:text-danger">
-                                    <x-lucide-trash-2 class="w-4 h-4" />
-                                </button>
+                                @if ($product->is_active)
+                                    <button wire:click="delete({{ $product->id }})"
+                                            wire:confirm="Yakin ingin menghapus produk ini?"
+                                            aria-label="Hapus {{ $product->name }}"
+                                            class="text-danger hover:text-danger">
+                                        <x-lucide-trash-2 class="w-4 h-4" />
+                                    </button>
+                                @else
+                                    <button wire:click="activate({{ $product->id }})"
+                                            aria-label="Aktifkan {{ $product->name }}"
+                                            class="text-success hover:text-success">
+                                        <x-lucide-check class="w-4 h-4" />
+                                    </button>
+                                @endif
                             </div>
                         </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5" class="px-8 py-16 text-center text-text-muted">
+                        <td colspan="6" class="px-8 py-16 text-center text-text-muted">
                             Belum ada produk yang ditambahkan.
                         </td>
                     </tr>
