@@ -34,6 +34,10 @@
             <a href="#menu" class="hover:text-accent font-bold text-sm uppercase tracking-widest transition-colors">Daftar Menu</a>
             <a href="#about" class="hover:text-accent font-bold text-sm uppercase tracking-widest transition-colors">Cerita Kami</a>
             <a href="#contact" class="hover:text-accent font-bold text-sm uppercase tracking-widest transition-colors">Kontak</a>
+            <a href="{{ auth()->check() ? route('dashboard') : route('login') }}"
+               class="rounded-full bg-accent px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-accent/90">
+                {{ auth()->check() ? 'Ke Dashboard' : 'Masuk' }}
+            </a>
         </div>
 
         <!-- Mobile Toggle -->
@@ -66,6 +70,10 @@
                 <a href="#menu" @click="mobileOpen = false" class="hover:text-accent transition-colors">Daftar Menu</a>
                 <a href="#about" @click="mobileOpen = false" class="hover:text-accent transition-colors">Cerita Kami</a>
                 <a href="#contact" @click="mobileOpen = false" class="hover:text-accent transition-colors">Kontak</a>
+                <a href="{{ auth()->check() ? route('dashboard') : route('login') }}"
+                   class="rounded-full bg-accent px-8 py-3 text-xl text-white transition hover:bg-accent/90">
+                    {{ auth()->check() ? 'Ke Dashboard' : 'Masuk' }}
+                </a>
             </nav>
         </div>
     </div>
