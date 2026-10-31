@@ -8,9 +8,11 @@ use Illuminate\Database\Eloquent\Model;
 class Transaction extends Model
 {
     use HasFactory;
+
     protected $casts = [
         'transaction_date' => 'datetime',
     ];
+
     protected $fillable = ['invoice_number', 'total_amount', 'paid_amount', 'change_amount', 'transaction_date'];
 
     public function details()

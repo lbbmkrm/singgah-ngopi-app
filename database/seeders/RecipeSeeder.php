@@ -2,9 +2,9 @@
 
 namespace Database\Seeders;
 
+use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
-use Carbon\Carbon;
 
 class RecipeSeeder extends Seeder
 {
@@ -16,11 +16,11 @@ class RecipeSeeder extends Seeder
         $now = Carbon::now();
 
         // Helper untuk mengambil id berdasarkan nama
-        $product = fn(string $name) => DB::table('products')
+        $product = fn (string $name) => DB::table('products')
             ->where('name', $name)
             ->value('id');
 
-        $ingredient = fn(string $name) => DB::table('ingredients')
+        $ingredient = fn (string $name) => DB::table('ingredients')
             ->where('name', $name)
             ->value('id');
 
@@ -128,7 +128,7 @@ class RecipeSeeder extends Seeder
 
             $productId = $product($productName);
 
-            if (!$productId) {
+            if (! $productId) {
                 continue;
             }
 
@@ -136,7 +136,7 @@ class RecipeSeeder extends Seeder
 
                 $ingredientId = $ingredient($ingredientName);
 
-                if (!$ingredientId) {
+                if (! $ingredientId) {
                     continue;
                 }
 
@@ -150,7 +150,7 @@ class RecipeSeeder extends Seeder
             }
         }
 
-        if (!empty($recipes)) {
+        if (! empty($recipes)) {
             DB::table('recipes')->insert($recipes);
         }
     }

@@ -4,9 +4,9 @@ namespace Tests\Feature;
 
 use App\Models\ShopProfile;
 use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
 use Tests\TestCase;
 
@@ -46,13 +46,13 @@ class ShopProfileTest extends TestCase
     public function test_form_loads_existing_profile_data(): void
     {
         ShopProfile::create([
-            'shop_name'     => 'Singgah Ngopi',
-            'description'   => 'Kedai kopi rumahan',
-            'address'       => 'Sei Mencirim, Deli Serdang',
+            'shop_name' => 'Singgah Ngopi',
+            'description' => 'Kedai kopi rumahan',
+            'address' => 'Sei Mencirim, Deli Serdang',
             'opening_hours' => 'Senin-Minggu, 08:00-22:00',
-            'instagram'     => '@singgahngopi',
-            'tiktok'        => '@singgahngopi',
-            'whatsapp'      => '08123456789',
+            'instagram' => '@singgahngopi',
+            'tiktok' => '@singgahngopi',
+            'whatsapp' => '08123456789',
         ]);
 
         Livewire::actingAs($this->user)
@@ -87,7 +87,7 @@ class ShopProfileTest extends TestCase
 
         $this->assertDatabaseHas('shop_profiles', [
             'shop_name' => 'Singgah Ngopi',
-            'address'   => 'Sei Mencirim',
+            'address' => 'Sei Mencirim',
         ]);
         $this->assertDatabaseCount('shop_profiles', 1);
     }
@@ -139,7 +139,7 @@ class ShopProfileTest extends TestCase
 
         ShopProfile::create([
             'shop_name' => 'Singgah Ngopi',
-            'logo'      => 'shop/logo-lama.jpg',
+            'logo' => 'shop/logo-lama.jpg',
         ]);
 
         $newFile = UploadedFile::fake()->image('logo-baru.jpg');
@@ -160,7 +160,7 @@ class ShopProfileTest extends TestCase
     {
         ShopProfile::create([
             'shop_name' => 'Singgah Ngopi',
-            'logo'      => 'shop/logo-lama.jpg',
+            'logo' => 'shop/logo-lama.jpg',
         ]);
 
         Livewire::actingAs($this->user)
@@ -171,7 +171,7 @@ class ShopProfileTest extends TestCase
 
         $this->assertDatabaseHas('shop_profiles', [
             'description' => 'Deskripsi baru',
-            'logo'        => 'shop/logo-lama.jpg',
+            'logo' => 'shop/logo-lama.jpg',
         ]);
     }
 }

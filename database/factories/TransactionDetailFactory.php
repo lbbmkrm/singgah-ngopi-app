@@ -24,11 +24,11 @@ class TransactionDetailFactory extends Factory
 
         return [
             'transaction_id' => Transaction::factory(),
-            'product_id'     => Product::factory(),
-            'product_name'   => fake()->word(),
-            'price'          => $price,
-            'quantity'       => $qty,
-            'subtotal'       => $price * $qty,
+            'product_id' => Product::factory(),
+            'product_name' => fake()->word(),
+            'price' => $price,
+            'quantity' => $qty,
+            'subtotal' => $price * $qty,
         ];
     }
 }

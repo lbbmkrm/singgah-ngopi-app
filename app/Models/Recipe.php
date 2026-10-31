@@ -11,7 +11,9 @@ class Recipe extends Model
     use HasFactory;
 
     protected $table = 'recipes';
+
     public $incrementing = true;
+
     protected $fillable = ['product_id', 'ingredient_id', 'quantity'];
 
     protected $casts = [

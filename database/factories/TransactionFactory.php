@@ -21,10 +21,10 @@ class TransactionFactory extends Factory
         $paid = $total + fake()->numberBetween(0, 20000);
 
         return [
-            'invoice_number'   => 'INV-' . fake()->unique()->numerify('########'),
-            'total_amount'     => $total,
-            'paid_amount'      => $paid,
-            'change_amount'    => $paid - $total,
+            'invoice_number' => 'INV-'.fake()->unique()->numerify('########'),
+            'total_amount' => $total,
+            'paid_amount' => $paid,
+            'change_amount' => $paid - $total,
             'transaction_date' => now(),
         ];
     }

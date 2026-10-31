@@ -38,22 +38,21 @@ class extends Component {
 ?>
 
 <div class="min-h-screen bg-white">
-
     {{-- ===================== NAVBAR ===================== --}}
-    @include('pages.landing.navbar')
+    @include ('pages.landing.navbar')
 
     {{-- ===================== HERO ===================== --}}
-    @include('pages.landing.hero')
+    @include ('pages.landing.hero')
 
     {{-- ===================== ABOUT ===================== --}}
-    @include('pages.landing.about')
+    @include ('pages.landing.about')
 
     {{-- ===================== MENU ===================== --}}
-    @include('pages.landing.menu')
+    @include ('pages.landing.menu')
 
     {{-- ===================== INFO & LOKASI ===================== --}}
-    @include('pages.landing.contact')
+    @include ('pages.landing.contact')
 
     {{-- ===================== FOOTER ===================== --}}
-    @include('pages.landing.footer')
+    @include ('pages.landing.footer')
 </div>

@@ -52,14 +52,14 @@ class RecipeTest extends TestCase
     {
         $product = Product::factory()->create();
         $ingredients = Ingredient::factory(2)->create();
-        
+
         Recipe::factory()
             ->create([
                 'product_id' => $product->id,
                 'ingredient_id' => $ingredients[0]->id,
                 'quantity' => 10,
             ]);
-        
+
         Recipe::factory()
             ->create([
                 'product_id' => $product->id,
@@ -143,7 +143,7 @@ class RecipeTest extends TestCase
                 [
                     'ingredient_id' => $ingredient->id,
                     'quantity' => 100,
-                ]
+                ],
             ])
             ->call('save');
 

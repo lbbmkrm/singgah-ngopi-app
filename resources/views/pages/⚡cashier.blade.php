@@ -93,6 +93,11 @@ class extends Component {
         return collect($this->cart)->sum(fn($item) => $item['price'] * $item['quantity']);
     }
 
+    public function getItemCountProperty(): int
+{
+    return (int) collect($this->cart)->sum('quantity');
+}
+
     public function openCheckout(): void
     {
         if (empty($this->cart)) {
@@ -192,97 +197,191 @@ class extends Component {
 };
 ?>
 
-<div class="p-4 lg:p-8 max-w-7xl mx-auto pb-32 lg:pb-8">
+<div
+    x-data="{
+        cartOpen: false,
+        desktop: window.matchMedia('(min-width: 1024px)').matches,
+    }"
+    x-init="
+        window
+            .matchMedia('(min-width: 1024px)')
+            .addEventListener('change', (e) => (desktop = e.matches))
+    "
+    @keydown.escape.window="cartOpen = false"
+    class="mx-auto max-w-7xl p-4 pb-28 lg:p-8 lg:pb-8"
+>
+    <div class="flex flex-col gap-6 lg:flex-row lg:gap-8">
+        {{-- ===================== MENU ===================== --}}
+        <div class="min-w-0 flex-1">
+            <div
+                class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center md:mb-8"
+            >
+                <h1 class="text-text-dark text-2xl font-bold md:text-3xl">
+                    Cashier
+                </h1>
 
-    <div class="flex flex-col lg:flex-row gap-6 lg:gap-8">
-
-        <!-- Menu Section -->
-        <div class="flex-1 min-w-0">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-6 md:mb-8 gap-4">
-                <h1 class="text-2xl md:text-3xl font-bold text-text-dark">Cashier</h1>
-
-                <div class="relative flex-1 max-w-md">
-                    <input type="text" wire:model.live.debounce.300ms="search"
-                           placeholder="Cari nama produk..."
-                           class="w-full bg-background border border-border rounded-2xl pl-5 pr-11 py-3.5 md:py-4 focus:border-accent transition">
-                    @if($search)
-                        <button wire:click="$set('search', '')"
-                                class="absolute right-4 top-1/2 -translate-y-1/2 text-text-muted hover:text-text-dark">
-                            <x-lucide-x class="w-4 h-4" />
+                <div class="relative w-full sm:max-w-md">
+                    <input
+                        type="text"
+                        wire:model.live.debounce.300ms="search"
+                        placeholder="Cari nama produk..."
+                        class="bg-background border-border focus:border-accent w-full rounded-2xl border py-3.5 pr-14 pl-5 transition md:py-4"
+                    />
+                    @if ($search)
+                        <button
+                            type="button"
+                            wire:click="$set('search', '')"
+                            aria-label="Hapus pencarian"
+                            class="text-text-muted hover:text-text-dark absolute top-1/2 right-1.5 flex size-10 -translate-y-1/2 items-center justify-center"
+                        >
+                            <x-lucide-x class="h-4 w-4" />
                         </button>
                     @endif
                 </div>
             </div>
 
-            @error('stock')
-            <div class="mb-4 bg-danger/10 border border-danger/20 text-danger rounded-2xl p-4 text-sm flex items-center gap-2">
-                <x-lucide-alert-triangle class="w-5 h-5 flex-shrink-0" />
-                {{ $message }}
-            </div>
-            @enderror
-            @error('product')
-            <div class="mb-4 bg-danger/10 border border-danger/20 text-danger rounded-2xl p-4 text-sm flex items-center gap-2">
-                <x-lucide-alert-triangle class="w-5 h-5 flex-shrink-0" />
-                {{ $message }}
-            </div>
-            @enderror
+            {{-- Error: sticky agar tetap terlihat saat halaman di-scroll --}}
+            @foreach (['stock', 'product'] as $key)
+                @error ($key)
+                    <div
+                        class="bg-danger/10 border-danger/20 text-danger sticky top-2 z-10 mb-4 flex items-start gap-2 rounded-2xl border p-4 text-sm shadow-sm backdrop-blur"
+                    >
+                        <x-lucide-alert-triangle
+                            class="mt-0.5 h-5 w-5 shrink-0"
+                        />
+                        <span>{{ $message }}</span>
+                    </div>
+                @enderror
+            @endforeach
 
-            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
+            <div
+                class="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4"
+            >
                 @forelse ($allProducts as $product)
-                    <button wire:click="addToCart({{ $product->id }})"
-                            class="group bg-surface border border-border hover:border-accent/30 rounded-2xl md:rounded-3xl p-2 transition-all hover:shadow-md text-left">
-                        <img src="{{ $product->image ? Storage::url($product->image) : asset('images/placeholder.jpg') }}"
-                             alt="{{$product->name}}"
-                             class="w-full aspect-square object-cover rounded-xl md:rounded-2xl mb-3 md:mb-4 group-hover:scale-105 transition">
-                        <p class="font-semibold text-text-dark text-sm md:text-base truncate">{{ $product->name }}</p>
-                        <p class="text-base md:text-xl font-semibold text-primary mt-1 md:mt-2">
+                    @php
+            $qtyInCart = $cart[$product->id]['quantity'] ?? 0;
+        @endphp
+
+                    <button
+                        type="button"
+                        wire:key="product-{{ $product->id }}"
+                        wire:click="addToCart({{ $product->id }})"
+                        class="group bg-surface border-border hover:border-accent/30 relative rounded-2xl border p-2 text-left transition-all hover:shadow-md active:scale-[0.97] md:rounded-3xl"
+                    >
+                        {{-- Badge jumlah di keranjang --}}
+                        @if ($qtyInCart > 0)
+                            <span
+                                class="bg-primary text-surface absolute top-3 right-3 z-10 flex h-7 min-w-7 items-center justify-center rounded-full px-2 text-xs font-bold shadow"
+                            >
+                                {{ $qtyInCart }}
+                            </span>
+                        @endif
+
+                        <div
+                            class="mb-3 overflow-hidden rounded-xl md:mb-4 md:rounded-2xl"
+                        >
+                            <img
+                                src="{{ $product->image ? \Illuminate\Support\Facades\Storage::url($product->image) : asset('images/placeholder.jpg') }}"
+                                alt="{{ $product->name }}"
+                                loading="lazy"
+                                class="aspect-square w-full object-cover transition duration-500 group-hover:scale-105"
+                            />
+                        </div>
+                        <p class="text-text-dark truncate text-sm font-semibold md:text-base">{{ $product->name }}</p>
+                        <p class="text-primary mt-1 text-base font-semibold md:mt-2 md:text-xl">
                             Rp {{ number_format($product->price, 0, ',', '.') }}
                         </p>
                     </button>
                 @empty
-                    <div class="col-span-full text-center py-12 text-text-muted">
+                    <div
+                        class="text-text-muted col-span-full py-12 text-center"
+                    >
                         Produk tidak ditemukan.
                     </div>
                 @endforelse
             </div>
         </div>
 
-        <!-- Cart Section -->
-        <div class="fixed inset-x-0 bottom-0 z-40 bg-surface border-t border-border rounded-t-3xl p-5 shadow-[0_-8px_30px_rgba(0,0,0,0.08)] max-h-[80vh] flex flex-col
-                    lg:static lg:inset-auto lg:z-auto lg:w-96 lg:border lg:rounded-3xl lg:p-6 lg:shadow-none lg:sticky lg:top-6 lg:max-h-none lg:h-fit">
+        {{-- ===================== KERANJANG (drawer di mobile, sidebar di lg) ===================== --}}
 
-            <!-- Drag handle, mobile only -->
-            <div class="w-10 h-1.5 bg-border rounded-full mx-auto mb-4 lg:hidden"></div>
+        {{-- Backdrop, mobile only. z-50 > sidebar layout (z-40), touch-none mencegah scroll tembus --}}
+        <div
+            x-show="cartOpen"
+            x-transition.opacity
+            @click="cartOpen = false"
+            class="fixed inset-0 z-50 touch-none bg-black/50 lg:hidden"
+            style="display: none"
+        ></div>
 
-            <h2 class="text-xl md:text-2xl font-semibold mb-4 md:mb-6">Pesanan Saat Ini</h2>
+        <aside
+            :class="cartOpen && 'max-lg:translate-y-0!'"
+            :inert="!cartOpen && !desktop"
+            class="bg-surface border-border fixed inset-x-0 bottom-0 z-50 flex max-h-[85dvh] flex-col rounded-t-3xl border-t shadow-[0_-8px_30px_rgba(0,0,0,0.12)] transition-transform duration-300 max-lg:translate-y-full lg:sticky lg:top-6 lg:z-auto lg:h-fit lg:max-h-none lg:w-96 lg:rounded-3xl lg:border lg:shadow-none"
+        >
+            <div
+                class="flex shrink-0 items-center justify-between px-5 pt-5 pb-3 lg:p-6 lg:pb-4"
+            >
+                <h2 class="text-xl font-semibold md:text-2xl">
+                    Pesanan Saat Ini
+                </h2>
+                <button
+                    type="button"
+                    @click="cartOpen = false"
+                    aria-label="Tutup keranjang"
+                    class="text-text-muted hover:text-text-dark -mr-2 flex size-10 items-center justify-center lg:hidden"
+                >
+                    <x-lucide-x class="h-5 w-5" />
+                </button>
+            </div>
 
-            <div class="flex-1 overflow-auto space-y-3 mb-4 md:mb-6 max-h-[30vh] lg:max-h-none">
+            {{-- min-h-0 wajib agar flex-1 bisa menyusut dan overflow bekerja --}}
+            <div
+                class="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-5 pb-4 lg:px-6"
+            >
                 @forelse ($cart as $id => $item)
-                    <div class="bg-background rounded-2xl p-4">
-                        <div class="flex justify-between items-start gap-3">
+                    <div
+                        wire:key="cart-{{ $id }}"
+                        class="bg-background rounded-2xl p-4"
+                    >
+                        <div class="flex items-start justify-between gap-3">
                             <div class="min-w-0">
-                                <p class="font-medium text-text-dark truncate">{{ $item['name'] }}</p>
-                                <p class="text-sm text-text-muted">Rp {{ number_format($item['price'], 0, ',', '.') }}</p>
+                                <p class="text-text-dark truncate font-medium">{{ $item['name'] }}</p>
+                                <p class="text-text-muted text-sm">Rp {{ number_format($item['price'], 0, ',', '.') }}</p>
                             </div>
-                            <button wire:click="removeFromCart({{ $id }})"
-                                    class="flex-shrink-0 text-danger hover:bg-danger/10 p-1.5 rounded-lg transition">
-                                <x-lucide-trash-2 class="w-4 h-4" />
+                            <button
+                                type="button"
+                                wire:click="removeFromCart({{ $id }})"
+                                aria-label="Hapus {{ $item['name'] }}"
+                                class="text-danger hover:bg-danger/10 -mt-1 -mr-1 flex size-10 shrink-0 items-center justify-center rounded-xl transition"
+                            >
+                                <x-lucide-trash-2 class="h-5 w-5" />
                             </button>
                         </div>
 
-                        <div class="flex justify-between items-center mt-3">
-                            <div class="flex items-center gap-2">
-                                <button wire:click="decreaseQty({{ $id }})"
-                                        class="w-8 h-8 flex items-center justify-center bg-surface border border-border rounded-xl hover:bg-white transition">
-                                    <x-lucide-minus class="w-3.5 h-3.5" />
+                        <div class="mt-2 flex items-center justify-between">
+                            <div class="flex items-center gap-1.5">
+                                <button
+                                    type="button"
+                                    wire:click="decreaseQty({{ $id }})"
+                                    aria-label="Kurangi"
+                                    class="bg-surface border-border active:bg-border flex size-10 items-center justify-center rounded-xl border transition"
+                                >
+                                    <x-lucide-minus class="h-4 w-4" />
                                 </button>
-                                <span class="w-6 text-center font-semibold text-sm">{{ $item['quantity'] }}</span>
-                                <button wire:click="addToCart({{ $id }})"
-                                        class="w-8 h-8 flex items-center justify-center bg-surface border border-border rounded-xl hover:bg-white transition">
-                                    <x-lucide-plus class="w-3.5 h-3.5" />
+                                <span
+                                    class="w-8 text-center font-semibold"
+                                    >{{ $item['quantity'] }}</span
+                                >
+                                <button
+                                    type="button"
+                                    wire:click="addToCart({{ $id }})"
+                                    aria-label="Tambah"
+                                    class="bg-surface border-border active:bg-border flex size-10 items-center justify-center rounded-xl border transition"
+                                >
+                                    <x-lucide-plus class="h-4 w-4" />
                                 </button>
                             </div>
-                            <p class="font-semibold text-primary text-sm md:text-base">
+                            <p class="text-primary text-sm font-semibold md:text-base">
                                 Rp {{ number_format($item['price'] * $item['quantity'], 0, ',', '.') }}
                             </p>
                         </div>
@@ -292,95 +391,204 @@ class extends Component {
                 @endforelse
             </div>
 
-            <div class="border-t border-border pt-4 md:pt-6">
-                <div class="flex justify-between text-lg md:text-xl font-semibold">
+            <div
+                class="border-border shrink-0 border-t px-5 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] lg:px-6 lg:pb-6"
+            >
+                <div
+                    class="flex justify-between text-lg font-semibold md:text-xl"
+                >
                     <span class="text-text-dark">Total</span>
-                    <span class="text-primary">Rp {{ number_format($this->total, 0, ',', '.') }}</span>
+                    <span class="text-primary"
+                        >Rp {{ number_format($this->total, 0, ',', '.') }}</span
+                    >
+                </div>
+
+                <div class="mt-4 grid grid-cols-[auto_1fr] gap-3">
+                    <button
+                        type="button"
+                        wire:click="clearCart"
+                        @disabled (empty($cart))
+                        class="border-border text-text-muted hover:bg-background min-h-12 rounded-2xl border px-5 text-sm transition disabled:cursor-not-allowed disabled:opacity-40"
+                    >
+                        Hapus
+                    </button>
+                    <button
+                        type="button"
+                        @disabled (empty($cart))
+                        @click="
+                            cartOpen = false;
+                            $wire.openCheckout();
+                        "
+                        class="bg-primary text-surface hover:bg-primary-dark min-h-12 rounded-2xl font-semibold transition disabled:cursor-not-allowed disabled:opacity-40"
+                    >
+                        Bayar Sekarang
+                    </button>
                 </div>
             </div>
-
-            <div class="mt-6 md:mt-8 space-y-3">
-                <button wire:click="clearCart"
-                        class="w-full py-3 md:py-4 border border-border rounded-2xl text-text-muted hover:bg-background transition text-sm md:text-base">
-                    Hapus Semua
-                </button>
-                <button wire:click="openCheckout"
-                        class="w-full py-3 md:py-4 bg-primary text-surface rounded-2xl font-semibold hover:bg-primary-dark transition">
-                    Bayar Sekarang
-                </button>
-            </div>
-        </div>
+        </aside>
     </div>
 
-    <!-- Checkout Modal -->
+    {{-- ===================== BAR RINGKAS (mobile only) ===================== --}}
+    {{-- z-20 < overlay sidebar layout (z-30) agar ikut gelap saat sidebar dibuka --}}
+    <div
+        class="bg-surface border-border fixed inset-x-0 bottom-0 z-20 border-t px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_30px_rgba(0,0,0,0.08)] lg:hidden"
+    >
+        <button
+            type="button"
+            @click="cartOpen = true"
+            class="bg-primary text-surface active:bg-primary-dark flex min-h-12 w-full items-center justify-between gap-3 rounded-2xl px-5 font-semibold transition"
+        >
+            <span class="flex items-center gap-2">
+                <x-lucide-shopping-cart class="h-5 w-5" />
+                {{ $this->itemCount > 0 ? $this->itemCount . ' item' : 'Keranjang kosong' }}
+            </span>
+            <span>Rp {{ number_format($this->total, 0, ',', '.') }}</span>
+        </button>
+    </div>
+
+    {{-- ===================== MODAL PEMBAYARAN ===================== --}}
     @if ($showCheckout)
-        <div class="fixed inset-0 bg-black/70 flex items-end sm:items-center justify-center z-[100] sm:p-4"
-             wire:click="$set('showCheckout', false)">
-            <div class="bg-surface rounded-t-3xl sm:rounded-3xl max-w-md w-full max-h-[92vh] overflow-auto p-5 md:p-8" wire:click.stop>
-                <h3 class="text-xl md:text-2xl font-bold mb-5 md:mb-6">Konfirmasi Pembayaran</h3>
+        <div
+            class="fixed inset-0 z-[100] flex items-end justify-center bg-black/70 sm:items-center sm:p-4"
+            wire:click="closeCheckout"
+        >
+            <div
+                class="bg-surface flex max-h-[92dvh] w-full max-w-md flex-col rounded-t-3xl sm:rounded-3xl"
+                wire:click.stop
+            >
+                <div
+                    class="min-h-0 flex-1 overflow-y-auto overscroll-contain p-5 md:p-8"
+                >
+                    <h3 class="mb-5 text-xl font-bold md:text-2xl">
+                        Konfirmasi Pembayaran
+                    </h3>
 
-                <div class="bg-background rounded-2xl p-5 md:p-6 mb-5 md:mb-6">
-                    <div class="flex justify-between">
+                    <div
+                        class="bg-background mb-4 flex justify-between rounded-2xl p-5"
+                    >
                         <span class="text-text-muted">Total Belanja</span>
-                        <span class="font-semibold">Rp {{ number_format($this->total, 0, ',', '.') }}</span>
+                        <span class="font-semibold"
+                            >Rp {{ number_format($this->total, 0, ',', '.') }}</span
+                        >
+                    </div>
+
+                    <input
+                        type="number"
+                        inputmode="numeric"
+                        wire:model.live.debounce.300ms="paidAmount"
+                        class="bg-background border-border w-full rounded-2xl border py-5 text-center text-2xl font-semibold md:text-3xl"
+                        placeholder="Masukkan jumlah uang"
+                    />
+                    @error ('paidAmount')
+                        <p class="text-danger mt-2 text-center text-xs">{{ $message }}</p>
+                    @enderror
+
+                    @if (is_numeric($paidAmount))
+                        @if ($paidAmount >= $this->total)
+                            <div
+                                class="bg-success/10 mt-4 rounded-2xl p-4 text-center"
+                            >
+                                <p class="text-success text-sm">Kembalian</p>
+                                <p class="text-success text-2xl font-bold">Rp {{ number_format($paidAmount - $this->total, 0, ',', '.') }}</p>
+                            </div>
+                        @else
+                            <div
+                                class="bg-danger/10 mt-4 rounded-2xl p-4 text-center"
+                            >
+                                <p class="text-danger text-sm">Uang kurang</p>
+                                <p class="text-danger text-2xl font-bold">Rp {{ number_format($this->total - $paidAmount, 0, ',', '.') }}</p>
+                            </div>
+                        @endif
+                    @endif
+
+                    <div class="mt-5 grid grid-cols-3 gap-2 md:gap-3">
+                        <button
+                            type="button"
+                            wire:click="setQuickAmount(50000)"
+                            class="bg-background active:bg-accent/20 min-h-12 rounded-2xl text-sm"
+                        >
+                            50.000
+                        </button>
+                        <button
+                            type="button"
+                            wire:click="setQuickAmount(100000)"
+                            class="bg-background active:bg-accent/20 min-h-12 rounded-2xl text-sm"
+                        >
+                            100.000
+                        </button>
+                        <button
+                            type="button"
+                            wire:click="setExactAmount"
+                            class="bg-background active:bg-accent/20 min-h-12 rounded-2xl text-sm"
+                        >
+                            Pas
+                        </button>
                     </div>
                 </div>
 
-                <input type="number" wire:model="paidAmount"
-                       inputmode="numeric"
-                       class="w-full text-2xl md:text-3xl font-semibold text-center bg-background border border-border rounded-2xl py-5 md:py-6 focus:border-accent"
-                       placeholder="Masukkan jumlah uang">
-                @error('paidAmount') <p class="text-danger text-xs mt-2 text-center">{{ $message }}</p> @enderror
-
-                @if ($paidAmount)
-                    <div class="mt-5 md:mt-6 p-5 md:p-6 bg-success/10 rounded-2xl text-center">
-                        <p class="text-success text-sm">Kembalian</p>
-                        <p class="text-2xl md:text-3xl font-bold text-success">
-                            Rp {{ number_format($paidAmount - $this->total, 0, ',', '.') }}
-                        </p>
-                    </div>
-                @endif
-
-                <div class="grid grid-cols-3 gap-2 md:gap-3 mt-6 md:mt-8">
-                    <button wire:click="setQuickAmount(50000)" class="py-3 md:py-4 bg-background hover:bg-accent/10 rounded-2xl text-xs md:text-sm">50.000</button>
-                    <button wire:click="setQuickAmount(100000)" class="py-3 md:py-4 bg-background hover:bg-accent/10 rounded-2xl text-xs md:text-sm">100.000</button>
-                    <button wire:click="setExactAmount" class="py-3 md:py-4 bg-background hover:bg-accent/10 rounded-2xl text-xs md:text-sm">Pas</button>
-                </div>
-
-                <div class="flex gap-3 md:gap-4 mt-8 md:mt-10">
-                    <button wire:click="closeCheckout"
-                            class="flex-1 py-3.5 md:py-4 border border-border rounded-2xl text-text-muted">Batal</button>
-                    <button wire:click="checkout"
-                            class="flex-1 py-3.5 md:py-4 bg-success text-surface rounded-2xl font-medium">Konfirmasi Bayar</button>
+                {{-- Aksi di luar area scroll agar selalu terlihat --}}
+                <div
+                    class="border-border flex shrink-0 gap-3 border-t p-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:px-8"
+                >
+                    <button
+                        type="button"
+                        wire:click="closeCheckout"
+                        class="border-border text-text-muted min-h-12 flex-1 rounded-2xl border"
+                    >
+                        Batal
+                    </button>
+                    <button
+                        type="button"
+                        wire:click="checkout"
+                        class="bg-success text-surface min-h-12 flex-1 rounded-2xl font-medium"
+                    >
+                        Konfirmasi Bayar
+                    </button>
                 </div>
             </div>
         </div>
     @endif
 
-    <!-- Success Modal -->
+    {{-- ===================== MODAL SUKSES ===================== --}}
     @if ($showSuccess)
-        <div class="fixed inset-0 bg-black/70 flex items-end sm:items-center justify-center z-[100] sm:p-4"
-             wire:click="$set('showSuccess', false)">
-            <div class="bg-surface rounded-t-3xl sm:rounded-3xl max-w-md w-full p-6 md:p-10 text-center" wire:click.stop>
-                <div class="w-16 h-16 md:w-20 md:h-20 bg-success/10 text-success rounded-full flex items-center justify-center mx-auto mb-5 md:mb-6">
-                    <x-lucide-check class="w-8 h-8 md:w-10 md:h-10" />
+        <div
+            class="fixed inset-0 z-[100] flex items-end justify-center bg-black/70 sm:items-center sm:p-4"
+            wire:click="$set('showSuccess', false)"
+        >
+            <div
+                class="bg-surface max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-t-3xl p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-center sm:rounded-3xl md:p-10"
+                wire:click.stop
+            >
+                <div
+                    class="bg-success/10 text-success mx-auto mb-5 flex size-16 items-center justify-center rounded-full md:size-20"
+                >
+                    <x-lucide-check class="h-8 w-8 md:h-10 md:w-10" />
                 </div>
-                <h3 class="text-2xl md:text-3xl font-bold text-text-dark mb-2">Pembayaran Berhasil!</h3>
-                <p class="text-sm md:text-base text-text-muted mb-6 md:mb-8">Terima kasih telah berbelanja di Singgah Ngopi</p>
+                <h3 class="text-text-dark mb-2 text-2xl font-bold md:text-3xl">
+                    Pembayaran Berhasil!
+                </h3>
+                <p class="text-text-muted mb-6 text-sm md:text-base">Terima kasih telah berbelanja di Singgah Ngopi</p>
 
-                <div class="bg-background rounded-2xl p-5 md:p-6 text-left mb-6 md:mb-8">
-                    <div class="flex justify-between mb-3">
-                        <span class="text-text-muted text-sm md:text-base">Total</span>
-                        <span class="font-semibold text-sm md:text-base">Rp {{ number_format($successTotal, 0, ',', '.') }}</span>
+                <div class="bg-background mb-6 rounded-2xl p-5 text-left">
+                    <div class="mb-3 flex justify-between">
+                        <span class="text-text-muted">Total</span>
+                        <span class="font-semibold"
+                            >Rp {{ number_format($successTotal, 0, ',', '.') }}</span
+                        >
                     </div>
                     <div class="flex justify-between">
-                        <span class="text-text-muted text-sm md:text-base">Kembalian</span>
-                        <span class="text-success font-semibold text-sm md:text-base">Rp {{ number_format($successChange, 0, ',', '.') }}</span>
+                        <span class="text-text-muted">Kembalian</span>
+                        <span class="text-success font-semibold"
+                            >Rp {{ number_format($successChange, 0, ',', '.') }}</span
+                        >
                     </div>
                 </div>
 
-                <button wire:click="$set('showSuccess', false)"
-                        class="w-full py-3.5 md:py-4 bg-primary text-surface rounded-2xl font-semibold">
+                <button
+                    type="button"
+                    wire:click="$set('showSuccess', false)"
+                    class="bg-primary text-surface min-h-12 w-full rounded-2xl font-semibold"
+                >
                     Selesai
                 </button>
             </div>

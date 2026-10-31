@@ -29,37 +29,61 @@ new class extends Component {
 
 }
 ?>
-<div class="max-w-md mx-auto p-6 bg-white rounded-xl border border-gray-200">
-    <h2 class="text-lg font-semibold text-gray-900 mb-4">Ubah Password</h2>
+<div class="mx-auto max-w-md rounded-xl border border-gray-200 bg-white p-6">
+    <h2 class="mb-4 text-lg font-semibold text-gray-900">Ubah Password</h2>
 
     @if (session('status'))
-        <div class="mb-4 text-sm text-green-700 bg-green-50 border border-green-200 rounded-lg p-3">
+        <div
+            class="mb-4 rounded-lg border border-green-200 bg-green-50 p-3 text-sm text-green-700"
+        >
             {{ session('status') }}
         </div>
     @endif
 
     <form wire:submit="updatePassword" class="space-y-4">
         <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">Password Saat Ini</label>
-            <input type="password" wire:model="current_password"
-                   class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm">
-            @error('current_password') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+            <label class="mb-1 block text-sm font-medium text-gray-700"
+                >Password Saat Ini</label
+            >
+            <input
+                type="password"
+                wire:model="current_password"
+                class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
+            />
+            @error ('current_password')
+                <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+            @enderror
         </div>
 
         <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">Password Baru</label>
-            <input type="password" wire:model="password"
-                   class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm">
-            @error('password') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+            <label class="mb-1 block text-sm font-medium text-gray-700"
+                >Password Baru</label
+            >
+            <input
+                type="password"
+                wire:model="password"
+                class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
+            />
+            @error ('password')
+                <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+            @enderror
         </div>
 
         <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">Konfirmasi Password Baru</label>
-            <input type="password" wire:model="password_confirmation"
-                   class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm">
+            <label class="mb-1 block text-sm font-medium text-gray-700"
+                >Konfirmasi Password Baru</label
+            >
+            <input
+                type="password"
+                wire:model="password_confirmation"
+                class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm"
+            />
         </div>
 
-        <button type="submit" class="w-full bg-gray-900 text-white text-sm font-medium py-2.5 rounded-lg hover:bg-gray-800">
+        <button
+            type="submit"
+            class="w-full rounded-lg bg-gray-900 py-2.5 text-sm font-medium text-white hover:bg-gray-800"
+        >
             Simpan Password Baru
         </button>
     </form>

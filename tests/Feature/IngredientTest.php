@@ -49,7 +49,7 @@ class IngredientTest extends TestCase
             'name' => 'Kopi Arabika',
             'unit' => 'gram',
             'stock' => 5000,
-            'min_stock' => 2000
+            'min_stock' => 2000,
         ]);
 
         Livewire::actingAs($this->user)
@@ -86,7 +86,7 @@ class IngredientTest extends TestCase
                 'name' => 'required',
                 'unit' => 'required',
                 'stock' => 'required',
-                'min_stock' => 'required'
+                'min_stock' => 'required',
             ]);
     }
 
@@ -195,7 +195,7 @@ class IngredientTest extends TestCase
             'name' => 'Kopi Robusta',
             'unit' => 'kg',
             'stock' => 10.50,
-            'min_stock' => 5.00
+            'min_stock' => 5.00,
         ]);
     }
 
@@ -224,7 +224,7 @@ class IngredientTest extends TestCase
             'name' => 'Kopi Lama',
             'unit' => 'gram',
             'stock' => 1000,
-            'min_stock' => 500
+            'min_stock' => 500,
         ]);
 
         Livewire::actingAs($this->user)
@@ -248,7 +248,7 @@ class IngredientTest extends TestCase
             'name' => 'Kopi Baru',
             'unit' => 'kg',
             'stock' => 2.50,
-            'min_stock' => 1.00
+            'min_stock' => 1.00,
         ]);
     }
 
@@ -261,7 +261,7 @@ class IngredientTest extends TestCase
             'name' => 'Bahan Dihapus',
             'unit' => 'gram',
             'stock' => 100,
-            'min_stock' => 50
+            'min_stock' => 50,
         ]);
 
         Livewire::actingAs($this->user)
@@ -271,7 +271,7 @@ class IngredientTest extends TestCase
 
         // Verify ingredient deleted from database
         $this->assertDatabaseMissing('ingredients', [
-            'id' => $ingredient->id
+            'id' => $ingredient->id,
         ]);
     }
 
@@ -288,6 +288,7 @@ class IngredientTest extends TestCase
             ->test('pages::ingredient')
             ->assertViewHas('ingredients', function ($ingredients) {
                 $names = $ingredients->pluck('name')->toArray();
+
                 return $names === ['Apple', 'Mango', 'Zebra'];
             });
     }
@@ -315,14 +316,14 @@ class IngredientTest extends TestCase
             'name' => 'Stok Rendah',
             'unit' => 'gram',
             'stock' => 100,
-            'min_stock' => 100
+            'min_stock' => 100,
         ]);
 
         $adequate = Ingredient::create([
             'name' => 'Stok Aman',
             'unit' => 'gram',
             'stock' => 1000,
-            'min_stock' => 500
+            'min_stock' => 500,
         ]);
 
         $this->assertTrue($lowStock->isLowStock());
@@ -338,7 +339,7 @@ class IngredientTest extends TestCase
             'name' => 'Stok Menipis',
             'unit' => 'gram',
             'stock' => 50,
-            'min_stock' => 100
+            'min_stock' => 100,
         ]);
 
         Livewire::actingAs($this->user)
@@ -364,7 +365,7 @@ class IngredientTest extends TestCase
         $this->assertDatabaseHas('ingredients', [
             'name' => 'Kopi Premium',
             'stock' => 123.45,
-            'min_stock' => 67.89
+            'min_stock' => 67.89,
         ]);
     }
 
@@ -390,7 +391,7 @@ class IngredientTest extends TestCase
             'name' => 'Test Ingredient',
             'unit' => 'gram',
             'stock' => 500,
-            'min_stock' => 200
+            'min_stock' => 200,
         ]);
 
         Livewire::actingAs($this->user)
@@ -416,7 +417,7 @@ class IngredientTest extends TestCase
             ->call('save');
 
         $this->assertDatabaseHas('ingredients', [
-            'name' => 'Saved Ingredient'
+            'name' => 'Saved Ingredient',
         ]);
     }
 
@@ -429,7 +430,7 @@ class IngredientTest extends TestCase
             'name' => 'To Delete',
             'unit' => 'gram',
             'stock' => 100,
-            'min_stock' => 50
+            'min_stock' => 50,
         ]);
 
         Livewire::actingAs($this->user)
@@ -437,7 +438,7 @@ class IngredientTest extends TestCase
             ->call('delete', $ingredient);
 
         $this->assertDatabaseMissing('ingredients', [
-            'id' => $ingredient->id
+            'id' => $ingredient->id,
         ]);
     }
 }

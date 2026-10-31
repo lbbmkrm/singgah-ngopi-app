@@ -13,7 +13,7 @@ class Ingredient extends Model
     protected $fillable = ['name', 'unit', 'stock', 'min_stock'];
 
     protected $casts = [
-        'stock'     => 'decimal:2',
+        'stock' => 'decimal:2',
         'min_stock' => 'decimal:2',
     ];
 

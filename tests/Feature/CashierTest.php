@@ -16,8 +16,11 @@ class CashierTest extends TestCase
     use RefreshDatabase;
 
     protected User $user;
+
     protected Category $category;
+
     protected Ingredient $ingredient;
+
     protected Product $product;
 
     protected function setUp(): void
@@ -28,7 +31,7 @@ class CashierTest extends TestCase
 
         $this->category = Category::create([
             'name' => 'Minuman',
-            'description' => 'Kategori minuman'
+            'description' => 'Kategori minuman',
         ]);
 
         $this->ingredient = Ingredient::create([
@@ -43,7 +46,7 @@ class CashierTest extends TestCase
             'name' => 'Espresso',
             'price' => 25000,
             'description' => 'Espresso single shot',
-            'image' => 'products/espresso.jpg'
+            'image' => 'products/espresso.jpg',
         ]);
 
         Recipe::create([
@@ -77,8 +80,8 @@ class CashierTest extends TestCase
         Livewire::actingAs($this->user)
             ->test('pages::cashier')
             ->call('addToCart', $this->product->id)
-            ->assertSet('cart.' . $this->product->id . '.name', 'Espresso')
-            ->assertSet('cart.' . $this->product->id . '.quantity', 1);
+            ->assertSet('cart.'.$this->product->id.'.name', 'Espresso')
+            ->assertSet('cart.'.$this->product->id.'.quantity', 1);
     }
 
     public function test_cannot_add_if_stock_insufficient()
@@ -122,7 +125,7 @@ class CashierTest extends TestCase
 
         $component->call('checkout')
             ->assertHasErrors('product')
-            ->assertSet('cart.' . $this->product->id . '.quantity', 1);
+            ->assertSet('cart.'.$this->product->id.'.quantity', 1);
 
         $this->assertDatabaseCount('transactions', 0);
     }
@@ -133,9 +136,9 @@ class CashierTest extends TestCase
             ->test('pages::cashier')
             ->call('addToCart', $this->product->id)
             ->call('addToCart', $this->product->id)
-            ->assertSet('cart.' . $this->product->id . '.quantity', 2)
+            ->assertSet('cart.'.$this->product->id.'.quantity', 2)
             ->call('decreaseQty', $this->product->id)
-            ->assertSet('cart.' . $this->product->id . '.quantity', 1);
+            ->assertSet('cart.'.$this->product->id.'.quantity', 1);
     }
 
     public function test_can_remove_from_cart()

@@ -2,10 +2,9 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
-use Carbon\Carbon;
 
 class TransactionDetailSeeder extends Seeder
 {
@@ -18,7 +17,7 @@ class TransactionDetailSeeder extends Seeder
 
         // Ambil transaksi terbaru yang dibuat oleh TransactionSeeder
         $transaction = DB::table('transactions')->orderBy('id', 'desc')->first();
-        if (!$transaction) {
+        if (! $transaction) {
             return;
         }
 
@@ -61,7 +60,7 @@ class TransactionDetailSeeder extends Seeder
             $total += $subtotal;
         }
 
-        if (!empty($details)) {
+        if (! empty($details)) {
             DB::table('transaction_details')->insert($details);
 
             // Update transaction totals

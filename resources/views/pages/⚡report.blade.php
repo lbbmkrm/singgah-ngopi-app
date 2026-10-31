@@ -72,108 +72,163 @@ class extends Component
 };
 ?>
 
-<div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 md:py-8 space-y-6 md:space-y-8">
-
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6 md:space-y-8 md:py-8">
+    <div
+        class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center"
+    >
         <div>
-            <h1 class="text-2xl md:text-3xl font-bold text-text-dark tracking-tight">Laporan Penjualan</h1>
-            <p class="text-sm md:text-base text-text-muted mt-1">Ringkasan dan detail transaksi</p>
+            <h1
+                class="text-text-dark text-2xl font-bold tracking-tight md:text-3xl"
+            >
+                Laporan Penjualan
+            </h1>
+            <p class="text-text-muted mt-1 text-sm md:text-base">Ringkasan dan detail transaksi</p>
         </div>
-        <button wire:click="exportPdf"
-                class="inline-flex items-center justify-center gap-2 bg-danger hover:bg-danger/90 text-white font-medium px-5 md:px-6 py-3 rounded-2xl transition">
-            <x-lucide-file-down class="w-4 h-4" />
+        <button
+            wire:click="exportPdf"
+            class="bg-danger hover:bg-danger/90 inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 font-medium text-white transition md:px-6"
+        >
+            <x-lucide-file-down class="h-4 w-4" />
             Export PDF
         </button>
     </div>
 
     {{-- Filter Tanggal --}}
-    <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-end gap-4 bg-surface border border-border rounded-2xl md:rounded-3xl p-5 md:p-6">
-        <div class="flex-1 min-w-0 sm:flex-none">
-            <label class="block text-sm font-medium text-text-dark mb-2">Dari Tanggal</label>
-            <input type="date" wire:model.live="startDate"
-                   class="w-full sm:w-auto bg-background border border-border rounded-2xl px-4 md:px-5 py-3 focus:border-accent transition">
+    <div
+        class="bg-surface border-border flex flex-col gap-4 rounded-2xl border p-5 sm:flex-row sm:flex-wrap sm:items-end md:rounded-3xl md:p-6"
+    >
+        <div class="min-w-0 flex-1 sm:flex-none">
+            <label class="text-text-dark mb-2 block text-sm font-medium"
+                >Dari Tanggal</label
+            >
+            <input
+                type="date"
+                wire:model.live="startDate"
+                class="bg-background border-border focus:border-accent w-full rounded-2xl border px-4 py-3 transition sm:w-auto md:px-5"
+            />
         </div>
-        <div class="flex-1 min-w-0 sm:flex-none">
-            <label class="block text-sm font-medium text-text-dark mb-2">Sampai Tanggal</label>
-            <input type="date" wire:model.live="endDate"
-                   class="w-full sm:w-auto bg-background border border-border rounded-2xl px-4 md:px-5 py-3 focus:border-accent transition">
+        <div class="min-w-0 flex-1 sm:flex-none">
+            <label class="text-text-dark mb-2 block text-sm font-medium"
+                >Sampai Tanggal</label
+            >
+            <input
+                type="date"
+                wire:model.live="endDate"
+                class="bg-background border-border focus:border-accent w-full rounded-2xl border px-4 py-3 transition sm:w-auto md:px-5"
+            />
         </div>
     </div>
 
     {{-- Ringkasan --}}
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6">
-        <div class="bg-surface border border-border rounded-2xl md:rounded-3xl p-5 md:p-6">
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-3 md:gap-6">
+        <div
+            class="bg-surface border-border rounded-2xl border p-5 md:rounded-3xl md:p-6"
+        >
             <p class="text-text-muted text-xs md:text-sm">Total Penjualan</p>
-            <p class="text-2xl md:text-4xl font-semibold text-text-dark mt-2 md:mt-3 truncate">
+            <p class="text-text-dark mt-2 truncate text-2xl font-semibold md:mt-3 md:text-4xl">
                 Rp {{ number_format($this->summary['total_penjualan'] ?? 0, 0, ',', '.') }}
             </p>
         </div>
 
-        <div class="bg-surface border border-border rounded-2xl md:rounded-3xl p-5 md:p-6">
+        <div
+            class="bg-surface border-border rounded-2xl border p-5 md:rounded-3xl md:p-6"
+        >
             <p class="text-text-muted text-xs md:text-sm">Jumlah Transaksi</p>
-            <p class="text-2xl md:text-4xl font-semibold text-text-dark mt-2 md:mt-3">
+            <p class="text-text-dark mt-2 text-2xl font-semibold md:mt-3 md:text-4xl">
                 {{ $this->summary['jumlah_transaksi'] ?? 0 }}
             </p>
         </div>
 
-        <div class="bg-surface border border-border rounded-2xl md:rounded-3xl p-5 md:p-6">
+        <div
+            class="bg-surface border-border rounded-2xl border p-5 md:rounded-3xl md:p-6"
+        >
             <p class="text-text-muted text-xs md:text-sm">Produk Terlaris</p>
-            <p class="text-lg md:text-xl font-semibold text-text-dark mt-2 md:mt-3 truncate">
+            <p class="text-text-dark mt-2 truncate text-lg font-semibold md:mt-3 md:text-xl">
                 {{ $this->summary['produk_terlaris']->product_name ?? 'Belum ada data' }}
             </p>
         </div>
     </div>
 
     {{-- Daftar Transaksi --}}
-    <div class="bg-surface border border-border rounded-2xl md:rounded-3xl overflow-hidden">
-
+    <div
+        class="bg-surface border-border overflow-hidden rounded-2xl border md:rounded-3xl"
+    >
         <!-- Mobile Cards -->
-        <div class="block sm:hidden divide-y divide-border">
+        <div class="divide-border block divide-y sm:hidden">
             @forelse ($transactions as $trx)
-                <div wire:key="trx-{{ $trx->id }}" class="p-4 flex items-center justify-between gap-3">
+                <div
+                    wire:key="trx-{{ $trx->id }}"
+                    class="flex items-center justify-between gap-3 p-4"
+                >
                     <div class="min-w-0">
-                        <p class="font-medium text-text-dark truncate">{{ $trx->invoice_number }}</p>
-                        <p class="text-xs text-text-muted mt-0.5">
+                        <p class="text-text-dark truncate font-medium">{{ $trx->invoice_number }}</p>
+                        <p class="text-text-muted mt-0.5 text-xs">
                             {{ $trx->transaction_date ? \Carbon\Carbon::parse($trx->transaction_date)->format('d M Y H:i') : '-' }}
                         </p>
                     </div>
-                    <p class="font-semibold text-primary text-sm flex-shrink-0">
+                    <p class="text-primary flex-shrink-0 text-sm font-semibold">
                         Rp {{ number_format($trx->total_amount, 0, ',', '.') }}
                     </p>
                 </div>
             @empty
-                <div class="p-10 text-center text-text-muted text-sm">Tidak ada transaksi pada periode ini.</div>
+                <div class="text-text-muted p-10 text-center text-sm">
+                    Tidak ada transaksi pada periode ini.
+                </div>
             @endforelse
         </div>
 
         <!-- Desktop Table -->
-        <div class="hidden sm:block overflow-x-auto">
+        <div class="hidden overflow-x-auto sm:block">
             <table class="w-full">
                 <thead>
-                <tr class="border-b border-border bg-background">
-                    <th class="px-6 lg:px-8 py-4 lg:py-5 text-left text-text-muted font-medium">Invoice</th>
-                    <th class="px-6 lg:px-8 py-4 lg:py-5 text-left text-text-muted font-medium">Tanggal</th>
-                    <th class="px-6 lg:px-8 py-4 lg:py-5 text-left text-text-muted font-medium">Total</th>
-                </tr>
+                    <tr class="border-border bg-background border-b">
+                        <th
+                            class="text-text-muted px-6 py-4 text-left font-medium lg:px-8 lg:py-5"
+                        >
+                            Invoice
+                        </th>
+                        <th
+                            class="text-text-muted px-6 py-4 text-left font-medium lg:px-8 lg:py-5"
+                        >
+                            Tanggal
+                        </th>
+                        <th
+                            class="text-text-muted px-6 py-4 text-left font-medium lg:px-8 lg:py-5"
+                        >
+                            Total
+                        </th>
+                    </tr>
                 </thead>
-                <tbody class="divide-y divide-border">
-                @forelse ($transactions as $trx)
-                    <tr wire:key="trx-{{ $trx->id }}" class="hover:bg-background/70 transition-colors">
-                        <td class="px-6 lg:px-8 py-4 lg:py-5 font-medium">{{ $trx->invoice_number }}</td>
-                        <td class="px-6 lg:px-8 py-4 lg:py-5 text-text-muted">
-                            {{ $trx->transaction_date ? \Carbon\Carbon::parse($trx->transaction_date)->format('d M Y H:i') : '-' }}
-                        </td>
-                        <td class="px-6 lg:px-8 py-4 lg:py-5 font-semibold text-primary">
-                            Rp {{ number_format($trx->total_amount, 0, ',', '.') }}
-                        </td>
-                    </tr>
-                @empty
-                    <tr>
-                        <td colspan="3" class="px-8 py-16 text-center text-text-muted">
-                            Tidak ada transaksi pada periode ini.
-                        </td>
-                    </tr>
-                @endforelse
+                <tbody class="divide-border divide-y">
+                    @forelse ($transactions as $trx)
+                        <tr
+                            wire:key="trx-{{ $trx->id }}"
+                            class="hover:bg-background/70 transition-colors"
+                        >
+                            <td class="px-6 py-4 font-medium lg:px-8 lg:py-5">
+                                {{ $trx->invoice_number }}
+                            </td>
+                            <td
+                                class="text-text-muted px-6 py-4 lg:px-8 lg:py-5"
+                            >
+                                {{ $trx->transaction_date ? \Carbon\Carbon::parse($trx->transaction_date)->format('d M Y H:i') : '-' }}
+                            </td>
+                            <td
+                                class="text-primary px-6 py-4 font-semibold lg:px-8 lg:py-5"
+                            >
+                                Rp {{ number_format($trx->total_amount, 0, ',', '.') }}
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td
+                                colspan="3"
+                                class="text-text-muted px-8 py-16 text-center"
+                            >
+                                Tidak ada transaksi pada periode ini.
+                            </td>
+                        </tr>
+                    @endforelse
                 </tbody>
             </table>
         </div>

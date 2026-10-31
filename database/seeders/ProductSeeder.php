@@ -2,10 +2,10 @@
 
 namespace Database\Seeders;
 
+use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
-use Carbon\Carbon;
 
 class ProductSeeder extends Seeder
 {
@@ -13,9 +13,9 @@ class ProductSeeder extends Seeder
     {
         $now = Carbon::now();
 
-        $coffeeCategoryId    = DB::table('categories')->where('name', 'Coffee')->value('id');
+        $coffeeCategoryId = DB::table('categories')->where('name', 'Coffee')->value('id');
         $nonCoffeeCategoryId = DB::table('categories')->where('name', 'Non-Coffee')->value('id');
-        $snackCategoryId     = DB::table('categories')->where('name', 'Snack')->value('id');
+        $snackCategoryId = DB::table('categories')->where('name', 'Snack')->value('id');
 
         $products = [
             /*
@@ -60,8 +60,8 @@ class ProductSeeder extends Seeder
             $imagePath = null;
 
             if ($product['image_file'] !== null) {
-                $sourcePath  = database_path('seeders/assets/products/' . $product['image_file']);
-                $storagePath = 'products/' . $product['image_file'];
+                $sourcePath = database_path('seeders/assets/products/'.$product['image_file']);
+                $storagePath = 'products/'.$product['image_file'];
 
                 if (file_exists($sourcePath)) {
                     Storage::disk('public')->put(
@@ -74,13 +74,13 @@ class ProductSeeder extends Seeder
 
             $rows[] = [
                 'category_id' => $product['category_id'],
-                'name'        => $product['name'],
+                'name' => $product['name'],
                 'description' => $product['description'],
-                'price'       => $product['price'],
-                'image'       => $imagePath,
-                'is_active'   => 1,
-                'created_at'  => $now,
-                'updated_at'  => $now,
+                'price' => $product['price'],
+                'image' => $imagePath,
+                'is_active' => 1,
+                'created_at' => $now,
+                'updated_at' => $now,
             ];
         }
 

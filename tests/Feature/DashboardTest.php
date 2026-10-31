@@ -37,11 +37,11 @@ class DashboardTest extends TestCase
     public function test_today_summary_only_counts_todays_transactions(): void
     {
         Transaction::factory()->create([
-            'total_amount'     => 50000,
+            'total_amount' => 50000,
             'transaction_date' => today(),
         ]);
         Transaction::factory()->create([
-            'total_amount'     => 999999,
+            'total_amount' => 999999,
             'transaction_date' => today()->subDay(),
         ]);
 
@@ -58,13 +58,13 @@ class DashboardTest extends TestCase
 
         TransactionDetail::factory()->create([
             'transaction_id' => $trx->id,
-            'product_name'   => 'Kopi Susu',
-            'quantity'       => 8,
+            'product_name' => 'Kopi Susu',
+            'quantity' => 8,
         ]);
         TransactionDetail::factory()->create([
             'transaction_id' => $trx->id,
-            'product_name'   => 'Americano',
-            'quantity'       => 2,
+            'product_name' => 'Americano',
+            'quantity' => 2,
         ]);
 
         $component = Livewire::actingAs($this->user)->test('pages::dashboard');
@@ -97,11 +97,11 @@ class DashboardTest extends TestCase
     public function test_weekly_trend_sums_transactions_per_day_correctly(): void
     {
         Transaction::factory()->create([
-            'total_amount'     => 30000,
+            'total_amount' => 30000,
             'transaction_date' => today(),
         ]);
         Transaction::factory()->create([
-            'total_amount'     => 20000,
+            'total_amount' => 20000,
             'transaction_date' => today(),
         ]);
 
@@ -114,7 +114,7 @@ class DashboardTest extends TestCase
     public function test_weekly_trend_excludes_transactions_older_than_seven_days(): void
     {
         Transaction::factory()->create([
-            'total_amount'     => 100000,
+            'total_amount' => 100000,
             'transaction_date' => today()->subDays(10),
         ]);
 
@@ -127,13 +127,13 @@ class DashboardTest extends TestCase
     public function test_low_stock_ingredients_lists_items_at_or_below_minimum(): void
     {
         $low = Ingredient::factory()->create([
-            'name'      => 'Gula Aren',
-            'stock'     => 100,
+            'name' => 'Gula Aren',
+            'stock' => 100,
             'min_stock' => 500,
         ]);
         $safe = Ingredient::factory()->create([
-            'name'      => 'Susu',
-            'stock'     => 5000,
+            'name' => 'Susu',
+            'stock' => 5000,
             'min_stock' => 500,
         ]);
 
@@ -155,8 +155,8 @@ class DashboardTest extends TestCase
     public function test_ingredient_exactly_at_minimum_stock_is_flagged_low(): void
     {
         Ingredient::factory()->create([
-            'name'      => 'Kopi Bubuk',
-            'stock'     => 500,
+            'name' => 'Kopi Bubuk',
+            'stock' => 500,
             'min_stock' => 500,
         ]);
 
