@@ -1,14 +1,15 @@
 <?php
 
-use Livewire\Component;
-use Livewire\Attributes\Layout;
-use App\Models\ShopProfile;
 use App\Models\Category;
 use App\Models\Product;
+use App\Models\ShopProfile;
+use Livewire\Attributes\Layout;
+use Livewire\Component;
 
 new
 #[Layout('layouts.landing-page')]
-class extends Component {
+class extends Component
+{
     public ?int $activeCategory = null;
 
     public function mount(): void
@@ -24,9 +25,9 @@ class extends Component {
     public function with(): array
     {
         return [
-            'profile'    => ShopProfile::first(),
+            'profile' => ShopProfile::first(),
             'categories' => Category::orderBy('name', 'asc')->get(),
-            'products'   => Product::with('category')
+            'products' => Product::with('category')
                 ->where('is_active', true)
                 ->when($this->activeCategory, fn ($q) => $q->where('category_id', $this->activeCategory))
                 ->orderBy('name')
@@ -42,6 +43,7 @@ class extends Component {
     @include ('pages.landing.navbar')
 
     {{-- ===================== HERO ===================== --}}
+    <main id="main-content">
     @include ('pages.landing.hero')
 
     {{-- ===================== ABOUT ===================== --}}
@@ -52,6 +54,7 @@ class extends Component {
 
     {{-- ===================== INFO & LOKASI ===================== --}}
     @include ('pages.landing.contact')
+    </main>
 
     {{-- ===================== FOOTER ===================== --}}
     @include ('pages.landing.footer')

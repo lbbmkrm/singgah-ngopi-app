@@ -69,11 +69,11 @@
 
             {{-- Navigation Column --}}
             <div class="space-y-8">
-                <h4
+                <h2
                     class="text-accent text-xs font-bold tracking-[0.3em] uppercase"
                 >
                     Navigasi
-                </h4>
+                </h2>
                 <nav
                     class="flex flex-col space-y-4 text-xs font-bold tracking-widest uppercase"
                 >
@@ -102,11 +102,11 @@
 
             {{-- Newsletter Column (Decorative, non-functional) --}}
             <div class="space-y-8" x-data="{ email: '', status: 'idle' }">
-                <h4
+                <h2
                     class="text-accent text-xs font-bold tracking-[0.3em] uppercase"
                 >
                     Langganan
-                </h4>
+                </h2>
                 <div class="space-y-4">
                     <p class="text-sm leading-relaxed text-white/50">Dapatkan info promo spesial dan update menu terbaru.</p>
                     <form

@@ -60,13 +60,13 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                             </svg>
                         </div>
-                        <h4
+                        <h3
                             class="text-surface mb-4 font-serif text-2xl font-bold"
                         >
                             Lokasi
-                        </h4>
+                        </h3>
                         <p class="text-surface/60 mb-8 text-base leading-relaxed">
-                            {{ $profile?->address ?? 'Jl. Contoh No.1, Kota' }}
+                            {{ $profile?->address ?? 'Desa Sei Mencirim, Kecamatan Sunggal, Kabupaten Deli Serdang' }}
                         </p>
                     </div>
                     @if ($profile?->address)
@@ -98,11 +98,11 @@
                             </svg>
                         </div>
                         <div class="mb-4 flex items-center justify-between">
-                            <h4
+                            <h3
                                 class="text-surface font-serif text-2xl font-bold"
                             >
                                 Jam Buka
-                            </h4>
+                            </h3>
                             @if ($profile && $profile->is_open)
                                 <span
                                     class="rounded border border-emerald-500/30 bg-emerald-500/20 px-3 py-1 text-xs font-bold tracking-wider text-emerald-400 uppercase"
@@ -143,11 +143,11 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                             </svg>
                         </div>
-                        <h4
+                        <h3
                             class="text-surface mb-4 font-serif text-2xl font-bold"
                         >
                             Terhubung
-                        </h4>
+                        </h3>
                         <div class="space-y-4">
                             @if ($whatsappClean)
                                 <a

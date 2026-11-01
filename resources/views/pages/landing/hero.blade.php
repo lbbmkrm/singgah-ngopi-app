@@ -30,22 +30,22 @@
                 <span
                     class="text-accent block text-sm font-bold tracking-[0.3em] uppercase"
                 >
-                    Nikmati Kopi Pilihan • Sejak 2018
+                    Tempat Nongkrong dan Ngopi • Sejak 2018
                 </span>
 
                 <h1
-                    class="font-serif text-5xl leading-none tracking-tight text-white md:text-8xl"
+                    class="font-serif text-5xl leading-none tracking-tight text-white md:text-6xl"
                 >
-                    Bikin Tiap Momen <br />
-                    Jadi
-                    <span class="text-accent-light uppercase italic"
-                        >Bermakna</span
-                    >
+                    Ngopi Santai, <br />
+                    Cerita Jadi
+                    <span class="text-accent-light uppercase italic">
+                        Panjang
+                    </span>
                 </h1>
 
-                <p class="mx-auto max-w-2xl text-lg leading-relaxed font-light tracking-wide text-white/80 md:text-xl">
-                    {{ $profile->description ?? 'Kopi rumahan dengan cita rasa autentik, diseduh dengan sepenuh hati.' }}
-                </p>
+                <p class="mx-auto max-w-2xl text-lg leading-relaxed font-light tracking-wide text-white/80 md:text-xl">Tempat yang pas untuk ngopi santai, ngobrol, dan menghabiskan waktu bersama kawan.</p>
+
+                <p class="mx-auto max-w-2xl text-base leading-relaxed tracking-wide text-white/80">Berlokasi di Desa Sei Mencirim, Sunggal, Singgah Ngopi sudah menemani kawan-kawan sejak 2018. Ada kopi sanger, minuman non-kopi, sampai camilan untuk menemani waktu santai.</p>
             </div>
 
             <div class="flex w-full flex-col gap-5 pt-4 sm:w-auto sm:flex-row">
@@ -53,7 +53,7 @@
                     href="#menu"
                     class="bg-accent text-primary hover:bg-accent-light flex items-center justify-center gap-3 px-10 py-5 text-lg font-bold shadow-2xl transition-all select-none"
                 >
-                    Lihat Menu
+                    Cek Menu
                     <span aria-hidden="true">→</span>
                 </a>
                 <a
@@ -62,7 +62,7 @@
                     rel="noopener noreferrer"
                     class="hover:text-primary flex items-center justify-center gap-3 border border-white/30 px-10 py-5 text-lg font-bold text-white backdrop-blur-sm transition-all select-none hover:bg-white"
                 >
-                    Pesan Sekarang
+                    Hubungi Kami
                     <x-dynamic-component
                         component="lucide-phone"
                         class="h-5 w-5 flex-shrink-0"

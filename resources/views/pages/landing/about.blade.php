@@ -22,8 +22,8 @@
             <div
                 class="bg-primary absolute -right-8 -bottom-8 hidden p-8 shadow-2xl select-none md:block"
             >
-                <p class="text-accent font-serif text-4xl font-bold">3+</p>
-                <p class="text-xs font-bold tracking-widest text-white uppercase">Tahun Pengalaman</p>
+                <p class="text-accent font-serif text-4xl font-bold">2018</p>
+                <p class="text-xs font-bold tracking-widest text-white uppercase">Tahun Berdiri</p>
             </div>
         </div>
 
@@ -33,34 +33,34 @@
                 <span
                     class="text-accent block text-sm font-bold tracking-widest uppercase"
                 >
-                    Cerita Di Balik Layar
+                    Kenalan dengan Singgah Ngopi
                 </span>
                 <h2
                     class="text-primary-dark text-4xl leading-tight md:text-5xl"
                 >
-                    Lebih Dari Sekadar <br />
-                    Kedai Kopi Biasa.
+                    Bukan Cuma Tempat <br />
+                    untuk Ngopi.
                 </h2>
                 <p class="text-text-muted text-lg leading-relaxed">
-                    {{ $profile->description ?? 'Kami lahir dari kecintaan akan kopi yang tulus. Setiap biji dipilih dengan teliti, setiap seduhan dilakukan dengan penuh perhatian untuk menyajikan secangkir kopi hangat yang memiliki jiwa.' }}
+                    {{ $profile->description ?? 'Sejak 2018, Singgah Ngopi hadir sebagai tempat untuk menikmati kopi, ngobrol, dan menghabiskan waktu bersama. Mau sekadar ngopi santai atau berkumpul dengan kawan, silakan singgah.' }}
                 </p>
             </div>
 
             <!-- Quick Stats -->
             <div class="border-primary/5 grid grid-cols-2 gap-8 border-t pt-4">
                 <div class="space-y-2">
-                    <h4 class="text-primary font-serif text-xl font-bold">
-                        Biji Pilihan
-                    </h4>
-                    <p class="text-text-muted text-sm">Kami bekerja sama dengan petani lokal terbaik untuk mendapatkan biji specialty grade pilihan.</p>
+                    <h3 class="text-primary font-serif text-xl font-bold">
+                        Banyak Pilihan
+                    </h3>
+                    <p class="text-text-muted text-sm">Ada kopi, minuman non-kopi, dan camilan yang bisa dipilih sesuai selera.</p>
                 </div>
+
                 <div class="space-y-2">
-                    <h4 class="text-primary font-serif text-xl font-bold">
-                        Racikan Hati
-                    </h4>
-                    <p class="text-text-muted text-sm">Setiap cangkir dibuat secara presisi oleh tangan-tangan ahli yang mencintai kopi.</p>
+                    <h3 class="text-primary font-serif text-xl font-bold">
+                        Menu Andalan
+                    </h3>
+                    <p class="text-text-muted text-sm">Jangan lupa coba kopi sanger, salah satu menu andalan di Singgah Ngopi.</p>
                 </div>
             </div>
         </div>
-    </div>
 </section>

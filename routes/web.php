@@ -5,6 +5,12 @@ use Illuminate\Support\Facades\Route;
 
 Route::livewire('/', 'pages::home')->name('home');
 
+Route::get('/sitemap.xml', function () {
+    return response()
+        ->view('sitemap')
+        ->header('Content-Type', 'application/xml');
+})->name('sitemap');
+
 Route::middleware('guest')->group(function () {
     Route::livewire('/auth/login', 'pages::auth.login')->name('login');
 });
