@@ -41,7 +41,7 @@
                             class="bg-primary/5 relative aspect-square overflow-hidden"
                         >
                             <img
-                                src="{{ $product->image ? Storage::url($product->image) : asset('images/placeholder.jpg') }}"
+                                src="{{ $product->image ? Storage::url($product->image) : asset('images/placeholder.png') }}"
                                 alt="{{ $product->name }}"
                                 loading="lazy"
                                 class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"

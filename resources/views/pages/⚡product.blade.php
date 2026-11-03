@@ -42,7 +42,7 @@ class extends Component
             'price' => ['required', 'numeric', 'gt:0'],
             'description' => ['nullable', 'string'],
             'is_active' => ['boolean'],
-            'image' => [$this->editing ? 'nullable' : 'required', 'image', 'max:2048'],
+            'image' => ['nullable', 'image', 'max:2048'],
         ];
     }
 
@@ -218,7 +218,7 @@ class extends Component
                 <div wire:key="product-{{ $product->id }}" class="p-4">
                     <div class="flex gap-4">
                         <img
-                            src="{{ $product->image ? Storage::url($product->image) : asset('images/placeholder.jpg') }}"
+                            src="{{ $product->image ? Storage::url($product->image) : asset('images/placeholder.png') }}"
                             alt="{{ $product->name }}"
                             class="border-border h-20 w-20 flex-shrink-0 rounded-2xl border object-cover"
                         />
@@ -315,7 +315,7 @@ class extends Component
                         >
                             <td class="px-6 py-4 lg:px-8 lg:py-5">
                                 <img
-                                    src="{{ $product->image ? Storage::url($product->image) : asset('images/placeholder.jpg') }}"
+                                    src="{{ $product->image ? Storage::url($product->image) : asset('images/placeholder.png') }}"
                                     alt="{{ $product->name }}"
                                     class="border-border h-14 w-14 rounded-2xl border object-cover"
                                 />
@@ -502,8 +502,12 @@ class extends Component
                         <div>
                             <label
                                 class="text-text-dark mb-2 block text-sm font-medium"
-                                >Gambar Produk</label
-                            >
+                                >Gambar Produk
+                                <span
+                                    class="text-text-muted text-xs font-normal"
+                                    >(Opsional)</span
+                                >
+                            </label>
                             <input
                                 type="file"
                                 wire:model="image"

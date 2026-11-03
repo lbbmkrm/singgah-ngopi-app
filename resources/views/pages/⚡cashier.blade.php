@@ -281,7 +281,7 @@ class extends Component {
                             class="mb-3 overflow-hidden rounded-xl md:mb-4 md:rounded-2xl"
                         >
                             <img
-                                src="{{ $product->image ? \Illuminate\Support\Facades\Storage::url($product->image) : asset('images/placeholder.jpg') }}"
+                                src="{{ $product->image ? \Illuminate\Support\Facades\Storage::url($product->image) : asset('images/placeholder.png') }}"
                                 alt="{{ $product->name }}"
                                 loading="lazy"
                                 class="aspect-square w-full object-cover transition duration-500 group-hover:scale-105"
