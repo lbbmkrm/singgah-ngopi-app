@@ -1,15 +1,16 @@
 <nav
-    x-data="{ scrolled: false, mobileOpen: false }"
-    x-init="
-        window.addEventListener(
-            'scroll',
-            () => (scrolled = window.scrollY > 50),
-        )
+    x-data="{ scrolled: false, mobileOpen: false, navbarVisible: true, lastScrollY: 0 }"
+    @scroll.window="
+        scrolled = window.scrollY > 50;
+        navbarVisible = window.scrollY <= 50 || window.scrollY < lastScrollY;
+        lastScrollY = window.scrollY;
     "
     :class="scrolled
         ? 'bg-surface/80 backdrop-blur-md shadow-sm py-3'
         : 'bg-transparent py-4'"
+    :style="navbarVisible ? 'transform: translateY(0)' : 'transform: translateY(-100%)'"
     class="fixed top-0 left-0 z-50 w-full px-5 transition-all duration-300 sm:px-6"
+    style="transform: translateY(0)"
 >
     <div class="mx-auto flex max-w-7xl items-center justify-between">
         <!-- Logo -->

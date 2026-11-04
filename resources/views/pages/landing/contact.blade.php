@@ -33,15 +33,17 @@
                 <span
                     class="text-accent block text-xs font-bold tracking-[0.4em] uppercase"
                 >
-                    Alamat & Kontak
+                    Informasi
                 </span>
+
                 <h2
                     class="font-serif text-5xl leading-[1.1] tracking-tight text-white md:text-7xl lg:text-8xl"
                 >
-                    Ruang Tenang di <br />
-                    Tengah Kota.
+                    Kunjungi <br />
+                    Singgah Ngopi.
                 </h2>
-                <p class="max-w-xl text-lg leading-relaxed font-light text-white/50 md:text-xl">Mampir yuk, pintu kami selalu terbuka untuk secangkir kehangatanmu di tengah hiruk pikuk kota.</p>
+
+                <p class="max-w-xl text-lg leading-relaxed font-light text-white/60 md:text-xl">Temukan lokasi kami, lihat jam operasional, atau hubungi Singgah Ngopi melalui kontak yang tersedia.</p>
             </div>
 
             <!-- Info Grid -->

@@ -24,7 +24,7 @@
                         {{ $shopNameUpper }}
                     @endif
                 </div>
-                <p class="max-w-sm text-lg leading-relaxed font-light text-white/50 italic">"Karena kopi bukan sekadar rasa, tapi cerita tentang dedikasi dan kehangatan di setiap seduhan."</p>
+                <p class="max-w-sm text-sm leading-relaxed text-white/50">Kedai kopi rumahan di Sei Mencirim yang menyediakan berbagai pilihan kopi, minuman non-kopi, dan camilan.</p>
                 <div class="flex gap-4">
                     @if ($instagramUser)
                         <a
@@ -72,77 +72,37 @@
                 <h2
                     class="text-accent text-xs font-bold tracking-[0.3em] uppercase"
                 >
-                    Navigasi
+                    Jelajahi
                 </h2>
+
                 <nav
                     class="flex flex-col space-y-4 text-xs font-bold tracking-widest uppercase"
                 >
                     <a
                         href="#home"
                         class="hover:text-accent w-fit text-white/60 transition-colors duration-300"
-                        >Beranda</a
                     >
+                        Beranda
+                    </a>
                     <a
                         href="#menu"
                         class="hover:text-accent w-fit text-white/60 transition-colors duration-300"
-                        >Daftar Menu</a
                     >
+                        Menu
+                    </a>
                     <a
                         href="#about"
                         class="hover:text-accent w-fit text-white/60 transition-colors duration-300"
-                        >Cerita Kami</a
                     >
+                        Tentang Kami
+                    </a>
                     <a
                         href="#contact"
                         class="hover:text-accent w-fit text-white/60 transition-colors duration-300"
-                        >Kontak</a
                     >
+                        Hubungi Kami
+                    </a>
                 </nav>
-            </div>
-
-            {{-- Newsletter Column (Decorative, non-functional) --}}
-            <div class="space-y-8" x-data="{ email: '', status: 'idle' }">
-                <h2
-                    class="text-accent text-xs font-bold tracking-[0.3em] uppercase"
-                >
-                    Langganan
-                </h2>
-                <div class="space-y-4">
-                    <p class="text-sm leading-relaxed text-white/50">Dapatkan info promo spesial dan update menu terbaru.</p>
-                    <form
-                        @submit.prevent="
-                            status = 'success';
-                            email = '';
-                        "
-                        class="group relative"
-                    >
-                        <input
-                            type="email"
-                            required
-                            x-model="email"
-                            :disabled="status !== 'idle'"
-                            :placeholder="status === 'success'
-                                ? 'Terima Kasih!'
-                                : 'Email Anda'"
-                            :class="status === 'success'
-                                ? 'border-accent text-accent placeholder:text-accent'
-                                : ''"
-                            class="focus:border-accent w-full border border-white/10 bg-white/5 px-6 py-4 text-sm transition-all outline-none disabled:opacity-50"
-                        />
-                        <button
-                            type="submit"
-                            :disabled="status !== 'idle'"
-                            class="bg-accent text-primary hover:bg-accent-light absolute top-2 right-2 bottom-2 min-w-17.5 px-4 text-xs font-bold uppercase transition-all disabled:opacity-50"
-                        >
-                            <span x-show="status === 'idle'">Kirim</span>
-                            <span x-show="status === 'success'">✓</span>
-                        </button>
-                    </form>
-                    <p
-                        x-show="status === 'success'"
-                        class="text-accent text-[10px] font-bold tracking-widest uppercase"
-                    >✓ Anda telah terdaftar</p>
-                </div>
             </div>
         </div>
 
@@ -150,7 +110,7 @@
         <div
             class="flex flex-col items-center justify-between gap-6 border-t border-white/5 pt-10 md:flex-row"
         >
-            <p class="text-xs tracking-widest text-white/30 uppercase">&copy; {{ date('Y') }} {{ $shopNameUpper }}. Dibuat dengan sepenuh hati untuk pecinta kopi.</p>
+            <p class="text-xs tracking-widest text-white/30 uppercase">&copy; {{ date('Y') }} {{ $shopNameUpper }}. Seluruh hak cipta dilindungi.</p>
 
             <button
                 x-data

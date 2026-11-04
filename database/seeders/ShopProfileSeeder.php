@@ -16,8 +16,7 @@ class ShopProfileSeeder extends Seeder
         $now = Carbon::now();
 
         DB::table('shop_profiles')->insert([
-            'shop_name' => 'Singgah Ngopi',
-            'description' => 'Kedai kopi rumahan dengan cita rasa autentik, diseduh dengan sepenuh hati untuk setiap momenmu.',
+            'shop_name' => 'Singgah Ngopi3',
             'address' => 'Desa Sei Mencirim, Kecamatan Sunggal, Kabupaten Deli Serdang, Sumatera Utara',
             'phone' => 6281260658759,
             'instagram' => '@singgahngopi',
