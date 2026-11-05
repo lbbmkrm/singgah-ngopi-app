@@ -1,6 +1,6 @@
 @php
     $instagramUser = ltrim($profile?->instagram ?? '', '@');
-    $tiktokUser = ltrim($profile?->tiktok ?? '', '@');
+    $tiktokUrl = $profile?->tiktokProfileUrl();
     $whatsappRaw = $profile?->whatsapp ?? '';
     $whatsappClean = preg_replace('/\D/', '', $whatsappRaw);
     $addressEncoded = urlencode($profile?->address ?? '');
@@ -176,9 +176,9 @@
                                 </svg>
                             </a>
                         @endif
-                        @if ($tiktokUser)
+                        @if ($tiktokUrl)
                             <a
-                                href="https://tiktok.com/@{{ $tiktokUser }}"
+                                href="{{ $tiktokUrl }}"
                                 target="_blank"
                                 class="border-surface/10 text-surface/60 hover:bg-accent hover:text-primary flex h-10 w-10 items-center justify-center border transition-all"
                             >

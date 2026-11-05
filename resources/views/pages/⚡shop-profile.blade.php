@@ -169,7 +169,7 @@ class extends Component {
             <input
                 type="text"
                 wire:model="opening_hours"
-                placeholder="Senin - Minggu, 08:00 - 22:00"
+                placeholder="08:00 - 22:00"
                 class="bg-background border-border focus:border-accent w-full rounded-2xl border px-4 py-3.5 transition md:px-5 md:py-4"
             />
         </div>

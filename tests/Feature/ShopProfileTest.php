@@ -62,6 +62,31 @@ class ShopProfileTest extends TestCase
             ->assertSet('instagram', '@singgahngopi');
     }
 
+    public function test_landing_page_builds_tiktok_link_from_username(): void
+    {
+        ShopProfile::create([
+            'shop_name' => 'Singgah Ngopi',
+            'tiktok' => '@singgahngopi',
+        ]);
+
+        $this->get(route('home'))
+            ->assertSuccessful()
+            ->assertSee('href="https://www.tiktok.com/@singgahngopi"', false);
+    }
+
+    public function test_landing_page_normalizes_a_tiktok_profile_url(): void
+    {
+        ShopProfile::create([
+            'shop_name' => 'Singgah Ngopi',
+            'tiktok' => 'https://www.tiktok.com/@singgahngopi?lang=id',
+        ]);
+
+        $this->get(route('home'))
+            ->assertSuccessful()
+            ->assertSee('href="https://www.tiktok.com/@singgahngopi"', false)
+            ->assertDontSee('href="https://www.tiktok.com/@https://', false);
+    }
+
     public function test_validation_fails_when_shop_name_is_empty(): void
     {
         Livewire::actingAs($this->user)
