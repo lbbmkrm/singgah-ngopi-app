@@ -64,22 +64,70 @@ class extends Component
         $this->showModal = true;
     }
 
+    public function updatedImage(): void
+    {
+        if (! $this->image) {
+            return;
+        }
+
+        Log::info('Product image uploaded to Livewire temporary storage.', [
+            'product_id' => $this->editing?->id,
+            'original_name' => $this->image->getClientOriginalName(),
+            'mime_type' => $this->image->getMimeType(),
+            'size_bytes' => $this->image->getSize(),
+        ]);
+    }
+
     public function save(): void
     {
+        Log::debug('Product save requested.', [
+            'product_id' => $this->editing?->id,
+            'image_selected' => (bool) $this->image,
+        ]);
+
         $validated = $this->validate();
 
         if ($this->image) {
-            $validated['image'] = $this->image->store('products', 'public');
+            $storedImagePath = $this->image->store('products', 'public');
+
+            if (! $storedImagePath) {
+                Log::error('Product image could not be stored on the public disk.', [
+                    'product_id' => $this->editing?->id,
+                    'original_name' => $this->image->getClientOriginalName(),
+                    'mime_type' => $this->image->getMimeType(),
+                    'size_bytes' => $this->image->getSize(),
+                    'disk' => 'public',
+                ]);
+
+                session()->flash('error', 'Gambar gagal disimpan. Produk belum diperbarui.');
+
+                return;
+            }
+
+            $validated['image'] = $storedImagePath;
+        } else {
+            unset($validated['image']);
         }
 
         if ($this->editing) {
-            if ($this->image && $this->editing->image) {
-                \Storage::disk('public')->delete($this->editing->image);
-            }
+            $oldImagePath = $this->image ? $this->editing->image : null;
             $this->editing->update($validated);
+
+            if ($oldImagePath) {
+                Storage::disk('public')->delete($oldImagePath);
+            }
+
+            $productId = $this->editing->id;
         } else {
-            Product::create($validated);
+            $productId = Product::create($validated)->id;
         }
+
+        Log::info('Product saved.', [
+            'product_id' => $productId,
+            'image_selected' => (bool) $this->image,
+            'image_path' => $validated['image'] ?? ($this->editing?->image),
+            'disk' => $this->image ? 'public' : null,
+        ]);
 
         $this->showModal = false;
         $this->reset(['image']);
@@ -513,6 +561,14 @@ class extends Component
                                 wire:model="image"
                                 class="file:bg-background file:text-text-dark hover:file:bg-border w-full text-sm file:mr-4 file:rounded-2xl file:border-0 file:px-5 file:py-3 md:file:px-6"
                             />
+                            <div
+                                wire:loading
+                                wire:target="image"
+                                class="text-text-muted mt-2 flex items-center gap-1.5 text-xs"
+                            >
+                                <x-lucide-loader-2 class="h-3.5 w-3.5 animate-spin" />
+                                Mengunggah gambar...
+                            </div>
                             @if ($image)
                                 <img
                                     src="{{ $image->temporaryUrl() }}"

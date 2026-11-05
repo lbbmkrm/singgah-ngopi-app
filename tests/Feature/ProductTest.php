@@ -9,6 +9,7 @@ use App\Models\TransactionDetail;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
 use Tests\TestCase;
@@ -86,6 +87,7 @@ class ProductTest extends TestCase
     public function test_authenticated_user_can_create_a_product()
     {
         Storage::fake('public');
+        Log::spy();
         $image = UploadedFile::fake()->image('espresso.jpg');
 
         Livewire::actingAs($this->user)
@@ -111,18 +113,29 @@ class ProductTest extends TestCase
         $product = Product::where('name', 'Espresso Double')->first();
         $this->assertNotNull($product->image);
         Storage::disk('public')->assertExists($product->image);
+
+        Log::shouldHaveReceived('info')
+            ->with('Product image uploaded to Livewire temporary storage.', \Mockery::type('array'))
+            ->once();
+        Log::shouldHaveReceived('info')
+            ->with('Product saved.', \Mockery::on(fn (array $context) => $context['product_id'] === $product->id
+                && $context['image_path'] === $product->image
+                && $context['disk'] === 'public'))
+            ->once();
     }
 
     public function test_authenticated_user_can_edit_an_existing_product()
     {
         Storage::fake('public');
+        $imagePath = 'products/americano.jpg';
+        Storage::disk('public')->put($imagePath, 'existing product image');
 
         $product = Product::create([
             'category_id' => $this->category->id,
             'name' => 'Americano',
             'price' => 12000,
             'description' => 'Espresso dengan air panas',
-            'image' => 'products/americano.jpg',
+            'image' => $imagePath,
         ]);
 
         Livewire::actingAs($this->user)
@@ -144,7 +157,9 @@ class ProductTest extends TestCase
             'name' => 'Americano Large',
             'price' => 15000,
             'description' => 'Americano dengan ukuran lebih besar',
+            'image' => $imagePath,
         ]);
+        Storage::disk('public')->assertExists($imagePath);
     }
 
     public function test_authenticated_user_can_delete_a_product()
